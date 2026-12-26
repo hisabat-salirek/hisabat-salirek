@@ -5,53 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حاسبة الصالير والربح الصافي</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a1f3d">
+<meta name="theme-color" content="#8a0000">
+<meta name="color-scheme" content="light">
 <style>
+:root{--c1:#8a0000;--c2:#006233;--c3:#c9a227}
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:linear-gradient(160deg,#eef1f6,#f7f1e3);margin:0;padding:16px;min-height:100vh}
-.box{max-width:480px;margin:auto;background:#fff;border-radius:28px;box-shadow:0 18px 45px rgba(8,25,55,.25);overflow:hidden;border:1px solid #e7dcc0}
-.header{background:linear-gradient(150deg,#0a1f3d,#122f57 60%,#0a1f3d);padding:20px 22px 44px;color:#fff;border-bottom:3px solid #c9a227}
+body{font-family:Arial,sans-serif;background:linear-gradient(160deg,#eef1f6,#f7f1e3);margin:0;padding:8px;min-height:100vh}
+.box{max-width:600px;margin:auto;background:#fff;border-radius:28px;box-shadow:0 18px 45px rgba(8,25,55,.25);overflow:hidden;border:1px solid #e7dcc0}
+.header{background:linear-gradient(150deg,var(--c1),var(--c2) 60%,var(--c1));padding:26px 20px 50px;color:#fff;border-bottom:3px solid var(--c3)}
 .top{display:flex;justify-content:flex-end;margin-bottom:14px}
-#lang{width:auto;padding:7px 12px;border-radius:20px;font-size:14px;margin:0;border:1px solid #c9a227;background:rgba(255,255,255,.95);color:#0a1f3d}
+#lang{width:auto;padding:10px 14px;border-radius:20px;font-size:17px;margin:0;border:1px solid var(--c3);background:rgba(255,255,255,.95);color:var(--c1)}
 .headrow{display:flex;align-items:center;gap:16px}
-.logo{flex:0 0 72px;width:72px;height:72px;background:linear-gradient(150deg,#16345e,#0a1f3d);border:2px solid #c9a227;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
-h1{font-size:23px;margin:0 0 5px;color:#fff;line-height:1.35}
-.slogan{color:#e8cf8a;margin:0;font-size:14px}
-.content{padding:0 20px 24px;margin-top:-26px}
-.card{background:#fff;border-radius:22px;box-shadow:0 12px 30px rgba(8,25,55,.14);padding:20px 18px 18px;border:1px solid #eee3c8}
-h2{font-size:16px;color:#0a1f3d;margin:24px 0 12px;display:flex;align-items:center;gap:10px}
-h2:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#c9a227,transparent)}
-label{font-weight:bold;font-size:14px;color:#26324a}
-input,select{width:100%;padding:14px;font-size:17px;margin:6px 0 14px;border:1.5px solid #d9dee8;border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(8,25,55,.05)}
-input:focus,select:focus{outline:none;border-color:#c9a227;box-shadow:0 0 0 3px rgba(201,162,39,.18)}
-button{width:100%;padding:16px;font-size:18px;font-weight:bold;background:linear-gradient(150deg,#122f57,#0a1f3d);color:#fff;border:1.5px solid #c9a227;border-radius:999px;box-shadow:0 10px 24px rgba(8,25,55,.35);margin-bottom:10px}
+.logo{flex:0 0 72px;width:72px;height:72px;background:linear-gradient(150deg,var(--c2),var(--c1));border:2px solid var(--c3);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+h1{font-size:32px;margin:0 0 5px;color:#fff;line-height:1.3}
+.slogan{color:#fff;font-weight:bold;margin:0;font-size:19px}
+.content{padding:0 14px 24px;margin-top:-26px}
+.card{background:#fff;border-radius:22px;box-shadow:0 12px 30px rgba(8,25,55,.14);padding:24px 18px 20px;border:1px solid #eee3c8}
+h2{font-size:21px;color:var(--c1);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
+h2:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--c3),transparent)}
+label{font-weight:bold;font-size:21px;color:#26324a}
+input,select{width:100%;padding:18px 14px;font-size:21px;margin:6px 0 14px;border:1.5px solid #d9dee8;border-radius:16px;background:#fff;box-shadow:0 3px 10px rgba(8,25,55,.05)}
+input:focus,select:focus{outline:none;border-color:var(--c3);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+button{width:100%;padding:19px;font-size:21px;font-weight:bold;background:linear-gradient(150deg,var(--c2),var(--c1));color:#fff;border:1.5px solid var(--c3);border-radius:999px;box-shadow:0 10px 24px rgba(8,25,55,.35);margin-bottom:10px}
 button:active{transform:scale(.99)}
-.white{background:#fff;color:#0a1f3d;box-shadow:none}
-#r{margin-top:20px;font-size:16px;line-height:1.9;background:linear-gradient(150deg,#0a1f3d,#122f57);color:#fff;border:1.5px solid #c9a227;border-radius:18px;padding:10px 18px}
+.white{background:#fff;color:var(--c1);box-shadow:none}
+#r{margin-top:20px;font-size:19px;line-height:1.9;background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;border:1.5px solid var(--c3);border-radius:18px;padding:14px 18px}
 #r:empty{display:none}
-.reste{font-size:24px;font-weight:bold;color:#e8cf8a}
+.reste{font-size:29px;font-weight:bold;color:#e8cf8a}
 .neg{color:#ff9a9a}.pos{color:#0a7d42;font-weight:bold}
 .num{direction:ltr;unicode-bidi:embed;white-space:nowrap}
 #share{display:none;margin-top:16px;background:linear-gradient(150deg,#128c4a,#1eb856);border-color:#25d366}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
-th,td{border:1px solid #e7dcc0;padding:8px 4px;text-align:center}
-th{background:#0a1f3d;color:#e8cf8a}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+th,td{border:1px solid #e7dcc0;padding:10px 4px;text-align:center}
+th{background:var(--c1);color:#fff}
 #history{margin-top:20px}
 .gold{background:linear-gradient(150deg,#e6b800,#b8860b);color:#0a1f3d;border-color:#8a6508}
 .green{background:linear-gradient(150deg,#128c4a,#1eb856);color:#fff;border-color:#25d366}
-.premium{margin-top:22px;border:2px solid #c9a227;border-radius:18px;padding:16px;background:linear-gradient(160deg,#fffaf0,#fff);line-height:1.8}
-.goalres{margin-top:12px;background:#eaf7ef;border-radius:14px;padding:12px;line-height:1.9}
+.premium{margin-top:22px;border:2px solid var(--c3);border-radius:18px;padding:16px;background:linear-gradient(160deg,#fffaf0,#fff);line-height:1.8}
+.goalres{margin-top:12px;background:#eaf7ef;border-radius:14px;padding:12px;line-height:1.9;font-size:19px}
 .goalres:empty{display:none}
-.tip{background:rgba(255,255,255,.12);border:1px solid #c9a227;border-radius:12px;padding:8px 12px;margin:10px 0;line-height:1.7;font-size:15px}
-#t_opt{text-align:center;color:#8a6508;background:#fff8e1;border:1px solid #e7dcc0;border-radius:12px;padding:10px;font-size:14px;margin:14px 0 4px}
+.tip{background:rgba(255,255,255,.12);border:1px solid var(--c3);border-radius:12px;padding:8px 12px;margin:10px 0;line-height:1.7;font-size:17px}
+#t_opt{text-align:center;color:#8a6508;background:#fff8e1;border:1px solid #e7dcc0;border-radius:12px;padding:12px;font-size:17px;margin:14px 0 4px}
 .blur{filter:blur(8px)}
 canvas{width:100%;background:#fff;border:1px solid #e7dcc0;border-radius:14px}
 ul{padding-inline-start:20px}
 .oldprice{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 .oldprice s{color:#999;font-size:20px;unicode-bidi:isolate;white-space:nowrap}
-.discount{background:#d33;color:#fff;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:bold;unicode-bidi:isolate;white-space:nowrap}
-.paynote{text-align:center;font-size:13px;color:#666;margin:0 0 10px}
-#t_prodesc{white-space:pre-line;line-height:2;text-align:start}
+.discount{background:#d33;color:#fff;border-radius:20px;padding:3px 12px;font-size:15px;font-weight:bold;unicode-bidi:isolate;white-space:nowrap}
+.paynote{text-align:center;font-size:15px;color:#666;margin:0 0 10px}
+#t_prodesc{white-space:pre-line;line-height:2;text-align:start;font-size:18px}
+.flagBox{text-align:center;background:linear-gradient(160deg,#fffaf0,#fff);border:2px solid var(--c3);border-radius:16px;padding:18px;margin:10px 0 6px}
+.flagBig{font-size:95px;line-height:1;display:block}
+.flagName{font-size:28px;font-weight:bold;color:var(--c1);margin-top:6px}
+.flagCur{font-size:18px;color:#666}
 @media print{button,#lang{display:none}}
 </style>
 </head>
@@ -71,6 +77,7 @@ ul{padding-inline-start:20px}
 </div></div>
 <div class="content"><div class="card">
 <label id="t_country"></label><select id="country" onchange="setCountry()"></select>
+<div class="flagBox"><span class="flagBig" id="flagBig">🇲🇦</span><div class="flagName" id="flagName">المملكة المغربية</div><div class="flagCur" id="flagCur">الدرهم المغربي - MAD</div></div>
 <label id="t_profile"></label><select id="profile" onchange="applyProfile()"></select>
 <p id="t_opt"></p>
 <label id="t_brut"></label><input id="brut" type="number">
@@ -101,12 +108,11 @@ ul{padding-inline-start:20px}
 <label id="t_paytime"></label><input id="paytime" type="time" value="09:00">
 <button type="button" id="t_enable" onclick="enableReminder()"></button>
 <button type="button" id="t_test" class="white" onclick="testReminder()"></button>
-<div id="remindMsg" style="font-size:14px;color:#0a7d42;margin-bottom:14px"></div>
+<div id="remindMsg" style="font-size:16px;color:#0a7d42;margin-bottom:14px"></div>
 <button id="t_calc" onclick="calc()"></button>
 <div id="r"></div>
 <button id="share" onclick="shareWA()"></button>
 <div id="history"></div>
-
 <div class="premium">
 <h2 id="t_protitle" style="justify-content:center"></h2>
 <div id="proLock">
@@ -165,20 +171,34 @@ ul{padding-inline-start:20px}
 <input id="importFile" type="file" accept=".json" onchange="importData(event)">
 </div>
 </div>
-
 </div></div></div>
 <script>
 const WHATSAPP_NUMBER='212720730509';
 const PRO_CODE='SALIREK49';
 let L='ar',last=null,CUR='MAD';
 const COUNTRIES=[
-['MA','🇲🇦 Morocco','MAD','ar'],['DZ','🇩🇿 Algeria','DZD','ar'],['TN','🇹🇳 Tunisia','TND','ar'],
-['EG','🇪🇬 Egypt','EGP','ar'],['LY','🇱🇾 Libya','LYD','ar'],['MR','🇲🇷 Mauritania','MRU','ar'],
-['SN','🇸🇳 Senegal','XOF','fr'],['CI',"🇨🇮 Côte d'Ivoire",'XOF','fr'],['ML','🇲🇱 Mali','XOF','fr'],
-['CM','🇨🇲 Cameroon','XAF','fr'],['CD','🇨🇩 DR Congo','CDF','fr'],['NG','🇳🇬 Nigeria','NGN','en'],
-['GH','🇬🇭 Ghana','GHS','en'],['KE','🇰🇪 Kenya','KES','sw'],['TZ','🇹🇿 Tanzania','TZS','sw'],
-['UG','🇺🇬 Uganda','UGX','sw'],['ZA','🇿🇦 South Africa','ZAR','en'],['ET','🇪🇹 Ethiopia','ETB','en'],
-['AO','🇦🇴 Angola','AOA','pt'],['MZ','🇲🇿 Mozambique','MZN','pt']];
+['MA','🇲🇦 Morocco','MAD','ar','المملكة المغربية','الدرهم المغربي',['#8a0000','#006233','#c9a227']],
+['DZ','🇩🇿 Algeria','DZD','ar','الجمهورية الجزائرية','الدينار الجزائري',['#006233','#004d28','#D21034']],
+['TN','🇹🇳 Tunisia','TND','ar','الجمهورية التونسية','الدينار التونسي',['#a80000','#E70013','#ffffff']],
+['EG','🇪🇬 Egypt','EGP','ar','جمهورية مصر العربية','الجنيه المصري',['#111111','#CE1126','#C9A227']],
+['LY','🇱🇾 Libya','LYD','ar','دولة ليبيا','الدينار الليبي',['#0a1f3d','#239E46','#CE1126']],
+['MR','🇲🇷 Mauritania','MRU','ar','الجمهورية الإسلامية الموريتانية','الأوقية الموريتانية',['#006233','#00A95C','#FFC400']],
+['SN','🇸🇳 Senegal','XOF','fr','جمهورية السنغال','فرنك غرب أفريقيا',['#00853F','#006633','#FDEF42']],
+['CI',"🇨🇮 Côte d'Ivoire",'XOF','fr','جمهورية ساحل العاج','فرنك غرب أفريقيا',['#FF8200','#009A44','#ffffff']],
+['ML','🇲🇱 Mali','XOF','fr','جمهورية مالي','فرنك غرب أفريقيا',['#14B53A','#0a7d2c','#FCD116']],
+['CM','🇨🇲 Cameroon','XAF','fr','جمهورية الكاميرون','فرنك وسط أفريقيا',['#007A5E','#005c47','#FCD116']],
+['CD','🇨🇩 DR Congo','CDF','fr','جمهورية الكونغو الديمقراطية','الفرنك الكونغولي',['#007FFF','#005ec2','#FCD116']],
+['NG','🇳🇬 Nigeria','NGN','en','جمهورية نيجيريا الاتحادية','النايرا النيجيرية',['#008751','#006b41','#ffffff']],
+['GH','🇬🇭 Ghana','GHS','en','جمهورية غانا','السيدي الغاني',['#CE1126','#a50d1e','#FCD116']],
+['KE','🇰🇪 Kenya','KES','sw','جمهورية كينيا','الشلن الكيني',['#111111','#922529','#006233']],
+['TZ','🇹🇿 Tanzania','TZS','sw','جمهورية تنزانيا المتحدة','الشلن التنزاني',['#1EB53A','#008751','#FCD116']],
+['UG','🇺🇬 Uganda','UGX','sw','جمهورية أوغندا','الشلن الأوغندي',['#111111','#000000','#FCD116']],
+['ZA','🇿🇦 South Africa','ZAR','en','جمهورية جنوب أفريقيا','الراند الجنوب أفريقي',['#007A4D','#002395','#DE3831']],
+['ET','🇪🇹 Ethiopia','ETB','en','جمهورية إثيوبيا الديمقراطية','البير الإثيوبي',['#078930','#006633','#FCDD09']],
+['AO','🇦🇴 Angola','AOA','pt','جمهورية أنغولا','الكوانزا الأنغولي',['#CC092F','#a30726','#000000']],
+['MZ','🇲🇿 Mozambique','MZN','pt','جمهورية موزمبيق','المتكال الموزمبيقي',['#009739','#007a2e','#FCD116']]];
+function applyTheme(){let c=COUNTRIES[document.getElementById('country').value||0];if(!c)return;let th=c[6];document.documentElement.style.setProperty('--c1',th[0]);document.documentElement.style.setProperty('--c2',th[1]);document.documentElement.style.setProperty('--c3',th[2]);let m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',th[0]);}
+function updateFlagBox(){let c=COUNTRIES[document.getElementById('country').value||0];if(!c)return;document.getElementById('flagBig').textContent=c[1].split(' ')[0];document.getElementById('flagName').textContent=c[4];document.getElementById('flagCur').textContent=c[5]+' - '+c[2];applyTheme();}
 const DEP=['loyer','factures','nourriture','transport','sante','sport','aide','ecole','poche','credits','epargne','autresdep'];
 const IDS=['brut','revenu2','enfants','mutuelle'].concat(DEP);
 const HIDE={single_home:['enfants','loyer','factures','ecole','poche'],single_rent:['enfants','ecole','poche'],married_no:['enfants','ecole','poche'],married_kids:[],family:['enfants','ecole','poche'],student_work:['enfants','poche']};
@@ -248,7 +268,7 @@ sw:['👑 Toleo kamili','Grafu ya miezi, malengo yasiyo na kikomo, uigaji wa nyo
 zgh:['👑 ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','ⴰⵔⵙⵎ ⵏ ⵉⵢⵢⵓⵔⵏ, ⵉⵀⴷⴰⴼⵏ ⵡⴰⵔ ⴰⵎⵓⵔ, ⴰⵙⵉⵎⵢⵓⵍⴰⵙⵢⵓⵏ ⵏ ⵜⵣⵣⵉⵜ, ⵜⴰⵖⴰⵔⴰⵙⵜ ⵏ ⵓⵔⴹⴰⵍ, 50/30/20, ⵎⴰⵏⵉⴽ ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵙⵖⴷ, ⵉⵙⵔⴰⴼⵏ ⵏ ⵓⵎⵓⵙⵎ, ⴰⵣⴰⴽⴰⵜ, ⴰⵔⵎⵣ ⴰⵎⵙⵔⵉ, ⴰⵎⵍⵅⵚ ⵏ ⵓⵙⴳⴳⵯⴰⵙ, PDF ⴷ ⵜⵏⵙⵙⵅⵜ.','80 MAD','-50%','💬 ⵅⵍⵍⵚ ⴳ WhatsApp: 39,99 MAD','Cash Plus, Wafacash ⵏⵖ ⴰⵢⵍⵍⵉ ⵜⵔⵉⴷ: 39,99 MAD + ⵔⵓⵙⵓⵎ','🏦 ⵅⵍⵍⵚ ⵙ ⵍⴱⴰⵏⴽ: 50 MAD','ⴰⵜⵃⵡⵉⵍ ⴰⴱⴰⵏⴽⵉ: 50 MAD, ⴰⵔⴰ ⴰⵖ ⴳ WhatsApp ⵉ RIB','ⵍⵍⴰ ⴷⴰⵔⴽ ⴽⵓⴷ ⵏ ⵓⵙⵙⵉⴷⴷ?','🔓 ⵙⵙⵉⴷⴷ ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','ⴰⴽⵓⴷ ⵉⵅⵙⵔ, ⵄⴰⵡⴷ.']};
 function setPremium(){let p=PREMIUM[L];['protitle','prodesc','oldprice','discount','buywa','paynote','buybank','banknote','codelabel','unlock'].forEach((k,i)=>document.getElementById('t_'+k).textContent=p[i]);}
 function buildCountries(){let s=document.getElementById('country');COUNTRIES.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c[1]+' ('+c[2]+')';s.appendChild(o);});}
-function setCountry(){let c=COUNTRIES[document.getElementById('country').value];CUR=c[2];setLang(c[3]);}
+function setCountry(){let c=COUNTRIES[document.getElementById('country').value];CUR=c[2];setLang(c[3]);updateFlagBox();}
 function updateAutre(){let p=document.getElementById('profile').value||'married_kids';let married=p=='married_no'||p=='married_kids';document.getElementById('t_autre').textContent=(married?AUTRE[L].married:AUTRE[L].single)+' ('+CUR+')';}
 function applyProfile(){let p=document.getElementById('profile').value||'married_kids';let hide=HIDE[p]||[];['enfants','mutuelle'].concat(DEP).forEach(id=>{let w=document.getElementById('w_'+id);if(w)w.style.display=hide.includes(id)?'none':'block';});updateAutre();if(p=='student_work'){document.getElementById('t_brut').textContent=STUDENT[L][1]+' ('+CUR+')';document.getElementById('t_ecole').textContent=STUDENT[L][2]+' ('+CUR+')';}else{document.getElementById('t_brut').textContent=T[L].brut+' ('+CUR+')';document.getElementById('t_ecole').textContent=T[L].ecole+' ('+CUR+')';}save();if(document.getElementById('r').innerHTML)calc();}
 function setLang(l){
@@ -269,7 +289,7 @@ sel.value=cur||'married_kids';
 brut.placeholder=t.ex+'8000';revenu2.placeholder=t.ex+'1000';enfants.placeholder=t.ex+'2';mutuelle.placeholder=t.ex+'150';
 loyer.placeholder=t.ex+'2000';factures.placeholder=t.ex+'400';nourriture.placeholder=t.ex+'1500';transport.placeholder=t.ex+'500';sante.placeholder=t.ex+'300';sport.placeholder=t.ex+'250';aide.placeholder=t.ex+'1000';ecole.placeholder=t.ex+'800';poche.placeholder=t.ex+'300';credits.placeholder=t.ex+'1000';epargne.placeholder=t.ex+'500';autresdep.placeholder=t.ex+'300';
 goalamount.placeholder=t.ex+'30000';goalmonths.placeholder=t.ex+'12';
-applyProfile();renderHistory();setPremium();
+applyProfile();renderHistory();setPremium();updateFlagBox();
 }
 function save(){let o={country:document.getElementById('country').value,profile:document.getElementById('profile').value};IDS.forEach(id=>o[id]=document.getElementById(id).value);try{localStorage.setItem('hisabat3',JSON.stringify(o));}catch(e){}}
 function load(){try{let o=JSON.parse(localStorage.getItem('hisabat3'));if(!o)return;IDS.forEach(id=>{if(o[id])document.getElementById(id).value=o[id];});if(o.country)document.getElementById('country').value=o.country;if(o.profile)document.getElementById('profile').dataset.saved=o.profile;}catch(e){}}
