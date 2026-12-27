@@ -197,7 +197,7 @@ function applyTheme(){let c=COUNTRIES[document.getElementById('country').value||
 function updateFlagBox(){applyTheme();}
 const DEP=['loyer','factures','nourriture','transport','sante','sport','aide','ecole','poche','credits','epargne','autresdep'];
 const IDS=['brut','revenu2','enfants','mutuelle'].concat(DEP);
-const HIDE={single_home:['enfants','loyer','factures','ecole','poche'],single_rent:['enfants','ecole','poche'],married_no:['enfants','ecole','poche'],married_kids:[],family:['enfants','ecole','poche'],student_work:['enfants','poche']};
+const HIDE={single_home:['enfants','loyer','factures','ecole','poche'],single_rent:['enfants','ecole','poche'],married_no:['enfants','ecole','poche'],married_kids:[],family:['enfants','ecole','poche'],student_work:['enfants','poche','mutuelle']};
 const STUDENT={
 ar:['كنقرا وخدام في نفس الوقت','الصالير ديال الخدمة اللي خدام فيها ونتا كتقرا','مصاريف القراية: التسجيل، الكتوبا، الدروس...'],
 fr:['Jetudie et je travaille','Salaire du travail pendant tes etudes','Frais detudes : inscription, livres, cours...'],
@@ -215,13 +215,13 @@ es:['Cual es tu situacion?','Soltero con los padres','Soltero, alquilo solo','Ca
 sw:['Hali yako ni ipi?','Sijaoa, naishi na wazazi','Sijaoa, napanga peke yangu','Nimeoa, sina watoto','Nimeoa, nina watoto','Ninasaidia familia','Kwa mwaka, utakuwa na'],
 zgh:['ⵎⴰⵜⵜⴰ ⵍⵃⴰⵍⴰ ⵏⵏⴽ?','ⵓⵔ ⵛⴽⵉⵖ, ⴷⴷⵔⵖ ⴷ ⵉⵎⴰⵔⴰⵡⵏ','ⵓⵔ ⵛⴽⵉⵖ, ⴽⵔⵉⵖ ⵉⵅⴼ ⵉⵏⵓ','ⵛⴽⵉⵖ, ⵓⵔ ⵍⵍⵉⵏ ⵉⵔⴰⵡⵏ','ⵛⴽⵉⵖ, ⵍⵍⴰⵏ ⵉⵔⴰⵡⵏ','ⵏⴽⴽ ⴰⵢⴷ ⵉⵀⴰⵣⵣⵏ ⵜⵡⵊⴰ','ⴳ ⵓⵙⴳⴳⵯⴰⵙ ⵔⴰⴷ ⴰⴽ ⵉⵇⵇⵉⵎ']};
 const AUTRE={
-ar:{single:'إلا عندك دخل آخر من غير الصالير: خدمة زايدة، تجارة، كراء...',married:'إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك'},
-fr:{single:'Autre revenu chaque mois',married:'Autre revenu ou aide de ton conjoint chaque mois'},
-en:{single:'Other income every month',married:'Other income or spouse contribution every month'},
-pt:{single:'Outro rendimento cada mes',married:'Outro rendimento ou ajuda do conjuge cada mes'},
-es:{single:'Otro ingreso cada mes',married:'Otro ingreso o ayuda de tu pareja cada mes'},
-sw:{single:'Kipato kingine kila mwezi',married:'Kipato kingine au msaada wa mwenza kila mwezi'},
-zgh:{single:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⴽⵓ ⴰⵢⵢⵓⵔ',married:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⵏⵖ ⵜⴰⵡⵙⵙⴰ ⵏ ⵓⵎⵢⴰⵡⴰⵙ'}};
+ar:{single:'إلا عندك دخل آخر من غير الصالير: خدمة زايدة، تجارة، كراء...',married:'إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك',student:'المصروف اللي كيعطيوك والديك كل شهر'},
+fr:{single:'Autre revenu chaque mois',married:'Autre revenu ou aide de ton conjoint chaque mois',student:'Argent que tes parents te donnent chaque mois'},
+en:{single:'Other income every month',married:'Other income or spouse contribution every month',student:'Money your parents give you every month'},
+pt:{single:'Outro rendimento cada mes',married:'Outro rendimento ou ajuda do conjuge cada mes',student:'Dinheiro que os teus pais te dao cada mes'},
+es:{single:'Otro ingreso cada mes',married:'Otro ingreso o ayuda de tu pareja cada mes',student:'Dinero que te dan tus padres cada mes'},
+sw:{single:'Kipato kingine kila mwezi',married:'Kipato kingine au msaada wa mwenza kila mwezi',student:'Pesa unayopewa na wazazi wako kila mwezi'},
+zgh:{single:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⴽⵓ ⴰⵢⵢⵓⵔ',married:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⵏⵖ ⵜⴰⵡⵙⵙⴰ ⵏ ⵓⵎⵢⴰⵡⴰⵙ',student:'ⵍⵎⵚⵔⵓⴼ ⵍⵍⵉ ⴰⴽ ⴰⴽⴽⴰⵏ ⵉⵎⴰⵔⴰⵡⵏ ⴽⵓ ⴰⵢⵢⵓⵔ'}};
 const NEW={
 ar:{goal:'🎯 هدف التوفير',goalname:'شنو بغيتي تجمع ليه؟',goals:['الزواج','طوموبيل','دار','مشروع','حاجة أخرى'],goalamount:'شحال خاصك تجمع؟',goalmonths:'في شحال من شهر؟',goalcalc:'احسب الهدف',goalres:'باش تجمع',goalfor:'لـ',goalin:'في',goalmonth:'شهر، خاصك تخبي',goalper:'كل شهر',goalerr:'دخل المبلغ وعدد الشهور',tiprent:'⚠️ الكراء كياكل ليك كتر من 35% من دخلك، هادا بزاف.',tipdebt:'⚠️ الكريدي ثقيل عليك، كتر من 30% من دخلك.',tipsave:'💡 بقى ليك فائض، جرب تخبي غير 10% منو كل شهر.',tipfood:'⚠️ التقدية والماكلة كتاكل ليك كتر من 35% من دخلك.'},
 fr:{goal:'🎯 Objectif depargne',goalname:'Pour quoi epargnes-tu ?',goals:['Mariage','Voiture','Maison','Projet','Autre'],goalamount:'Combien veux-tu reunir ?',goalmonths:'En combien de mois ?',goalcalc:'Calculer lobjectif',goalres:'Pour reunir',goalfor:'pour',goalin:'en',goalmonth:'mois, mets de cote',goalper:'chaque mois',goalerr:'Entre le montant et les mois',tiprent:'⚠️ Le loyer depasse 35% de ton revenu.',tipdebt:'⚠️ Les credits depassent 30% de ton revenu.',tipsave:'💡 Il te reste un surplus, epargne-en 10%.',tipfood:'⚠️ La nourriture depasse 35% de ton revenu.'},
@@ -265,8 +265,8 @@ zgh:['👑 ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','','80 MAD','-50%','💬 �
 function setPremium(){try{let p=PREMIUM[L];['protitle','prodesc','oldprice','discount','buywa','paynote','buybank','banknote','codelabel','unlock'].forEach((k,i)=>{let el=document.getElementById('t_'+k);if(el)el.textContent=p[i];});}catch(e){}}
 function buildCountries(){let s=document.getElementById('country');if(!s)return;s.innerHTML='';COUNTRIES.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c[1]+' ('+c[2]+')';s.appendChild(o);});}
 function setCountry(){let c=COUNTRIES[document.getElementById('country').value];if(!c)return;CUR=c[2];setLang(c[3]);updateFlagBox();}
-function updateAutre(){try{let p=document.getElementById('profile').value||'married_kids';let married=p=='married_no'||p=='married_kids';document.getElementById('t_autre').textContent=(married?AUTRE[L].married:AUTRE[L].single)+' ('+CUR+')';}catch(e){}}
-function applyProfile(){try{let p=document.getElementById('profile').value||'married_kids';let hide=HIDE[p]||[];['enfants','mutuelle'].concat(DEP).forEach(id=>{let w=document.getElementById('w_'+id);if(w)w.style.display=hide.includes(id)?'none':'block';});updateAutre();if(p=='student_work'){document.getElementById('t_brut').textContent=STUDENT[L][1]+' ('+CUR+')';document.getElementById('t_ecole').textContent=STUDENT[L][2]+' ('+CUR+')';}else{document.getElementById('t_brut').textContent=T[L].brut+' ('+CUR+')';document.getElementById('t_ecole').textContent=T[L].ecole+' ('+CUR+')';}save();if(document.getElementById('r').innerHTML)calc();}catch(e){}}
+function updateAutre(){try{let p=document.getElementById('profile').value||'married_kids';if(p=='student_work'){document.getElementById('t_autre').textContent=(AUTRE[L].student||AUTRE[L].single)+' ('+CUR+')';return;}let married=p=='married_no'||p=='married_kids';document.getElementById('t_autre').textContent=(married?AUTRE[L].married:AUTRE[L].single)+' ('+CUR+')';}catch(e){}}
+function applyProfile(){try{let p=document.getElementById('profile').value||'married_kids';let hide=HIDE[p]||[];['enfants','mutuelle'].concat(DEP).forEach(id=>{let w=document.getElementById('w_'+id);if(w)w.style.display=hide.includes(id)?'none':'block';});if(p=='student_work'){let m=document.getElementById('mutuelle');if(m)m.value='';}updateAutre();if(p=='student_work'){document.getElementById('t_brut').textContent=STUDENT[L][1]+' ('+CUR+')';document.getElementById('t_ecole').textContent=STUDENT[L][2]+' ('+CUR+')';document.getElementById('t_aide').textContent=(L=='ar'?'الفلوس اللي كتعطي للوالدين / الدار':L=='fr'?'Aide a la famille':'Family help')+' ('+CUR+')';document.getElementById('revenu2').placeholder=L=='ar'?'مثال: 500':'Ex: 500';}else{document.getElementById('t_brut').textContent=T[L].brut+' ('+CUR+')';document.getElementById('t_ecole').textContent=T[L].ecole+' ('+CUR+')';document.getElementById('t_aide').textContent=T[L].aide+' ('+CUR+')';}save();if(document.getElementById('r').innerHTML)calc();}catch(e){}}
 function setLang(l){
 try{
 L=l;let t=T[l],n=NEW[l];
