@@ -6,26 +6,27 @@
 <title>حاسبة الصالير والربح الصافي</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#3a0000">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--c1:#3a0000;--c2:#C1272D;--c3:#006233;--grad:linear-gradient(150deg,#3a0000,#C1272D 55%,#006233)}
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:linear-gradient(160deg,#eef1f6,#f7f1e3);margin:0;padding:8px;min-height:100vh}
+body{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',Arial,sans-serif;background:linear-gradient(160deg,#eef1f6,#f7f1e3);margin:0;padding:8px;min-height:100vh}
 .box{max-width:600px;margin:auto;background:#fff;border-radius:28px;box-shadow:0 18px 45px rgba(8,25,55,.25);overflow:hidden;border:2px solid var(--c2)}
 .header{background:var(--grad);padding:26px 20px 50px;color:#fff}
 .top{display:flex;justify-content:flex-end;margin-bottom:14px}
-#lang{width:auto;padding:10px 14px;border-radius:20px;font-size:17px;margin:0;border:1px solid #fff;background:rgba(255,255,255,.95);color:var(--c1);font-weight:bold}
+#lang{width:auto;padding:10px 14px;border-radius:20px;font-size:17px;margin:0;border:1px solid #fff;background:rgba(255,255,255,.95);color:var(--c1);font-weight:bold;font-family:inherit}
 .headrow{display:flex;align-items:center;gap:16px}
 .logo{flex:0 0 78px;width:78px;height:78px;background:linear-gradient(150deg,rgba(0,0,0,.4),rgba(255,255,255,.15));border:2px solid rgba(255,255,255,.8);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
-h1{font-size:32px;margin:0 0 5px;color:#fff;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.5)}
-.slogan{color:#fff;font-weight:bold;margin:0;font-size:19px;text-shadow:0 1px 5px rgba(0,0,0,.5)}
+h1{font-size:26px;margin:0 0 5px;color:#fff;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.5);font-weight:700}
+.slogan{color:#fff;font-weight:600;margin:0;font-size:17px;text-shadow:0 1px 5px rgba(0,0,0,.5)}
 .content{padding:0 14px 24px;margin-top:-26px}
 .card{background:#fff;border-radius:22px;box-shadow:0 12px 30px rgba(8,25,55,.14);padding:24px 18px 20px;border:1px solid #eee3c8}
-h2{font-size:21px;color:var(--c1);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
+h2{font-size:19px;color:var(--c1);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
 h2:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--c2),var(--c3),transparent)}
-label{font-weight:bold;font-size:21px;color:#26324a}
-input,select{width:100%;padding:18px 14px;font-size:21px;margin:6px 0 14px;border:1.5px solid #d9dee8;border-radius:16px;background:#fff}
+label{font-weight:600;font-size:17px;color:#26324a}
+input,select{width:100%;padding:14px 12px;font-size:18px;margin:6px 0 14px;border:1.5px solid #d9dee8;border-radius:16px;background:#fff;font-family:inherit}
 input:focus,select:focus{outline:none;border-color:var(--c2);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
-button{width:100%;padding:19px;font-size:21px;font-weight:bold;background:var(--grad);color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25);margin-bottom:10px}
+button{width:100%;padding:15px;font-size:18px;font-weight:700;background:var(--grad);color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25);margin-bottom:10px;font-family:inherit}
 button:active{transform:scale(.99)}
 .white{background:#fff!important;color:var(--c1)!important;box-shadow:none;border:1.5px solid var(--c2)!important}
 #r{margin-top:20px;font-size:19px;line-height:1.9;background:var(--grad);color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:18px;padding:14px 18px}
@@ -40,7 +41,7 @@ th{background:var(--c1);color:#fff}
 #history{margin-top:20px}
 .gold{background:linear-gradient(150deg,#e6b800,#b8860b)!important;color:#fff!important;border:none!important}
 .green{background:linear-gradient(150deg,#128c4a,#1eb856)!important;color:#fff!important;border:none!important}
-.premium{margin-top:22px;border:2px solid var(--c2);border-radius:18px;padding:16px;background:linear-gradient(160deg,#fffaf0,#fff);line-height:1.8}
+.premium{display:none!important}
 .goalres{margin-top:12px;background:#eaf7ef;border-radius:14px;padding:12px;line-height:1.9;font-size:19px}
 .goalres:empty{display:none}
 .tip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.5);border-radius:12px;padding:8px 12px;margin:10px 0;line-height:1.7;font-size:17px}
@@ -111,17 +112,7 @@ ul{padding-inline-start:20px}
 <div class="premium">
 <h2 id="t_protitle" style="justify-content:center">👑 النسخة الكاملة</h2>
 <div id="proLock">
-<p id="t_prodesc">علاش النسخة الكاملة حسن ليك؟
-✅ شوف واش كتتحسن ولا كترجع اللور، شهر بشهر في رسم بياني
-✅ جمع لطوموبيل والدار والزواج في نفس الوقت، بلا حدود
-✅ عرف إمتى غادي تسالي الكريدي، وشحال غادي تربح إلا زدتي شوية كل شهر
-✅ قبل ما تشري شي حاجة غالية، عرف واش تقدر عليها ولا لا
-✅ وجد راسك لرمضان والعيد والدخول المدرسي بلا ما تتفاجأ
-✅ احسب الزكاة ديالك، وحمي أرقامك بقفل سري
-✅ تقرير PDF ونسخة احتياطية، أرقامك ما يضيعوش
-✅ عرف شحال كتربح في النهار وفي الساعة، واحسب الساعات الزايدة
-✅ احسب نتا ومراتك بجوج، الدخل والمصاريف مجموعين
-✅ خلاص مرة وحدة، بلا اشتراك كل شهر</p>
+<p id="t_prodesc">علاش النسخة الكاملة حسن ليك؟</p>
 <p class="oldprice"><s id="t_oldprice">80 درهم</s><span class="discount" id="t_discount">تخفيض -50%</span></p>
 <button type="button" class="green" id="t_buywa" onclick="buyWA()">💬 خلص في واتساب بـ39,99 درهم</button>
 <p class="paynote" id="t_paynote">خلص بـ Cash Plus ولا Wafacash ولا اللي بغيتي: 39,99 درهم + رسوم الإرسال</p>
@@ -264,13 +255,13 @@ es:{dir:'ltr',title:'Salario y resto neto',slogan:'A donde va tu salario? Ahora 
 sw:{dir:'ltr',title:'Mshahara na Kilichobaki',slogan:'Mshahara wako unaenda wapi? Sasa utajua',country:'Nchi',brut:'Mshahara unaopokea kila mwezi',opt:'Acha wazi kama huna',enfants:'Watoto',mutuelle:'Bima ya mwezi',dep:'Gharama za mwezi',loyer:'Kodi ya nyumba',factures:'Maji, umeme, intaneti',nourriture:'Chakula',transport:'Usafiri na mafuta',sante:'Matibabu na dawa',sport:'Michezo na burudani',aide:'Msaada kwa familia',ecole:'Shule ya watoto',poche:'Pesa za watoto',credits:'Mikopo',epargne:'Akiba',autresdep:'Gharama nyingine',calc:'🧮 Kokotoa',share:'Tuma WhatsApp',ex:'Mfano: ',totaldep:'Jumla ya gharama',pct:'Sehemu ya kipato uliyotumia',reste:'Kilichobaki kwako',warn:'Gharama zinazidi kipato, utapungukiwa',msg:'Nimekokotoa gharama zangu na kilichobaki. Jaribu pia:'},
 zgh:{dir:'ltr',title:'ⴰⵎⵓⵔ ⴷ ⵓⵢⵍⵍⵉ ⵔⴰⴷ ⵉⵇⵇⵉⵎⵏ',slogan:'ⵎⴰⵏⵉⴽ ⵉⵜⵜⴷⴷⵓ ⵓⵎⵓⵔ ⵏⵏⴽ? ⴷⴰⴱⴰ ⵔⴰⴷ ⵜⵙⵙⵏⴷ',country:'ⵜⴰⵎⴰⵣⵉⵔⵜ',brut:'ⴰⵎⵓⵔ ⵍⵍⵉ ⴽⵜⵛⴷⴷⵓ ⴽⵓ ⴰⵢⵢⵓⵔ',opt:'ⵊⵊ ⵜⵏ ⵉⵍⵎⴰⵏ',enfants:'ⵉⵔⴰⵡⵏ',mutuelle:'ⴰⵙⵓⵔⴰⵏⵙ ⵏ ⵓⵢⵢⵓⵔ',dep:'ⵉⵙⵔⴰⴼⵏ ⵏ ⵓⵢⵢⵓⵔ',loyer:'ⴰⴽⵔⴰⵢ',factures:'ⴰⵎⴰⵏ, ⵜⴰⴼⴰⵡⵜ, ⴰⵏⵜⵉⵔⵏⵉⵜ',nourriture:'ⵜⴰⵇⴷⵢⴰ ⴷ ⵓⵛⵛⵉ',transport:'ⴰⵎⵓⴷⴷⵓ ⴷ ⵓⴱⵏⵣⵉⵏ',sante:'ⴰⵙⵊⵊⵉ ⴷ ⵉⵙⴰⴼⴰⵔⵏ',sport:'ⴰⵔⵢⴰⴹⴰ ⴷ ⵓⵜⵔⴼⵉⵀ',aide:'ⵜⴰⵡⵙⵙⴰ ⵏ ⵜⵡⵊⴰ',ecole:'ⵜⵉⵏⵎⵍ ⵏ ⵉⵔⴰⵡⵏ',poche:'ⵍⵎⵚⵔⵓⴼ ⵏ ⵉⵔⴰⵡⵏ',credits:'ⵉⵔⴹⴰⵍⵏ',epargne:'ⴰⵙⵏⵊⵎ',autresdep:'ⵉⵙⵔⴰⴼⵏ ⵢⴰⴹⵏⵉⵏ',calc:'🧮 ⵙⵉⴹⵏ',share:'ⵙⵙⵉⴼⴹ ⴳ ⵡⴰⵜⵙⴰⴱ',ex:'ⴰⵎⴷⵢⴰ: ',totaldep:'ⴰⵎⵓⵏ ⵏ ⵉⵙⵔⴰⴼⵏ',pct:'ⵜⴰⵏⵉⵙⴱⴰ ⵍⵍⵉ ⵜⵚⵔⴼⴷ',reste:'ⴰⵢⵍⵍⵉ ⵔⴰⴷ ⴰⴽ ⵉⵇⵇⵉⵎⵏ',warn:'ⵉⵙⵔⴰⴼⵏ ⵓⴳⴳⴰⵔ ⵏ ⵓⴷⵅⵍ, ⵔⴰⴷ ⴰⴽ ⵉⵏⵇⵇⵚ',msg:'ⵙⵉⴹⵏⵖ ⵉⵙⵔⴰⴼⵏ ⵉⵏⵓ. ⴰⵔⵎ ⴽⵢⵢⵉ ⴰⵡⴷ:'}};
 const PREMIUM={
-ar:['👑 النسخة الكاملة','علاش النسخة الكاملة حسن ليك؟\n✅ شوف واش كتتحسن ولا كترجع اللور، شهر بشهر في رسم بياني\n✅ جمع لطوموبيل والدار والزواج في نفس الوقت، بلا حدود\n✅ عرف إمتى غادي تسالي الكريدي، وشحال غادي تربح إلا زدتي شوية كل شهر\n✅ قبل ما تشري شي حاجة غالية، عرف واش تقدر عليها ولا لا\n✅ وجد راسك لرمضان والعيد والدخول المدرسي بلا ما تتفاجأ\n✅ احسب الزكاة ديالك، وحمي أرقامك بقفل سري\n✅ تقرير PDF ونسخة احتياطية، أرقامك ما يضيعوش\n✅ عرف شحال كتربح في النهار وفي الساعة، واحسب الساعات الزايدة\n✅ احسب نتا ومراتك بجوج، الدخل والمصاريف مجموعين\n✅ خلاص مرة وحدة، بلا اشتراك كل شهر','80 درهم','تخفيض -50%','💬 خلص في واتساب بـ39,99 درهم','خلص بـ Cash Plus ولا Wafacash ولا اللي بغيتي: 39,99 درهم + رسوم الإرسال','🏦 خلص بالبنك بـ50 درهم','تحويل بنكي: 50 درهم، صيفط لينا في واتساب ونعطيوك الـ RIB','عندك كود التفعيل؟ دخلو هنا','🔓 فعل النسخة الكاملة','الكود غلط، تأكد منو وعاود.'],
-fr:['👑 Version complete','Pourquoi la version complete est meilleure pour toi ?\n✅ Vois si tu progresses ou si tu recules, mois par mois en graphique\n✅ Epargne pour la voiture, la maison et le mariage en meme temps, sans limite\n✅ Sais quand tu finiras ton credit, et ce que tu gagnes en payant un peu plus\n✅ Avant un gros achat, sais si tu peux te le permettre\n✅ Prepare Ramadan, lAïd et la rentree sans mauvaise surprise\n✅ Calcule ta zakat et protege tes chiffres avec un code secret\n✅ Rapport PDF et sauvegarde, tes donnees ne se perdent pas\n✅ Sais combien tu gagnes par jour et par heure, heures supplementaires comprises\n✅ Calcule a deux, revenus et depenses ensemble\n✅ Tu paies une seule fois, sans abonnement chaque mois','80 MAD','Promo -50%','💬 Payer sur WhatsApp : 39,99 MAD','Cash Plus, Wafacash ou autre : 39,99 MAD + frais denvoi','🏦 Payer par banque : 50 MAD','Virement : 50 MAD, ecris-nous sur WhatsApp pour le RIB','Tu as un code dactivation ?','🔓 Activer la version complete','Code incorrect, verifie et reessaie.'],
-en:['👑 Full version','Why is the full version better for you?\n✅ See if you are improving or going backwards, month by month in a chart\n✅ Save for a car, a house and a wedding at the same time, no limits\n✅ Know when your loan ends, and what you gain by paying a bit more\n✅ Before a big purchase, know if you can afford it\n✅ Get ready for Ramadan, Eid and school costs with no surprises\n✅ Calculate your zakat and protect your numbers with a secret PIN\n✅ PDF report and backup, your data is never lost\n✅ Know what you earn per day and per hour, overtime included\n✅ Calculate as a couple, income and expenses together\n✅ Pay once, no monthly subscription','80 MAD','-50% off','💬 Pay on WhatsApp: 39.99 MAD','Cash Plus, Wafacash or your choice: 39.99 MAD + sending fees','🏦 Pay by bank: 50 MAD','Bank transfer: 50 MAD, message us on WhatsApp for the RIB','Have an activation code? Enter it here','🔓 Activate full version','Wrong code, check it and try again.'],
-pt:['👑 Versao completa','Grafico dos meses, objetivos ilimitados, simulacao de aumento, plano de dividas, regra 50/30/20, consegues comprar, despesas sazonais, zakat, codigo secreto, resumo anual, relatorio PDF e copia de seguranca.','80 MAD','Promocao -50%','💬 Pagar no WhatsApp: 39,99 MAD','Cash Plus, Wafacash ou outro: 39,99 MAD + taxas de envio','🏦 Pagar pelo banco: 50 MAD','Transferencia: 50 MAD, fala connosco no WhatsApp para o RIB','Tens um codigo de ativacao?','🔓 Ativar versao completa','Codigo errado, verifica e tenta outra vez.'],
-es:['👑 Version completa','Por que la version completa es mejor para ti?\n✅ Mira si mejoras o empeoras, mes a mes en un grafico\n✅ Ahorra para el coche, la casa y la boda a la vez, sin limites\n✅ Sabe cuando terminaras tu deuda y cuanto ganas si pagas un poco mas\n✅ Antes de comprar algo caro, sabe si puedes pagarlo\n✅ Preparate para Ramadan, el Eid y la vuelta al cole sin sorpresas\n✅ Calcula tu zakat y protege tus numeros con un codigo secreto\n✅ Informe PDF y copia de seguridad, tus datos no se pierden\n✅ Sabe cuanto ganas por dia y por hora, con horas extra\n✅ Calcula en pareja, ingresos y gastos juntos\n✅ Pagas una sola vez, sin suscripcion cada mes','80 MAD','Descuento -50%','💬 Pagar por WhatsApp: 39,99 MAD','Cash Plus, Wafacash o lo que quieras: 39,99 MAD + gastos de envio','🏦 Pagar por banco: 50 MAD','Transferencia: 50 MAD, escribenos por WhatsApp para el RIB','Tienes un codigo de activacion?','🔓 Activar version completa','Codigo incorrecto, revisalo e intentalo otra vez.'],
-sw:['👑 Toleo kamili','Grafu ya miezi, malengo yasiyo na kikomo, uigaji wa nyongeza ya mshahara, mpango wa madeni, mgawanyo 50/30/20, unaweza kununua, gharama za msimu, zakat, nenosiri, muhtasari wa mwaka, ripoti PDF na nakala.','80 MAD','Punguzo -50%','💬 Lipa WhatsApp: 39.99 MAD','Cash Plus, Wafacash au unavyotaka: 39.99 MAD + ada za kutuma','🏦 Lipa kwa benki: 50 MAD','Uhamisho wa benki: 50 MAD, tuandikie WhatsApp kwa RIB','Una msimbo wa kuwezesha?','🔓 Washa toleo kamili','Msimbo si sahihi, hakiki na ujaribu tena.'],
-zgh:['👑 ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','ⴰⵔⵙⵎ ⵏ ⵉⵢⵢⵓⵔⵏ, ⵉⵀⴷⴰⴼⵏ ⵡⴰⵔ ⴰⵎⵓⵔ, ⴰⵙⵉⵎⵢⵓⵍⴰⵙⵢⵓⵏ ⵏ ⵜⵣⵣⵉⵜ, ⵜⴰⵖⴰⵔⴰⵙⵜ ⵏ ⵓⵔⴹⴰⵍ, 50/30/20, ⵎⴰⵏⵉⴽ ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵙⵖⴷ, ⵉⵙⵔⴰⴼⵏ ⵏ ⵓⵎⵓⵙⵎ, ⴰⵣⴰⴽⴰⵜ, ⴰⵔⵎⵣ ⴰⵎⵙⵔⵉ, ⴰⵎⵍⵅⵚ ⵏ ⵓⵙⴳⴳⵯⴰⵙ, PDF ⴷ ⵜⵏⵙⵙⵅⵜ.','80 MAD','-50%','💬 ⵅⵍⵍⵚ ⴳ WhatsApp: 39,99 MAD','Cash Plus, Wafacash ⵏⵖ ⴰⵢⵍⵍⵉ ⵜⵔⵉⴷ: 39,99 MAD + ⵔⵓⵙⵓⵎ','🏦 ⵅⵍⵍⵚ ⵙ ⵍⴱⴰⵏⴽ: 50 MAD','ⴰⵜⵃⵡⵉⵍ ⴰⴱⴰⵏⴽⵉ: 50 MAD, ⴰⵔⴰ ⴰⵖ ⴳ WhatsApp ⵉ RIB','ⵍⵍⴰ ⴷⴰⵔⴽ ⴽⵓⴷ ⵏ ⵓⵙⵙⵉⴷⴷ?','🔓 ⵙⵙⵉⴷⴷ ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','ⴰⴽⵓⴷ ⵉⵅⵙⵔ, ⵄⴰⵡⴷ.']};
+ar:['👑 النسخة الكاملة','','80 درهم','تخفيض -50%','💬 خلص في واتساب بـ39,99 درهم','خلص بـ Cash Plus ولا Wafacash ولا اللي بغيتي: 39,99 درهم + رسوم الإرسال','🏦 خلص بالبنك بـ50 درهم','تحويل بنكي: 50 درهم، صيفط لينا في واتساب ونعطيوك الـ RIB','عندك كود التفعيل؟ دخلو هنا','🔓 فعل النسخة الكاملة','الكود غلط، تأكد منو وعاود.'],
+fr:['👑 Version complete','','80 MAD','Promo -50%','💬 Payer sur WhatsApp : 39,99 MAD','Cash Plus, Wafacash ou autre : 39,99 MAD + frais denvoi','🏦 Payer par banque : 50 MAD','Virement : 50 MAD, ecris-nous sur WhatsApp pour le RIB','Tu as un code dactivation ?','🔓 Activer la version complete','Code incorrect, verifie et reessaie.'],
+en:['👑 Full version','','80 MAD','-50% off','💬 Pay on WhatsApp: 39.99 MAD','Cash Plus, Wafacash or your choice: 39.99 MAD + sending fees','🏦 Pay by bank: 50 MAD','Bank transfer: 50 MAD, message us on WhatsApp for the RIB','Have an activation code? Enter it here','🔓 Activate full version','Wrong code, check it and try again.'],
+pt:['👑 Versao completa','','80 MAD','Promocao -50%','💬 Pagar no WhatsApp: 39,99 MAD','Cash Plus, Wafacash ou outro: 39,99 MAD + taxas de envio','🏦 Pagar pelo banco: 50 MAD','Transferencia: 50 MAD, fala connosco no WhatsApp para o RIB','Tens um codigo de ativacao?','🔓 Ativar versao completa','Codigo errado, verifica e tenta outra vez.'],
+es:['👑 Version completa','','80 MAD','Descuento -50%','💬 Pagar por WhatsApp: 39,99 MAD','Cash Plus, Wafacash o lo que quieras: 39,99 MAD + gastos de envio','🏦 Pagar por banco: 50 MAD','Transferencia: 50 MAD, escribenos por WhatsApp para el RIB','Tienes un codigo de activacion?','🔓 Activar version completa','Codigo incorrecto, revisalo e intentalo otra vez.'],
+sw:['👑 Toleo kamili','','80 MAD','Punguzo -50%','💬 Lipa WhatsApp: 39.99 MAD','Cash Plus, Wafacash au unavyotaka: 39.99 MAD + ada za kutuma','🏦 Lipa kwa benki: 50 MAD','Uhamisho wa benki: 50 MAD, tuandikie WhatsApp kwa RIB','Una msimbo wa kuwezesha?','🔓 Washa toleo kamili','Msimbo si sahihi, hakiki na ujaribu tena.'],
+zgh:['👑 ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','','80 MAD','-50%','💬 ⵅⵍⵍⵚ ⴳ WhatsApp: 39,99 MAD','Cash Plus, Wafacash ⵏⵖ ⴰⵢⵍⵍⵉ ⵜⵔⵉⴷ: 39,99 MAD + ⵔⵓⵙⵓⵎ','🏦 ⵅⵍⵍⵚ ⵙ ⵍⴱⴰⵏⴽ: 50 MAD','ⴰⵜⵃⵡⵉⵍ ⴰⴱⴰⵏⴽⵉ: 50 MAD, ⴰⵔⴰ ⴰⵖ ⴳ WhatsApp ⵉ RIB','ⵍⵍⴰ ⴷⴰⵔⴽ ⴽⵓⴷ ⵏ ⵓⵙⵙⵉⴷⴷ?','🔓 ⵙⵙⵉⴷⴷ ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','ⴰⴽⵓⴷ ⵉⵅⵙⵔ, ⵄⴰⵡⴷ.']};
 function setPremium(){try{let p=PREMIUM[L];['protitle','prodesc','oldprice','discount','buywa','paynote','buybank','banknote','codelabel','unlock'].forEach((k,i)=>{let el=document.getElementById('t_'+k);if(el)el.textContent=p[i];});}catch(e){}}
 function buildCountries(){let s=document.getElementById('country');if(!s)return;s.innerHTML='';COUNTRIES.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c[1]+' ('+c[2]+')';s.appendChild(o);});}
 function setCountry(){let c=COUNTRIES[document.getElementById('country').value];if(!c)return;CUR=c[2];setLang(c[3]);updateFlagBox();}
@@ -407,5 +398,3 @@ try{buildCountries();load();setCountry();let saved=document.getElementById('prof
 </script>
 </body>
 </html>
-
-
