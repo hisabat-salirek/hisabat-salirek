@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -7,23 +7,25 @@
 <meta name="theme-color" content="#3a0000">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--c1:#3a0000;--c2:#C1272D;--c3:#006233;--grad:linear-gradient(150deg,#3a0000,#C1272D 55%,#006233)}
+:root{color-scheme:light only !important;--c1:#3a0000;--c2:#C1272D;--c3:#006233;--grad:linear-gradient(150deg,#3a0000,#C1272D 55%,#006233)}
 *{box-sizing:border-box}
-body{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',Arial,sans-serif;background:linear-gradient(160deg,#eef1f6,#f7f1e3);margin:0;padding:8px;min-height:100vh}
-.box{max-width:600px;margin:auto;background:#fff;border-radius:28px;box-shadow:0 18px 45px rgba(8,25,55,.25);overflow:hidden;border:2px solid var(--c2)}
-.header{background:var(--grad);padding:26px 20px 50px;color:#fff}
+html{color-scheme:light only !important}
+body{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',Arial,sans-serif;background:#f7f1e3 !important;margin:0;padding:8px;min-height:100vh;color:#000 !important}
+.box{max-width:600px;margin:auto;background:#fff !important;border-radius:28px;box-shadow:0 18px 45px rgba(8,25,55,.25);overflow:hidden;border:2px solid var(--c2)}
+.header{background:var(--grad);padding:20px 14px 36px;color:#fff}
 .top{display:flex;justify-content:flex-end;margin-bottom:14px}
-#lang{width:auto;padding:10px 14px;border-radius:20px;font-size:17px;margin:0;border:1px solid #fff;background:rgba(255,255,255,.95);color:var(--c1);font-weight:bold;font-family:inherit}
-.headrow{display:flex;align-items:center;gap:16px}
-.logo{flex:0 0 78px;width:78px;height:78px;background:linear-gradient(150deg,rgba(0,0,0,.4),rgba(255,255,255,.15));border:2px solid rgba(255,255,255,.8);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
-h1{font-size:26px;margin:0 0 5px;color:#fff;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.5);font-weight:700}
-.slogan{color:#fff;font-weight:600;margin:0;font-size:17px;text-shadow:0 1px 5px rgba(0,0,0,.5)}
+#lang{width:auto;padding:10px 14px;border-radius:20px;font-size:17px;margin:0;border:1px solid #fff;background:#fff !important;color:#000 !important;font-weight:bold;font-family:inherit}
+.headrow{display:flex;align-items:center;gap:10px}
+.logo{flex:0 0 58px;width:58px;height:58px;background:linear-gradient(150deg,rgba(0,0,0,.4),rgba(255,255,255,.15));border:2px solid rgba(255,255,255,.8);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+h1{font-size:21px;margin:0;color:#fff;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.5);font-weight:700}
+.slogan{color:#fff;font-weight:600;margin:4px 0 0;font-size:14px;text-shadow:0 1px 5px rgba(0,0,0,.5)}
 .content{padding:0 14px 24px;margin-top:-26px}
-.card{background:#fff;border-radius:22px;box-shadow:0 12px 30px rgba(8,25,55,.14);padding:24px 18px 20px;border:1px solid #eee3c8}
+.card{background:#fff !important;border-radius:22px;box-shadow:0 12px 30px rgba(8,25,55,.14);padding:24px 18px 20px;border:1px solid #eee3c8}
 h2{font-size:19px;color:var(--c1);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
 h2:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--c2),var(--c3),transparent)}
 label{font-weight:600;font-size:17px;color:#26324a}
-input,select{width:100%;padding:14px 12px;font-size:18px;margin:6px 0 14px;border:1.5px solid #d9dee8;border-radius:16px;background:#fff;font-family:inherit;color:#000}
+input,select{width:100%;padding:14px 12px;font-size:18px;margin:6px 0 14px;border:1.5px solid #d9dee8;border-radius:16px;background:#fff !important;font-family:inherit;color:#000 !important}
+input::placeholder{color:#888 !important}
 input:focus,select:focus{outline:none;border-color:var(--c2);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
 button{width:100%;padding:15px;font-size:18px;font-weight:700;background:var(--grad);color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25);margin-bottom:10px;font-family:inherit}
 button:active{transform:scale(.99)}
@@ -44,12 +46,6 @@ th{background:var(--c1);color:#fff}
 #t_opt{text-align:center;color:#8a6508;background:#fff8e1;border:1px solid #e7dcc0;border-radius:12px;padding:12px;font-size:17px;margin:14px 0 4px}
 .freebox{background:#fff8e1;border:1.5px solid #e7dcc0;border-radius:16px;padding:14px;margin:10px 0 14px}
 .retbox{background:#eef7ee;border:1.5px solid #c8e6c9;border-radius:16px;padding:14px;margin:10px 0 14px}
-.probox{background:linear-gradient(150deg,#1a1a2e,#16213e);color:#fff;border-radius:22px;padding:22px 18px;margin-top:24px;text-align:center;border:2px solid #FFD700}
-.probox h2{color:#FFD700;justify-content:center}
-.probox h2:after{display:none}
-.probox p{line-height:1.9;font-size:16px}
-.pro-price{font-size:28px;font-weight:bold;color:#FFD700;margin:10px 0}
-.pro-btn{background:linear-gradient(150deg,#FFD700,#FFA500)!important;color:#000!important;border:none!important}
 </style>
 </head>
 <body>
@@ -118,79 +114,4 @@ th{background:var(--c1);color:#fff}
 <label id="t_rtests">التحاليل (MAD)</label><input id="r_tests" type="number" placeholder="مثال: 200">
 <div id="retOut" class="goalres"></div>
 </div>
-<div id="w_revenu2"><label id="t_autre">إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك (MAD)</label><input id="revenu2" type="number" placeholder="مثال: 1000"></div>
-<div id="w_enfants"><label id="t_enfants">عدد الوليدات</label><input id="enfants" type="number" placeholder="مثال: 2"></div>
-<div id="w_mutuelle"><label id="t_mutuelle">التأمين اللي كتخلصو كل شهر (MAD)</label><input id="mutuelle" type="number" placeholder="مثال: 150"></div>
-<h2 id="t_dep">مصاريف الشهر</h2>
-<div id="w_loyer"><label id="t_loyer">الكراء (MAD)</label><input id="loyer" type="number" placeholder="مثال: 2000"></div>
-<div id="w_factures"><label id="t_factures">الماء والضو والإنترنت (MAD)</label><input id="factures" type="number" placeholder="مثال: 400"></div>
-<div id="w_nourriture"><label id="t_nourriture">التقدية والماكلة (MAD)</label><input id="nourriture" type="number" placeholder="مثال: 1500"></div>
-<div id="w_transport"><label id="t_transport">النقل والبنزين (MAD)</label><input id="transport" type="number" placeholder="مثال: 500"></div>
-<div id="w_sante"><label id="t_sante">العلاج والأدوية (MAD)</label><input id="sante" type="number" placeholder="مثال: 300"></div>
-<div id="w_sport"><label id="t_sport">الرياضة / المقهى / الترفيه... (MAD)</label><input id="sport" type="number" placeholder="مثال: 250"></div>
-<div id="w_aide"><label id="t_aide">الفلوس لي كتعاون بيها الوالدين والعائلة (MAD)</label><input id="aide" type="number" placeholder="مثال: 1000"></div>
-<div id="w_ecole"><label id="t_ecole">مدرسة الوليدات (MAD)</label><input id="ecole" type="number" placeholder="مثال: 800"></div>
-<div id="w_nafaqa"><label id="t_nafaqa">النفقة لي كتخلصها كل شهر (MAD)</label><input id="nafaqa" type="number" placeholder="مثال: 1000"></div>
-<div id="w_poche"><label id="t_poche">مصروف الوليدات (MAD)</label><input id="poche" type="number" placeholder="مثال: 300"></div>
-<div id="w_credits"><label id="t_credits">الكريدي لي عليك (MAD)</label><input id="credits" type="number" placeholder="مثال: 1000"></div>
-<div id="w_epargne"><label id="t_epargne">التوفير (MAD)</label><input id="epargne" type="number" placeholder="مثال: 500"></div>
-<div id="w_autresdep"><label id="t_autresdep">مصاريف أخرى (MAD)</label><input id="autresdep" type="number" placeholder="مثال: 300"></div>
-<h2 id="t_goal">🎯 هدف التوفير</h2>
-<label id="t_goalname">شنو بغيتي تجمع ليه؟</label><select id="goalname"><option>الزواج</option><option>طوموبيل</option><option>دار</option><option>مشروع</option><option>السفر ✈️</option><option>حاجة أخرى</option></select>
-<label id="t_goalamount">شحال خاصك تجمع؟ (MAD)</label><input id="goalamount" type="number" placeholder="مثال: 30000">
-<label id="t_goalmonths">في شحال من شهر؟</label><input id="goalmonths" type="number" placeholder="مثال: 12">
-<button type="button" id="t_goalcalc" class="white" onclick="calcGoal()">احسب الهدف</button>
-<div id="goalr" class="goalres"></div>
-<h2 id="t_remind">⏰ منبه نهار الصالير</h2>
-<label id="t_payday">نهار الصالير في الشهر</label><input id="payday" type="number" min="1" max="31" placeholder="28">
-<label id="t_paytime">ساعة التنبيه</label><input id="paytime" type="time" value="09:00">
-<button type="button" id="t_enable" onclick="enableReminder()">فعل المنبه</button>
-<button type="button" id="t_test" class="white" onclick="testReminder()">جرب التنبيه</button>
-<div id="remindMsg" style="font-size:16px;color:#0a7d42;margin-bottom:14px"></div>
-<button id="t_calc" onclick="calc()">🧮 احسب النتيجة</button>
-<div id="r"></div>
-<button id="share" onclick="shareWA()">صيفطها في واتساب</button>
-<button id="pdfBtn" class="white" onclick="exportPDF()">📄 تصدير PDF 🔒 PRO</button>
-<div id="history"></div>
-<div class="probox" id="proBox">
-<h2>💎 النسخة المدفوعة - PRO</h2>
-<p>المجانية كتوريك فين كيمشي صاليرك<br>المدفوعة كتعاونك تجمع فلوس الدار و الطوموبيل</p>
-<p>✅ 📄 تصدير PDF - تقرير زوين للبنك / للعائلة<br>✅ 🎯 أهداف بلا حدود - دار + طوموبيل + زواج<br>✅ 📅 سجل عام كامل + مقارنة بين الشهور<br>✅ ⏰ منبه واتساب نهار الصالير<br>✅ 💼 حساب الخدام الحر PRO - فاتورات + تتبع الكليان</p>
-<div class="pro-price">29 درهم / شهر<br><span style="font-size:16px">ولا 199 درهم / عام - كتربح 2 شهور فابور</span></div>
-<button class="pro-btn" onclick="buyPro()">💎 بغيت نفعل PRO</button>
-<p style="font-size:13px;opacity:.8">كتدفع مرة وحدة، و كتوصلك كلمة السر ديال PRO في واتساب</p>
-<div id="proCodeBox" style="display:none;margin-top:12px"><input id="proCode" placeholder="دخل كود PRO هنا" style="color:#000"><button class="pro-btn" onclick="checkProCode()">فعل الكود</button></div>
-<button class="white" style="background:transparent!important;color:#fff!important;border-color:#fff!important" onclick="document.getElementById('proCodeBox').style.display='block'">عندي كود PRO</button>
-</div>
-</div></div></div>
-<script>
-const WHATSAPP_NUMBER='212720730509';
-let L='ar',last=null,CUR='MAD';
-let IS_PRO=false;try{IS_PRO=localStorage.getItem('hisabat_pro')=='1';}catch(e){}
-const COUNTRIES=[
-['MA','MAD','ar',['#3a0000','#C1272D','#006233']],
-['DZ','DZD','ar',['#002e18','#006233','#d9d9d9']],
-['TN','TND','ar',['#440000','#E70013','#e6e6e6']],
-['EG','EGP','ar',['#0a0a0a','#CE1126','#C9A227']],
-['LY','LYD','ar',['#0a0a0a','#239E46','#CE1126']],
-['MR','MRU','ar',['#002e18','#00A95C','#FFC400']],
-['SN','XOF','fr',['#00331a','#00853F','#FDEF42']],
-['CI','XOF','fr',['#8a2f00','#E67E00','#005c2e']],
-['ML','XOF','fr',['#07401a','#FCD116','#CE1126']],
-['CM','XAF','fr',['#00331a','#CE1126','#FCD116']],
-['CD','CDF','fr',['#002a55','#CE1126','#FCD116']],
-['NG','NGN','en',['#00331f','#008751','#d9d9d9']],
-['GH','GHS','en',['#5c000a','#CE1126','#FCD116']],
-['KE','KES','sw',['#000000','#922529','#E53935']],
-['TZ','TZS','sw',['#00331a','#1EB53A','#FCD116']],
-['UG','UGX','sw',['#000000','#D21034','#FCD116']],
-['ZA','ZAR','en',['#005c38','#001a5c','#005c38']],
-['ET','ETB','en',['#00331a','#FCDD09','#CE1126']],
-['AO','AOA','pt',['#000000','#CC092F','#FFCC00']],
-['MZ','MZN','pt',['#00331a','#CE1126','#FCD116']]];
-function applyTheme(){try{let c=COUNTRIES[document.getElementById('country').value||0];if(!c)return;let th=c[3];let grad='linear-gradient(150deg,'+th[0]+','+th[1]+' 55%,'+th[2]+')';document.documentElement.style.setProperty('--c1',th[0]);document.documentElement.style.setProperty('--c2',th[1]);document.documentElement.style.setProperty('--c3',th[2]);document.documentElement.style.setProperty('--grad',grad);}catch(e){}}
-function updateFlagBox(){applyTheme();}
-const DEP=['nafaqa','loyer','factures','nourriture','transport','sante','sport','aide','ecole','poche','credits','epargne','autresdep'];
-const IDS=['brut','revenu2','enfants','mutuelle','f_prev1','f_prev2','f_unpaid','r_meds','r_doctor','r_tests'].concat(DEP);
-const HIDE={single_home:['revenu2','enfants','loyer','factures','ecole','nafaqa','poche'],single_rent:['revenu2','enfants','ecole','nafaqa','poche'],married_no:['nafaqa','enfants','ecole','poche'],married_kids:['nafaqa'],family:['nafaqa','enfants','ecole','poche'],student_work:['revenu2','enfants','nafaqa','poche'],divorced_kids:['ecole','poche'],retired:['nafaqa','enfants','ecole','poche','sante'],freelancer:['nafaqa']};
-const FREE_TXT={ar:['💼 حساب الخدام الحر','الدخل ديال الشهر اللي فات','الدخل ديال الشهر اللي قبلو','شحال عندك عند الكليان ما خلصوكش؟','دخلك الحقيقي (معدل 3 شهور):','كتدخل بنهار تقريبا:','صندوق الطوارئ اللي خاصك تجمعو (3 شهور ديال المصاريف):','عندك عند الكليان:','حسب مصاريفك على المعدل، ماشي على الشهر المزيان'],fr:['💼 Compte Freelance','Revenu du mois dernier','Revenu du mois davant','Combien tes clients te doivent ?','Ton vrai revenu (moyenne 3 mois) :','Tu gagnes par jour environ :','Fonds durgence a reunir (3 mois de depenses) :','Tes clients te doivent :','Base tes depenses sur la moyenne, pas sur le bon mois'],en:['💼 Freelancer account','Last month income','Month before income','How much do clients owe you?','Your real income (3-month average):','You earn per day about:','Emergency fund to save (3 months expenses):','Clients owe you:','Base expenses on the average, not on the good month'],pt:['💼 Conta Freelancer','Rendimento do mes passado','Rendimento do mes anterior','Quanto te devem os clientes?','Teu rendimento real (media 3 meses):','Ganhas por dia cerca de:','Fundo de emergencia (3 meses de despesas):','Clientes devem-te:','Baseia as despesas na media, nao no mes bom'],es:['💼 Cuenta Freelance','Ingreso del mes pasado','Ingreso del mes anterior','Cuanto te deben los clientes?','Tu ingreso real (media 3 meses):','Ganas al dia unos:','Fondo de emergencia (3 meses de
+<div id="w_revenu2"><label id="t_autre">إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك (MAD)</label><input id
