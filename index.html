@@ -63,8 +63,41 @@ th{background:var(--c1);color:#fff}
 <div><h1 id="t_title">حاسبة الصالير والربح الصافي</h1><p class="slogan" id="t_slogan">فين كيمشي صاليرك؟ دابا غادي تعرف</p></div>
 </div></div>
 <div class="content"><div class="card">
-<label id="t_country">الدولة</label><select id="country" onchange="setCountry()"></select>
-<label id="t_profile">شنو هي الحالة ديالك؟</label><select id="profile" onchange="applyProfile()"></select>
+<label id="t_country">الدولة</label>
+<select id="country" onchange="setCountry()">
+<option value="0">🇲🇦 Morocco (MAD)</option>
+<option value="1">🇩🇿 Algeria (DZD)</option>
+<option value="2">🇹🇳 Tunisia (TND)</option>
+<option value="3">🇪🇬 Egypt (EGP)</option>
+<option value="4">🇱🇾 Libya (LYD)</option>
+<option value="5">🇲🇷 Mauritania (MRU)</option>
+<option value="6">🇸🇳 Senegal (XOF)</option>
+<option value="7">🇨🇮 Cote d Ivoire (XOF)</option>
+<option value="8">🇲🇱 Mali (XOF)</option>
+<option value="9">🇨🇲 Cameroon (XAF)</option>
+<option value="10">🇨🇩 DR Congo (CDF)</option>
+<option value="11">🇳🇬 Nigeria (NGN)</option>
+<option value="12">🇬🇭 Ghana (GHS)</option>
+<option value="13">🇰🇪 Kenya (KES)</option>
+<option value="14">🇹🇿 Tanzania (TZS)</option>
+<option value="15">🇺🇬 Uganda (UGX)</option>
+<option value="16">🇿🇦 South Africa (ZAR)</option>
+<option value="17">🇪🇹 Ethiopia (ETB)</option>
+<option value="18">🇦🇴 Angola (AOA)</option>
+<option value="19">🇲🇿 Mozambique (MZN)</option>
+</select>
+<label id="t_profile">شنو هي الحالة ديالك؟</label>
+<select id="profile" onchange="applyProfile()">
+<option value="single_home">أعزب وساكن مع الوالدين</option>
+<option value="single_rent">أعزب وكاري بوحدي</option>
+<option value="married_no">متزوج بلا وليدات</option>
+<option value="married_kids" selected>متزوج وعندي وليدات</option>
+<option value="family">أنا اللي هاز العائلة</option>
+<option value="student_work">كنقرا وخدام في نفس الوقت</option>
+<option value="divorced_kids">مطلق مع الوليدات</option>
+<option value="retired">متقاعد</option>
+<option value="freelancer">خدام حر</option>
+</select>
 <p id="t_opt">في حالة عدم توفر المعلومة، اتركها فارغة</p>
 <label id="t_brut">الصالير لي كتشدو كل شهر (MAD)</label><input id="brut" type="number" placeholder="مثال: 8000">
 <div id="freelancerBox" class="freebox" style="display:none">
@@ -166,31 +199,30 @@ ar:['كنقرا وخدام في نفس الوقت','الصالير ديال ال
 fr:['Jetudie et je travaille','Salaire du travail pendant tes etudes','Frais detudes : inscription, livres, cours...'],
 en:['I study and work at the same time','Salary from your job while studying','Study costs: fees, books, courses...'],
 pt:['Estudo e trabalho ao mesmo tempo','Salario do trabalho enquanto estudas','Custos de estudo: inscricao, livros, cursos...'],
-es:['Estudio y
-function buildCountries(){let s=document.getElementById('country');if(!s)return;s.innerHTML='';COUNTRIES.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c[1]+' ('+c[2]+')';s.appendChild(o);});}
-function setCountry(){let c=COUNTRIES[document.getElementById('country').value];if(!c)return;CUR=c[2];setLang(c[3]);updateFlagBox();}
-function updateAutre(){try{let p=document.getElementById('profile').value||'married_kids';if(p=='retired'){document.getElementById('t_autre').textContent=(AUTRE[L].retired||AUTRE[L].single)+' ('+CUR+')';return;}if(p=='freelancer'){document.getElementById('t_autre').textContent=(AUTRE[L].freelancer||AUTRE[L].single)+' ('+CUR+')';return;}let married=p=='married_no'||p=='married_kids'||p=='divorced_kids';document.getElementById('t_autre').textContent=(married?AUTRE[L].married:AUTRE[L].single)+' ('+CUR+')';}catch(e){}}
-function calcFree(dep){
-  let ft=FREE_TXT[L];
-  let box=document.getElementById('freeOut');if(!box)return;
-  let cur=num('brut'),p1=num('f_prev1'),p2=num('f_prev2');
-  let count=1;let sum=cur;if(p1){sum+=p1;count++;}if(p2){sum+=p2;count++;}
-  let avg=sum/count;
-  let daily=avg/30;
-  let unpaid=num('f_unpaid');
-  let f=x=>'<span class="num">'+x.toFixed(2)+' '+CUR+'</span>';
-  let h='<b>'+ft[4]+'</b> <b>'+f(avg)+'</b><br><b>'+ft[5]+'</b> <b>'+f(daily)+'</b><br><b>'+ft[6]+'</b> <b>'+f(dep*3)+'</b>';
-  if(unpaid)h+='<br><b>'+ft[7]+'</b> <b>'+f(unpaid)+'</b>';
-  h+='<br><small>'+ft[8]+'</small>';
-  box.innerHTML=h;
-}
-function calcRet(healthTotal){
-  let rt=RET_TXT[L];
-  let box=document.getElementById('retOut');if(!box)return;
-  let pension=num('brut');
-  let daily=pension/30;
-  let f=x=>'<span class="num">'+x.toFixed(2)+' '+CUR+'</span>';
-  let h='<b>'+rt[4]+'</b> <b>'+f(healthTotal)+'</b><br><b>'+rt[5]+'</b> <b>'+f(daily)+'</b><br><b>'+rt[6]+'</b> <b>'+f(healthTotal*3)+'</b>';
-  box.innerHTML=h;
-}
-function applyProfile(){try{let p=document.getElementById('profile').value||'married_kids';let hide=HIDE[p]||[];['enfants','mutuelle'].concat(DEP).forEach(id=>{let w=document.getElementById('w_'+id);if(w)w.style.display=hide.includes(id)?'none':'block';});let fb=document.getElementById('freelancerBox');if(fb)fb.style.display=(p=='freelancer')?'block':'none';let rb=document.getElementById('retiredBox');if(rb)rb.style.display=(p=='retired')
+es:['Estudio y trabajo al mismo tiempo','Salario del trabajo mientras estudias','Gastos de estudio: matricula, libros, cursos...'],
+sw:['Ninasoma na kufanya kazi','Mshahara wa kazi unaposoma','Gharama za masomo: ada, vitabu, kozi...'],
+zgh:['ⵇⵇⵔⵖ ⴷ ⵅⴷⴷⵎⵖ ⴳ ⵢⴰⵏ ⵓⵡⵏⵣ','ⴰⵎⵓⵔ ⵏ ⵜⵅⴷⵎⵜ ⵎⵍⵍⵉ ⵜⵇⵇⵔⴷ','ⵉⵙⵔⴰⴼⵏ ⵏ ⵜⵖⵓⵔⵉ: ⴰⵙⵊⵊⵍ, ⵉⴷⵍⵉⵙⵏ...']};
+const PROF={
+ar:['شنو هي الحالة ديالك؟','أعزب وساكن مع الوالدين','أعزب وكاري بوحدي','متزوج بلا وليدات','متزوج وعندي وليدات','أنا اللي هاز العائلة','في العام غادي يجمع ليك'],
+fr:['Quelle est ta situation ?','Celibataire chez les parents','Celibataire, je loue seul','Marie sans enfants','Marie avec enfants','Je soutiens la famille','En un an, tu auras'],
+en:['What is your situation?','Single, living with parents','Single, renting alone','Married, no children','Married with children','I support my family','In one year, you will have'],
+pt:['Qual e a tua situacao?','Solteiro com os pais','Solteiro, alugo sozinho','Casado sem filhos','Casado com filhos','Sustento a familia','Num ano, teras'],
+es:['Cual es tu situacion?','Soltero con los padres','Soltero, alquilo solo','Casado sin hijos','Casado con hijos','Mantengo a la familia','En un ano, tendras'],
+sw:['Hali yako ni ipi?','Sijaoa, naishi na wazazi','Sijaoa, napanga peke yangu','Nimeoa, sina watoto','Nimeoa, nina watoto','Ninasaidia familia','Kwa mwaka, utakuwa na'],
+zgh:['ⵎⴰⵜⵜⴰ ⵍⵃⴰⵍⴰ ⵏⵏⴽ?','ⵓⵔ ⵛⴽⵉⵖ, ⴷⴷⵔⵖ ⴷ ⵉⵎⴰⵔⴰⵡⵏ','ⵓⵔ ⵛⴽⵉⵖ, ⴽⵔⵉⵖ ⵉⵅⴼ ⵉⵏⵓ','ⵛⴽⵉⵖ, ⵓⵔ ⵍⵍⵉⵏ ⵉⵔⴰⵡⵏ','ⵛⴽⵉⵖ, ⵍⵍⴰⵏ ⵉⵔⴰⵡⵏ','ⵏⴽⴽ ⴰⵢⴷ ⵉⵀⴰⵣⵣⵏ ⵜⵡⵊⴰ','ⴳ ⵓⵙⴳⴳⵯⴰⵙ ⵔⴰⴷ ⴰⴽ ⵉⵇⵇⵉⵎ']};
+const AUTRE={
+ar:{single:'إلا عندك دخل آخر من غير الصالير: خدمة زايدة، تجارة، كراء...',married:'إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك',retired:'إلا عندك دخل آخر من غير التقاعد: كراء، مساعدة الوليدات...',freelancer:'إلا عندك دخل آخر من غير هاد الشهر: مشروع آخر، كراء...'},
+fr:{single:'Autre revenu chaque mois',married:'Autre revenu ou aide de ton conjoint chaque mois',retired:'Autre revenu en plus de la pension',freelancer:'Autre revenu ce mois'},
+en:{single:'Other income every month',married:'Other income or spouse contribution every month',retired:'Other income besides pension',freelancer:'Other income this month'},
+pt:{single:'Outro rendimento cada mes',married:'Outro rendimento ou ajuda do conjuge cada mes',retired:'Outro rendimento alem da pensao',freelancer:'Outro rendimento este mes'},
+es:{single:'Otro ingreso cada mes',married:'Otro ingreso o ayuda de tu pareja cada mes',retired:'Otro ingreso ademas de la pension',freelancer:'Otro ingreso este mes'},
+sw:{single:'Kipato kingine kila mwezi',married:'Kipato kingine au msaada wa mwenza kila mwezi',retired:'Kipato kingine zaidi ya pensheni',freelancer:'Kipato kingine mwezi huu'},
+zgh:{single:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⴽⵓ ⴰⵢⵢⵓⵔ',married:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⵏⵖ ⵜⴰⵡⵙⵙⴰ ⵏ ⵓⵎⵢⴰⵡⴰⵙ',retired:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⵙⴳ ⵓⵎⵓⵔ ⵏ ⵉⵔⵣⵎ',freelancer:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⴳ ⵓⵢⵢⵓⵔ ⴰⴷ'}};
+const NEW={
+ar:{goal:'🎯 هدف التوفير',goalname:'شنو بغيتي تجمع ليه؟',goals:['الزواج','طوموبيل','دار','مشروع','السفر ✈️','حاجة أخرى'],goalamount:'شحال خاصك تجمع؟',goalmonths:'في شحال من شهر؟',goalcalc:'احسب الهدف',goalres:'باش تجمع',goalfor:'لـ',goalin:'في',goalmonth:'شهر، خاصك تخبي',goalper:'كل شهر',goalerr:'دخل المبلغ وعدد الشهور',tiprent:'⚠️ الكراء كياكل ليك كتر من 35% من دخلك، هادا بزاف.',tipdebt:'⚠️ الكريدي ثقيل عليك، كتر من 30% من دخلك.',tipsave:'💡 بقى ليك فائض، جرب تخبي غير 10% منو كل شهر.',tipfood:'⚠️ التقدية والماكلة كتاكل ليك كتر من 35% من دخلك.'},
+fr:{goal:'🎯 Objectif depargne',goalname:'Pour quoi epargnes-tu ?',goals:['Mariage','Voiture','Maison','Projet','Voyage ✈️','Autre'],goalamount:'Combien veux-tu reunir ?',goalmonths:'En combien de mois ?',goalcalc:'Calculer lobjectif',goalres:'Pour reunir',goalfor:'pour',goalin:'en',goalmonth:'mois, mets de cote',goalper:'chaque mois',goalerr:'Entre le montant et les mois',tiprent:'⚠️ Le loyer depasse 35% de ton revenu.',tipdebt:'⚠️ Les credits depassent 30% de ton revenu.',tipsave:'💡 Il te reste un surplus, epargne-en 10%.',tipfood:'⚠️ La nourriture depasse 35% de ton revenu.'},
+en:{goal:'🎯 Savings goal',goalname:'What are you saving for?',goals:['Wedding','Car','House','Project','Travel ✈️','Other'],goalamount:'How much do you need?',goalmonths:'In how many months?',goalcalc:'Calculate goal',goalres:'To save',goalfor:'for',goalin:'in',goalmonth:'months, put aside',goalper:'every month',goalerr:'Enter amount and months',tiprent:'⚠️ Rent is over 35% of your income.',tipdebt:'⚠️ Loans are over 30% of your income.',tipsave:'💡 You have a surplus, save 10% of it.',tipfood:'⚠️ Food is over 35% of your income.'},
+pt:{goal:'🎯 Objetivo de poupanca',goalname:'Para que estas a poupar?',goals:['Casamento','Carro','Casa','Projeto','Viagem ✈️','Outro'],goalamount:'Quanto precisas?',goalmonths:'Em quantos meses?',goalcalc:'Calcular objetivo',goalres:'Para juntar',goalfor:'para',goalin:'em',goalmonth:'meses, guarda',goalper:'cada mes',goalerr:'Insere o valor e os meses',tiprent:'⚠️ A renda passa 35% do rendimento.',tipdebt:'⚠️ Os creditos passam 30% do rendimento.',tipsave:'💡 Sobrou-te dinheiro, guarda 10%.',tipfood:'⚠️ A comida passa 35% do rendimento.'},
+es:{goal:'🎯 Objetivo de ahorro',goalname:'Para que ahorras?',goals:['Boda','Coche','Casa','Proyecto','Viaje ✈️','Otro'],goalamount:'Cuanto necesitas?',goalmonths:'En cuantos meses?',goalcalc:'Calcular objetivo',goalres:'Para reunir',goalfor:'para',goalin:'en',goalmonth:'meses, guarda',goalper:'cada mes',goalerr:'Introduce importe y meses',tiprent:'⚠️ El alquiler supera el 35% de tu ingreso.',tipdebt:'⚠️ Los prestamos superan el 30% de tu ingreso.',tipsave:'💡 Te sobra dinero, ahorra el 10%.',tipfood:'⚠️ La comida supera el 35% de tu ingreso.'},
+sw:{goal:'🎯 Lengo la akiba',goalname:'Unaweka akiba kwa ajili gani?',goals:['Harusi','Gari','Nyumba','Mradi','Safari ✈️','Nyingine'],goalamount:'Unahitaji kiasi gani?',goalmonths:'Kwa miezi mingapi?',goalcalc:'Kokotoa lengo',goalres:'Kukusanya',goalfor:'kwa',goalin:'kwa',goalmonth:'miezi, weka',goalper:'kila mwezi',goalerr:'Weka kiasi na miezi',tiprent:'⚠️ Kodi inapita 35% ya kipato chako.',tipdebt:'⚠️ Mikopo inapita 30% ya kipato chako.',tipsave:'💡 Umebakiwa na ziada, weka 10%.',tipfood:'⚠️ Chakula kinapita 35% ya kipato chako.'},
+zgh:{goal:'🎯 ⴰⵀⴷⴰⴼ ⵏ ⵓⵙⵏⵊⵎ',goalname:'ⵎⴰⵏⵉⴽ ⵜⵔⵉⴷ ⴰⴷ ⵜⵊⵎⵄⴷ?',goals:['ⴰⵣⵡⴰⵊ','ⵜⴰⵎⵓⴱⵉⵍ','ⵜⴰⴷⴷⴰⵔⵜ','ⴰⵎⵙⵏⴼⴰⵔ','ⴰⵎⵓⴷⴷⵓ ✈️','ⵜⴰⵖⴰⵡⵙⴰ ⵢⴰ
