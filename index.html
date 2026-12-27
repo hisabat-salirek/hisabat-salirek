@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -57,6 +57,10 @@ ul{padding-inline-start:20px}
 .flagBox{display:none}
 .kidsBox{background:#fff8e1;border:1.5px solid #e7dcc0;border-radius:16px;padding:14px;margin:14px 0}
 .kidsBox h2{margin-top:0}
+.free3{background:#fff8e1;border:1.5px solid #e7dcc0;border-radius:16px;padding:14px;margin:14px 0}
+.free3 h2{margin-top:0}
+.freeRes3{background:#eaf7ef;border-radius:12px;padding:12px;margin-top:10px;line-height:1.9;font-size:18px}
+.freeRes3:empty{display:none}
 @media print{button,#lang{display:none}}
 </style>
 </head>
@@ -81,6 +85,36 @@ ul{padding-inline-start:20px}
 <label id="t_brut">الصالير لي كتشدو كل شهر (MAD)</label><input id="brut" type="number" placeholder="مثال: 8000">
 <label id="t_autre">إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك (MAD)</label><input id="revenu2" type="number" placeholder="مثال: 1000">
 <div id="w_mutuelle"><label id="t_mutuelle">التأمين اللي كتخلصو كل شهر (MAD)</label><input id="mutuelle" type="number" placeholder="مثال: 150"></div>
+
+<div id="free3Box" style="display:none">
+<div class="free3">
+<h2>1️⃣ 💰 الدخل - 3 شهور</h2>
+<label>الدخل ديال الشهر اللي فات (MAD)</label>
+<input id="f_prev1" type="number" placeholder="مثال: 4000" oninput="calcFree3()">
+<label>الدخل ديال الشهر اللي قبلو (MAD)</label>
+<input id="f_prev2" type="number" placeholder="مثال: 8000" oninput="calcFree3()">
+<label>شحال عندك عند الكليان ما خلصوكش؟ (MAD)</label>
+<input id="f_unpaid" type="number" placeholder="مثال: 5000" oninput="calcFree3()">
+</div>
+<div class="free3">
+<h2>2️⃣ 📅 بنهار</h2>
+<label>شحال من نهار خدمتي هاد الشهر؟</label>
+<input id="f_days" type="number" placeholder="مثال: 20" oninput="calcFree3()">
+<label>شحال من ساعة كتخدم في النهار؟</label>
+<input id="f_hours" type="number" placeholder="مثال: 8" oninput="calcFree3()">
+</div>
+<div class="free3">
+<h2>3️⃣ 💼 مصاريف الخدمة</h2>
+<label>الإنترنت + الهاتف ديال الخدمة (MAD)</label>
+<input id="f_net" type="number" placeholder="مثال: 200" oninput="calcFree3()">
+<label>النقل للخدمة / البنزين (MAD)</label>
+<input id="f_trans" type="number" placeholder="مثال: 500" oninput="calcFree3()">
+<label>الأدوات / السلعة / كراء المحل (MAD)</label>
+<input id="f_tools" type="number" placeholder="مثال: 1000" oninput="calcFree3()">
+</div>
+<div id="freeRes3" class="freeRes3"></div>
+</div>
+
 <h2 id="t_dep">مصاريف الشهر</h2>
 <div id="w_loyer"><label id="t_loyer">الكراء (MAD)</label><input id="loyer" type="number" placeholder="مثال: 2000"></div>
 <div id="w_factures"><label id="t_factures">الماء والضو والإنترنت (MAD)</label><input id="factures" type="number" placeholder="مثال: 400"></div>
@@ -202,8 +236,8 @@ const COUNTRIES=[
 function applyTheme(){let c=COUNTRIES[document.getElementById('country').value||0];if(!c)return;let th=c[6];let grad='linear-gradient(150deg,'+th[0]+','+th[1]+' 55%,'+th[2]+')';document.documentElement.style.setProperty('--c1',th[0]);document.documentElement.style.setProperty('--c2',th[1]);document.documentElement.style.setProperty('--c3',th[2]);document.documentElement.style.setProperty('--grad',grad);let m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',th[0]);}
 function updateFlagBox(){applyTheme();}
 const DEP=['loyer','factures','nourriture','transport','sante','sport','aide','ecole','poche','credits','epargne','autresdep'];
-const IDS=['brut','revenu2','enfants','mutuelle','ecoleStudent'].concat(DEP);
-const HIDE={single_home:['enfants','loyer','factures','ecole','poche'],single_rent:['enfants','ecole','poche'],married_no:['enfants','ecole','poche'],married_kids:[],family:['enfants','ecole','poche'],student_work:['enfants','poche','mutuelle','aide','ecole']};
+const IDS=['brut','revenu2','enfants','mutuelle','ecoleStudent','f_prev1','f_prev2','f_unpaid','f_days','f_hours','f_net','f_trans','f_tools'].concat(DEP);
+const HIDE={single_home:['enfants','loyer','factures','ecole','poche'],single_rent:['enfants','ecole','poche'],married_no:['enfants','ecole','poche'],married_kids:[],family:['enfants','ecole','poche'],student_work:['enfants','poche','mutuelle','aide','ecole'],freelancer:['enfants','ecole','poche','mutuelle']};
 const STUDENT={
 ar:['كنقرا وخدام في نفس الوقت','الصالير ديال الخدمة اللي خدام فيها ونتا كتقرا','مصاريف القراية ديالك: التسجيل، الكتوبا، الدروس...'],
 fr:['Jetudie et je travaille','Salaire du travail pendant tes etudes','Frais detudes : inscription, livres, cours...'],
@@ -213,21 +247,21 @@ es:['Estudio y trabajo al mismo tiempo','Salario del trabajo mientras estudias',
 sw:['Ninasoma na kufanya kazi','Mshahara wa kazi unaposoma','Gharama za masomo: ada, vitabu, kozi...'],
 zgh:['ⵇⵇⵔⵖ ⴷ ⵅⴷⴷⵎⵖ ⴳ ⵢⴰⵏ ⵓⵡⵏⵣ','ⴰⵎⵓⵔ ⵏ ⵜⵅⴷⵎⵜ ⵎⵍⵍⵉ ⵜⵇⵇⵔⴷ','ⵉⵙⵔⴰⴼⵏ ⵏ ⵜⵖⵓⵔⵉ: ⴰⵙⵊⵊⵍ, ⵉⴷⵍⵉⵙⵏ...']};
 const PROF={
-ar:['شنو هي الحالة ديالك؟','أعزب وساكن مع الوالدين','أعزب وكاري بوحدي','متزوج بلا وليدات','متزوج وعندي وليدات','أنا اللي هاز العائلة','في العام غادي يجمع ليك'],
-fr:['Quelle est ta situation ?','Celibataire chez les parents','Celibataire, je loue seul','Marie sans enfants','Marie avec enfants','Je soutiens la famille','En un an, tu auras'],
-en:['What is your situation?','Single, living with parents','Single, renting alone','Married, no children','Married with children','I support my family','In one year, you will have'],
-pt:['Qual e a tua situacao?','Solteiro com os pais','Solteiro, alugo sozinho','Casado sem filhos','Casado com filhos','Sustento a familia','Num ano, teras'],
-es:['Cual es tu situacion?','Soltero con los padres','Soltero, alquilo solo','Casado sin hijos','Casado con hijos','Mantengo a la familia','En un ano, tendras'],
-sw:['Hali yako ni ipi?','Sijaoa, naishi na wazazi','Sijaoa, napanga peke yangu','Nimeoa, sina watoto','Nimeoa, nina watoto','Ninasaidia familia','Kwa mwaka, utakuwa na'],
-zgh:['ⵎⴰⵜⵜⴰ ⵍⵃⴰⵍⴰ ⵏⵏⴽ?','ⵓⵔ ⵛⴽⵉⵖ, ⴷⴷⵔⵖ ⴷ ⵉⵎⴰⵔⴰⵡⵏ','ⵓⵔ ⵛⴽⵉⵖ, ⴽⵔⵉⵖ ⵉⵅⴼ ⵉⵏⵓ','ⵛⴽⵉⵖ, ⵓⵔ ⵍⵍⵉⵏ ⵉⵔⴰⵡⵏ','ⵛⴽⵉⵖ, ⵍⵍⴰⵏ ⵉⵔⴰⵡⵏ','ⵏⴽⴽ ⴰⵢⴷ ⵉⵀⴰⵣⵣⵏ ⵜⵡⵊⴰ','ⴳ ⵓⵙⴳⴳⵯⴰⵙ ⵔⴰⴷ ⴰⴽ ⵉⵇⵇⵉⵎ']};
+ar:['شنو هي الحالة ديالك؟','أعزب وساكن مع الوالدين','أعزب وكاري بوحدي','متزوج بلا وليدات','متزوج وعندي وليدات','أنا اللي هاز العائلة','في العام غادي يجمع ليك','خدام حر'],
+fr:['Quelle est ta situation ?','Celibataire chez les parents','Celibataire, je loue seul','Marie sans enfants','Marie avec enfants','Je soutiens la famille','En un an, tu auras','Freelancer'],
+en:['What is your situation?','Single, living with parents','Single, renting alone','Married, no children','Married with children','I support my family','In one year, you will have','Freelancer'],
+pt:['Qual e a tua situacao?','Solteiro com os pais','Solteiro, alugo sozinho','Casado sem filhos','Casado com filhos','Sustento a familia','Num ano, teras','Freelancer'],
+es:['Cual es tu situacion?','Soltero con los padres','Soltero, alquilo solo','Casado sin hijos','Casado con hijos','Mantengo a la familia','En un ano, tendras','Freelancer'],
+sw:['Hali yako ni ipi?','Sijaoa, naishi na wazazi','Sijaoa, napanga peke yangu','Nimeoa, sina watoto','Nimeoa, nina watoto','Ninasaidia familia','Kwa mwaka, utakuwa na','Freelancer'],
+zgh:['ⵎⴰⵜⵜⴰ ⵍⵃⴰⵍⴰ ⵏⵏⴽ?','ⵓⵔ ⵛⴽⵉⵖ, ⴷⴷⵔⵖ ⴷ ⵉⵎⴰⵔⴰⵡⵏ','ⵓⵔ ⵛⴽⵉⵖ, ⴽⵔⵉⵖ ⵉⵅⴼ ⵉⵏⵓ','ⵛⴽⵉⵖ, ⵓⵔ ⵍⵍⵉⵏ ⵉⵔⴰⵡⵏ','ⵛⴽⵉⵖ, ⵍⵍⴰⵏ ⵉⵔⴰⵡⵏ','ⵏⴽⴽ ⴰⵢⴷ ⵉⵀⴰⵣⵣⵏ ⵜⵡⵊⴰ','ⴳ ⵓⵙⴳⴳⵯⴰⵙ ⵔⴰⴷ ⴰⴽ ⵉⵇⵇⵉⵎ','ⴰⵅⴷⴷⴰⵎ ⴰⵃⵓⵔ']};
 const AUTRE={
-ar:{single:'إلا عندك دخل آخر من غير الصالير: خدمة زايدة، تجارة، كراء...',married:'إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك',student:'المصروف اللي كيعطيوك والديك كل شهر'},
-fr:{single:'Autre revenu chaque mois',married:'Autre revenu ou aide de ton conjoint chaque mois',student:'Argent que tes parents te donnent chaque mois'},
-en:{single:'Other income every month',married:'Other income or spouse contribution every month',student:'Money your parents give you every month'},
-pt:{single:'Outro rendimento cada mes',married:'Outro rendimento ou ajuda do conjuge cada mes',student:'Dinheiro que os teus pais te dao cada mes'},
-es:{single:'Otro ingreso cada mes',married:'Otro ingreso o ayuda de tu pareja cada mes',student:'Dinero que te dan tus padres cada mes'},
-sw:{single:'Kipato kingine kila mwezi',married:'Kipato kingine au msaada wa mwenza kila mwezi',student:'Pesa unayopewa na wazazi wako kila mwezi'},
-zgh:{single:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⴽⵓ ⴰⵢⵢⵓⵔ',married:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⵏⵖ ⵜⴰⵡⵙⵙⴰ ⵏ ⵓⵎⵢⴰⵡⴰⵙ',student:'ⵍⵎⵚⵔⵓⴼ ⵍⵍⵉ ⴰⴽ ⴰⴽⴽⴰⵏ ⵉⵎⴰⵔⴰⵡⵏ ⴽⵓ ⴰⵢⵢⵓⵔ'}};
+ar:{single:'إلا عندك دخل آخر من غير الصالير: خدمة زايدة، تجارة، كراء...',married:'إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك',student:'المصروف اللي كيعطيوك والديك كل شهر',freelancer:'دخل آخر هاد الشهر: مشروع آخر، كراء...'},
+fr:{single:'Autre revenu chaque mois',married:'Autre revenu ou aide de ton conjoint chaque mois',student:'Argent que tes parents te donnent chaque mois',freelancer:'Autre revenu ce mois'},
+en:{single:'Other income every month',married:'Other income or spouse contribution every month',student:'Money your parents give you every month',freelancer:'Other income this month'},
+pt:{single:'Outro rendimento cada mes',married:'Outro rendimento ou ajuda do conjuge cada mes',student:'Dinheiro que os teus pais te dao cada mes',freelancer:'Outro rendimento este mes'},
+es:{single:'Otro ingreso cada mes',married:'Otro ingreso o ayuda de tu pareja cada mes',student:'Dinero que te dan tus padres cada mes',freelancer:'Otro ingreso este mes'},
+sw:{single:'Kipato kingine kila mwezi',married:'Kipato kingine au msaada wa mwenza kila mwezi',student:'Pesa unayopewa na wazazi wako kila mwezi',freelancer:'Kipato kingine mwezi huu'},
+zgh:{single:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⴽⵓ ⴰⵢⵢⵓⵔ',married:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⵏⵖ ⵜⴰⵡⵙⵙⴰ ⵏ ⵓⵎⵢⴰⵡⴰⵙ',student:'ⵍⵎⵚⵔⵓⴼ ⵍⵍⵉ ⴰⴽ ⴰⴽⴽⴰⵏ ⵉⵎⴰⵔⴰⵡⵏ ⴽⵓ ⴰⵢⵢⵓⵔ',freelancer:'ⴰⴷⵅⵍ ⵢⴰⴹⵏ ⴳ ⵓⵢⵢⵓⵔ ⴰⴷ'}};
 const NEW={
 ar:{goal:'🎯 هدف التوفير',goalname:'شنو بغيتي تجمع ليه؟',goals:['الزواج','طوموبيل','دار','مشروع','حاجة أخرى'],goalamount:'شحال خاصك تجمع؟',goalmonths:'في شحال من شهر؟',goalcalc:'احسب الهدف',goalres:'باش تجمع',goalfor:'لـ',goalin:'في',goalmonth:'شهر، خاصك تخبي',goalper:'كل شهر',goalerr:'دخل المبلغ وعدد الشهور',tiprent:'⚠️ الكراء كياكل ليك كتر من 35% من دخلك، هادا بزاف.',tipdebt:'⚠️ الكريدي ثقيل عليك، كتر من 30% من دخلك.',tipsave:'💡 بقى ليك فائض، جرب تخبي غير 10% منو كل شهر.',tipfood:'⚠️ التقدية والماكلة كتاكل ليك كتر من 35% من دخلك.'},
 fr:{goal:'🎯 Objectif depargne',goalname:'Pour quoi epargnes-tu ?',goals:['Mariage','Voiture','Maison','Projet','Autre'],goalamount:'Combien veux-tu reunir ?',goalmonths:'En combien de mois ?',goalcalc:'Calculer lobjectif',goalres:'Pour reunir',goalfor:'pour',goalin:'en',goalmonth:'mois, mets de cote',goalper:'chaque mois',goalerr:'Entre le montant et les mois',tiprent:'⚠️ Le loyer depasse 35% de ton revenu.',tipdebt:'⚠️ Les credits depassent 30% de ton revenu.',tipsave:'💡 Il te reste un surplus, epargne-en 10%.',tipfood:'⚠️ La nourriture depasse 35% de ton revenu.'},
@@ -271,7 +305,33 @@ zgh:['👑 ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','','80 MAD','-50%','💬 �
 function setPremium(){try{let p=PREMIUM[L];['protitle','prodesc','oldprice','discount','buywa','paynote','buybank','banknote','codelabel','unlock'].forEach((k,i)=>{let el=document.getElementById('t_'+k);if(el)el.textContent=p[i];});}catch(e){}}
 function buildCountries(){let s=document.getElementById('country');if(!s)return;s.innerHTML='';COUNTRIES.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c[1]+' ('+c[2]+')';s.appendChild(o);});}
 function setCountry(){let c=COUNTRIES[document.getElementById('country').value];if(!c)return;CUR=c[2];setLang(c[3]);updateFlagBox();}
-function updateAutre(){try{let p=document.getElementById('profile').value||'married_kids';if(p=='student_work'){document.getElementById('t_autre').textContent=(AUTRE[L].student||AUTRE[L].single)+' ('+CUR+')';return;}let married=p=='married_no'||p=='married_kids';document.getElementById('t_autre').textContent=(married?AUTRE[L].married:AUTRE[L].single)+' ('+CUR+')';}catch(e){}}
+function updateAutre(){try{let p=document.getElementById('profile').value||'married_kids';if(p=='student_work'){document.getElementById('t_autre').textContent=(AUTRE[L].student||AUTRE[L].single)+' ('+CUR+')';return;}if(p=='freelancer'){document.getElementById('t_autre').textContent=(AUTRE[L].freelancer||AUTRE[L].single)+' ('+CUR+')';return;}let married=p=='married_no'||p=='married_kids';document.getElementById('t_autre').textContent=(married?AUTRE[L].married:AUTRE[L].single)+' ('+CUR+')';}catch(e){}}
+function calcFree3(){
+try{
+let cur=num('brut'),p1=num('f_prev1'),p2=num('f_prev2'),unpaid=num('f_unpaid'),days=num('f_days'),hours=num('f_hours'),net=num('f_net'),trans=num('f_trans'),tools=num('f_tools');
+let res=document.getElementById('freeRes3'); if(!res) return;
+if(!cur && !p1 && !p2){ res.innerHTML=''; return; }
+let cnt=1,sum=cur; if(p1){sum+=p1;cnt++;} if(p2){sum+=p2;cnt++;}
+let avg=sum/cnt, daily=avg/30, dailyWork=days?cur/days:0, hourly=(days&&hours&&cur)?cur/(days*hours):0, service=net+trans+tools;
+let h='';
+h+='📊 <b>دخلك الحقيقي (معدل 3 شهور):</b> <b>'+avg.toFixed(0)+' '+CUR+'</b><br>';
+h+='📅 <b>بنهار:</b> <b style="color:#0a7d42;font-size:22px">'+daily.toFixed(0)+' '+CUR+' / نهار</b><br>';
+if(dailyWork) h+='💼 <b>بنهار الخدمة:</b> <b>'+dailyWork.toFixed(0)+' '+CUR+' / نهار</b><br>';
+if(hourly) h+='⏱️ <b>بالساعة:</b> <b>'+hourly.toFixed(0)+' '+CUR+' / ساعة</b><br>';
+h+='💼 <b>مصاريف الخدمة:</b> <b>'+service.toFixed(0)+' '+CUR+'</b><br>';
+h+='✅ <b>الربح الصافي ديال الخدمة:</b> <b>'+(avg-service).toFixed(0)+' '+CUR+'</b><br>';
+if(unpaid) h+='⏳ <b>عندك عند الكليان:</b> <b>'+unpaid+' '+CUR+'</b> - ما تحسبهاش حتى تشدها<br>';
+// اقتراحات
+h+='<br><b>💡 اقتراحات ليك:</b><br>';
+if(unpaid>avg*0.5) h+='⚠️ <b>الكليان كيتعطلو عليك بزاف!</b> طلب تسبيق 50% قبل ما تبدا الخدمة.<br>';
+if(daily<100) h+='💡 دخلك بنهار طايح، جرب تزيد الثمن ديالك شوية ولا قلب على كليان جداد.<br>';
+if(service>avg*0.4) h+='⚠️ مصاريف الخدمة كتاكل ليك كتر من 40%، قلب على طريقة تنقصها.<br>';
+if(avg>0) h+='🛟 <b>صندوق الطوارئ اللي خاصك:</b> <b>'+(avg*3).toFixed(0)+' '+CUR+'</b> (3 شهور) - حيت الخدام الحر إلا مرض، ما كيدخل والو.<br>';
+h+='💡 حسب مصاريفك على المعدل، ماشي على الشهر المزيان.';
+res.innerHTML=h;
+window._freeService=service; window._freeAvg=avg;
+}catch(e){}
+}
 function applyProfile(){
 try{
 let p=document.getElementById('profile').value||'married_kids';
@@ -279,8 +339,10 @@ let hide=HIDE[p]||[];
 ['enfants','mutuelle'].concat(DEP).forEach(id=>{let w=document.getElementById('w_'+id);if(w)w.style.display=hide.includes(id)?'none':'block';});
 let kids=document.getElementById('kidsGroup');
 let wStudent=document.getElementById('w_ecoleStudent');
+let fb=document.getElementById('free3Box');
 if(p=='student_work'){
   if(kids) kids.style.display='none';
+  if(fb) fb.style.display='none';
   if(wStudent) wStudent.style.display='block';
   let m=document.getElementById('mutuelle'); if(m) m.value='';
   let a=document.getElementById('aide'); if(a) a.value='';
@@ -288,8 +350,19 @@ if(p=='student_work'){
   let po=document.getElementById('poche'); if(po) po.value='';
   let en=document.getElementById('enfants'); if(en) en.value='';
   document.getElementById('t_ecoleStudent').textContent=STUDENT[L][2]+' ('+CUR+')';
+} else if(p=='freelancer'){
+  if(kids) kids.style.display='none';
+  if(wStudent) wStudent.style.display='none';
+  if(fb) fb.style.display='block';
+  let e=document.getElementById('ecole'); if(e) e.value='';
+  let po=document.getElementById('poche'); if(po) po.value='';
+  let en=document.getElementById('enfants'); if(en) en.value='';
+  let m=document.getElementById('mutuelle'); if(m) m.value='';
+  document.getElementById('t_brut').textContent=(L=='ar'?'الدخل ديال هاد الشهر (ماشي ثابت)':'Income this month')+' ('+CUR+')';
+  calcFree3();
 } else {
   if(wStudent) wStudent.style.display='none';
+  if(fb) fb.style.display='none';
   let es=document.getElementById('ecoleStudent'); if(es) es.value='';
   if(p=='married_kids'){
     if(kids) kids.style.display='block';
@@ -301,10 +374,17 @@ if(p=='student_work'){
     let e=document.getElementById('ecole'); if(e) e.value='';
     let po=document.getElementById('poche'); if(po) po.value='';
   }
+  document.getElementById('t_brut').textContent=T[L].brut+' ('+CUR+')';
+  document.getElementById('t_aide').textContent=T[L].aide+' ('+CUR+')';
+  document.getElementById('t_ecole').textContent=T[L].ecole+' ('+CUR+')';
+}
+if(p=='student_work'){
+  document.getElementById('t_brut').textContent=STUDENT[L][1]+' ('+CUR+')';
+  document.getElementById('revenu2').placeholder=L=='ar'?'مثال: 500':'Ex: 500';
+} else if(p=='freelancer'){
+  document.getElementById('revenu2').placeholder=L=='ar'?'مثال: 1000':'Ex: 1000';
 }
 updateAutre();
-if(p=='student_work'){document.getElementById('t_brut').textContent=STUDENT[L][1]+' ('+CUR+')';document.getElementById('revenu2').placeholder=L=='ar'?'مثال: 500':'Ex: 500';}
-else{document.getElementById('t_brut').textContent=T[L].brut+' ('+CUR+')';document.getElementById('t_aide').textContent=T[L].aide+' ('+CUR+')';document.getElementById('t_ecole').textContent=T[L].ecole+' ('+CUR+')';}
 save();if(document.getElementById('r').innerHTML)calc();
 }catch(e){}
 }
@@ -323,6 +403,7 @@ let pr=PROF[l],sel=document.getElementById('profile'),cur=sel.value;
 document.getElementById('t_profile').textContent=pr[0];sel.innerHTML='';
 ['single_home','single_rent','married_no','married_kids','family'].forEach((v,i)=>{let o=document.createElement('option');o.value=v;o.textContent=pr[i+1];sel.appendChild(o);});
 let so=document.createElement('option');so.value='student_work';so.textContent=STUDENT[L][0];sel.appendChild(so);
+let fo=document.createElement('option');fo.value='freelancer';fo.textContent=PROF[l][7];sel.appendChild(fo);
 sel.value=cur||'married_kids';
 let ph={brut:'8000',revenu2:'1000',enfants:'2',mutuelle:'150',loyer:'2000',factures:'400',nourriture:'1500',transport:'500',sante:'300',sport:'250',aide:'1000',ecole:'800',poche:'300',credits:'1000',epargne:'500',autresdep:'300',goalamount:'30000',goalmonths:'12'};
 Object.keys(ph).forEach(k=>{let el=document.getElementById(k);if(el)el.placeholder=t.ex+ph[k];});
@@ -359,7 +440,9 @@ function calc(){
 let t=T[L],n=NEW[L];
 let total=num('brut')+num('revenu2');
 if(!total){alert(REMIND[L][8]);return;}
-let dep=DEP.reduce((s,id)=>s+val(id),0)+val('mutuelle');
+let extraService=0;
+if(document.getElementById('profile').value=='freelancer'){ extraService=(num('f_net')+num('f_trans')+num('f_tools')); }
+let dep=DEP.reduce((s,id)=>s+val(id),0)+val('mutuelle')+extraService;
 let reste=total-dep;last={net:total,dep:dep,reste:reste};save();
 let f=x=>'<span class="num">'+x.toFixed(2)+' '+CUR+'</span>';
 let h=t.totaldep+' : '+f(dep);
@@ -375,6 +458,7 @@ if(reste>0&&val('epargne')==0)tips+=n.tipsave+'<br>';
 if(tips)h+='<div class="tip">'+tips+'</div>';
 document.getElementById('r').innerHTML=h;
 document.getElementById('share').style.display='block';
+if(document.getElementById('profile').value=='freelancer') calcFree3();
 saveHistory(total,dep,reste);
 }
 function calcGoal(){let n=NEW[L];let a=num('goalamount'),m=num('goalmonths');let box=document.getElementById('goalr');if(!a||!m){box.textContent=n.goalerr;return;}box.innerHTML=n.goalres+' <b class="num">'+a.toFixed(2)+' '+CUR+'</b> '+n.goalfor+' <b>'+document.getElementById('goalname').value+'</b> '+n.goalin+' '+m+' '+n.goalmonth+' <b class="num">'+(a/m).toFixed(2)+' '+CUR+'</b> '+n.goalper+'.';}
