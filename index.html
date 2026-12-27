@@ -55,6 +55,8 @@ ul{padding-inline-start:20px}
 .paynote{text-align:center;font-size:15px;color:#666;margin:0 0 10px}
 #t_prodesc{white-space:pre-line;line-height:2;text-align:start;font-size:18px}
 .flagBox{display:none}
+.kidsBox{background:#fff8e1;border:1.5px solid #e7dcc0;border-radius:16px;padding:14px;margin:14px 0}
+.kidsBox h2{margin-top:0}
 @media print{button,#lang{display:none}}
 </style>
 </head>
@@ -78,7 +80,6 @@ ul{padding-inline-start:20px}
 <p id="t_opt">في حالة عدم توفر المعلومة، اتركها فارغة</p>
 <label id="t_brut">الصالير لي كتشدو كل شهر (MAD)</label><input id="brut" type="number" placeholder="مثال: 8000">
 <label id="t_autre">إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك (MAD)</label><input id="revenu2" type="number" placeholder="مثال: 1000">
-<div id="w_enfants"><label id="t_enfants">عدد الوليدات</label><input id="enfants" type="number" placeholder="مثال: 2"></div>
 <div id="w_mutuelle"><label id="t_mutuelle">التأمين اللي كتخلصو كل شهر (MAD)</label><input id="mutuelle" type="number" placeholder="مثال: 150"></div>
 <h2 id="t_dep">مصاريف الشهر</h2>
 <div id="w_loyer"><label id="t_loyer">الكراء (MAD)</label><input id="loyer" type="number" placeholder="مثال: 2000"></div>
@@ -88,8 +89,13 @@ ul{padding-inline-start:20px}
 <div id="w_sante"><label id="t_sante">العلاج والأدوية (MAD)</label><input id="sante" type="number" placeholder="مثال: 300"></div>
 <div id="w_sport"><label id="t_sport">الرياضة / المقهى / الترفيه... (MAD)</label><input id="sport" type="number" placeholder="مثال: 250"></div>
 <div id="w_aide"><label id="t_aide">الفلوس لي كتعاون بيها الوالدين والعائلة (MAD)</label><input id="aide" type="number" placeholder="مثال: 1000"></div>
+<div id="kidsGroup" class="kidsBox">
+<h2 id="t_kidsTitle">👶 الوليدات</h2>
+<div id="w_enfants"><label id="t_enfants">عدد الوليدات</label><input id="enfants" type="number" placeholder="مثال: 2"></div>
 <div id="w_ecole"><label id="t_ecole">مدرسة الوليدات (MAD)</label><input id="ecole" type="number" placeholder="مثال: 800"></div>
 <div id="w_poche"><label id="t_poche">مصروف الوليدات (MAD)</label><input id="poche" type="number" placeholder="مثال: 300"></div>
+</div>
+<div id="w_ecoleStudent" style="display:none"><label id="t_ecoleStudent">مصاريف القراية ديالك: التسجيل، الكتوبا، الدروس... (MAD)</label><input id="ecoleStudent" type="number" placeholder="مثال: 800"></div>
 <div id="w_credits"><label id="t_credits">الكريدي لي عليك (MAD)</label><input id="credits" type="number" placeholder="مثال: 1000"></div>
 <div id="w_epargne"><label id="t_epargne">التوفير (MAD)</label><input id="epargne" type="number" placeholder="مثال: 500"></div>
 <div id="w_autresdep"><label id="t_autresdep">مصاريف أخرى (MAD)</label><input id="autresdep" type="number" placeholder="مثال: 300"></div>
@@ -196,10 +202,10 @@ const COUNTRIES=[
 function applyTheme(){let c=COUNTRIES[document.getElementById('country').value||0];if(!c)return;let th=c[6];let grad='linear-gradient(150deg,'+th[0]+','+th[1]+' 55%,'+th[2]+')';document.documentElement.style.setProperty('--c1',th[0]);document.documentElement.style.setProperty('--c2',th[1]);document.documentElement.style.setProperty('--c3',th[2]);document.documentElement.style.setProperty('--grad',grad);let m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',th[0]);}
 function updateFlagBox(){applyTheme();}
 const DEP=['loyer','factures','nourriture','transport','sante','sport','aide','ecole','poche','credits','epargne','autresdep'];
-const IDS=['brut','revenu2','enfants','mutuelle'].concat(DEP);
-const HIDE={single_home:['enfants','loyer','factures','ecole','poche'],single_rent:['enfants','ecole','poche'],married_no:['enfants','ecole','poche'],married_kids:[],family:['enfants','ecole','poche'],student_work:['enfants','poche','mutuelle','aide']};
+const IDS=['brut','revenu2','enfants','mutuelle','ecoleStudent'].concat(DEP);
+const HIDE={single_home:['enfants','loyer','factures','ecole','poche'],single_rent:['enfants','ecole','poche'],married_no:['enfants','ecole','poche'],married_kids:[],family:['enfants','ecole','poche'],student_work:['enfants','poche','mutuelle','aide','ecole']};
 const STUDENT={
-ar:['كنقرا وخدام في نفس الوقت','الصالير ديال الخدمة اللي خدام فيها ونتا كتقرا','مصاريف القراية: التسجيل، الكتوبا، الدروس...'],
+ar:['كنقرا وخدام في نفس الوقت','الصالير ديال الخدمة اللي خدام فيها ونتا كتقرا','مصاريف القراية ديالك: التسجيل، الكتوبا، الدروس...'],
 fr:['Jetudie et je travaille','Salaire du travail pendant tes etudes','Frais detudes : inscription, livres, cours...'],
 en:['I study and work at the same time','Salary from your job while studying','Study costs: fees, books, courses...'],
 pt:['Estudo e trabalho ao mesmo tempo','Salario do trabalho enquanto estudas','Custos de estudo: inscricao, livros, cursos...'],
@@ -266,7 +272,42 @@ function setPremium(){try{let p=PREMIUM[L];['protitle','prodesc','oldprice','dis
 function buildCountries(){let s=document.getElementById('country');if(!s)return;s.innerHTML='';COUNTRIES.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c[1]+' ('+c[2]+')';s.appendChild(o);});}
 function setCountry(){let c=COUNTRIES[document.getElementById('country').value];if(!c)return;CUR=c[2];setLang(c[3]);updateFlagBox();}
 function updateAutre(){try{let p=document.getElementById('profile').value||'married_kids';if(p=='student_work'){document.getElementById('t_autre').textContent=(AUTRE[L].student||AUTRE[L].single)+' ('+CUR+')';return;}let married=p=='married_no'||p=='married_kids';document.getElementById('t_autre').textContent=(married?AUTRE[L].married:AUTRE[L].single)+' ('+CUR+')';}catch(e){}}
-function applyProfile(){try{let p=document.getElementById('profile').value||'married_kids';let hide=HIDE[p]||[];['enfants','mutuelle'].concat(DEP).forEach(id=>{let w=document.getElementById('w_'+id);if(w)w.style.display=hide.includes(id)?'none':'block';});if(p=='student_work'){let m=document.getElementById('mutuelle');if(m)m.value='';let a=document.getElementById('aide');if(a)a.value='';}updateAutre();if(p=='student_work'){document.getElementById('t_brut').textContent=STUDENT[L][1]+' ('+CUR+')';document.getElementById('t_ecole').textContent=STUDENT[L][2]+' ('+CUR+')';document.getElementById('revenu2').placeholder=L=='ar'?'مثال: 500':'Ex: 500';}else{document.getElementById('t_brut').textContent=T[L].brut+' ('+CUR+')';document.getElementById('t_ecole').textContent=T[L].ecole+' ('+CUR+')';document.getElementById('t_aide').textContent=T[L].aide+' ('+CUR+')';}save();if(document.getElementById('r').innerHTML)calc();}catch(e){}}
+function applyProfile(){
+try{
+let p=document.getElementById('profile').value||'married_kids';
+let hide=HIDE[p]||[];
+['enfants','mutuelle'].concat(DEP).forEach(id=>{let w=document.getElementById('w_'+id);if(w)w.style.display=hide.includes(id)?'none':'block';});
+let kids=document.getElementById('kidsGroup');
+let wStudent=document.getElementById('w_ecoleStudent');
+if(p=='student_work'){
+  if(kids) kids.style.display='none';
+  if(wStudent) wStudent.style.display='block';
+  let m=document.getElementById('mutuelle'); if(m) m.value='';
+  let a=document.getElementById('aide'); if(a) a.value='';
+  let e=document.getElementById('ecole'); if(e) e.value='';
+  let po=document.getElementById('poche'); if(po) po.value='';
+  let en=document.getElementById('enfants'); if(en) en.value='';
+  document.getElementById('t_ecoleStudent').textContent=STUDENT[L][2]+' ('+CUR+')';
+} else {
+  if(wStudent) wStudent.style.display='none';
+  let es=document.getElementById('ecoleStudent'); if(es) es.value='';
+  if(p=='married_kids'){
+    if(kids) kids.style.display='block';
+    document.getElementById('w_enfants').style.display='block';
+    document.getElementById('w_ecole').style.display='block';
+    document.getElementById('w_poche').style.display='block';
+  } else {
+    if(kids) kids.style.display='none';
+    let e=document.getElementById('ecole'); if(e) e.value='';
+    let po=document.getElementById('poche'); if(po) po.value='';
+  }
+}
+updateAutre();
+if(p=='student_work'){document.getElementById('t_brut').textContent=STUDENT[L][1]+' ('+CUR+')';document.getElementById('revenu2').placeholder=L=='ar'?'مثال: 500':'Ex: 500';}
+else{document.getElementById('t_brut').textContent=T[L].brut+' ('+CUR+')';document.getElementById('t_aide').textContent=T[L].aide+' ('+CUR+')';document.getElementById('t_ecole').textContent=T[L].ecole+' ('+CUR+')';}
+save();if(document.getElementById('r').innerHTML)calc();
+}catch(e){}
+}
 function setLang(l){
 try{
 L=l;let t=T[l],n=NEW[l];
@@ -285,12 +326,13 @@ let so=document.createElement('option');so.value='student_work';so.textContent=S
 sel.value=cur||'married_kids';
 let ph={brut:'8000',revenu2:'1000',enfants:'2',mutuelle:'150',loyer:'2000',factures:'400',nourriture:'1500',transport:'500',sante:'300',sport:'250',aide:'1000',ecole:'800',poche:'300',credits:'1000',epargne:'500',autresdep:'300',goalamount:'30000',goalmonths:'12'};
 Object.keys(ph).forEach(k=>{let el=document.getElementById(k);if(el)el.placeholder=t.ex+ph[k];});
+let tk=document.getElementById('t_kidsTitle'); if(tk) tk.textContent=(L=='ar'?'👶 الوليدات':L=='fr'?'👶 Enfants':'👶 Children');
 applyProfile();renderHistory();setPremium();updateFlagBox();
 }catch(e){}}
 function save(){try{let o={country:document.getElementById('country').value,profile:document.getElementById('profile').value};IDS.forEach(id=>{let el=document.getElementById(id);if(el)o[id]=el.value;});localStorage.setItem('hisabat3',JSON.stringify(o));}catch(e){}}
 function load(){try{let o=JSON.parse(localStorage.getItem('hisabat3'));if(!o)return;IDS.forEach(id=>{let el=document.getElementById(id);if(el&&o[id])el.value=o[id];});if(o.country)document.getElementById('country').value=o.country;if(o.profile)document.getElementById('profile').dataset.saved=o.profile;}catch(e){}}
 function visible(id){let w=document.getElementById('w_'+id);return !w||w.style.display!='none';}
-function val(id){return visible(id)?(+document.getElementById(id).value||0):0;}
+function val(id){if(id=='ecole'){let p=document.getElementById('profile').value;if(p=='student_work')return +document.getElementById('ecoleStudent').value||0;}return visible(id)?(+document.getElementById(id).value||0):0;}
 function num(id){return +document.getElementById(id).value||0;}
 function monthKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
 function dateText(d){return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');}
