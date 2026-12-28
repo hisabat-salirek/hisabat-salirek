@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -307,30 +307,35 @@ function updateAutre(){try{let p=document.getElementById('profile').value||'marr
 function updateFreeLabels(){
   try{
     var cur=CUR;
-    var p=document.getElementById('profile').value;
-    var txt={
-      ar:{brut:'الدخل ديال هاد الشهر - الشهر 1 من 3',p1:'الدخل ديال الشهر اللي فات - الشهر 2 من 3',p2:'الدخل ديال الشهر اللي قبلو - الشهر 3 من 3',unpaid:'شحال عندك عند الكليان ما خلصوكش؟',title:'1️⃣ 💰 الدخل - 3 شهور (هاد الشهر لفوق + هادو 2)',box2:'2️⃣ 📅 بنهار',days:'شحال من نهار خدمتي هاد الشهر؟',hours:'شحال من ساعة كتخدم في النهار؟',box3:'3️⃣ 💼 مصاريف الخدمة',net:'الإنترنت + الهاتف ديال الخدمة',trans:'النقل للخدمة / البنزين',tools:'الأدوات / السلعة / كراء المحل',fact:'الماء والضو والإنترنت ديال الدار (ماشي الخدمة)',trHome:'النقل والبنزين ديال الدار (ماشي الخدمة)',loyer:'الكراء ديال الدار'},
-      fr:{brut:'Revenu de ce mois - Mois 1 sur 3',p1:'Revenu du mois dernier - Mois 2 sur 3',p2:'Revenu du mois avant - Mois 3 sur 3',unpaid:'Combien tes clients te doivent ?',title:'1️⃣ 💰 Revenu - 3 mois (ce mois en haut + ces 2)',box2:'2️⃣ 📅 Par jour',days:'Combien de jours as-tu travaille ce mois ?',hours:'Combien d heures par jour ?',box3:'3️⃣ 💼 Frais de travail',net:'Internet + Telephone pour le travail',trans:'Transport pour le travail / Carburant',tools:'Outils / Marchandise / Loyer du local',fact:'Eau, electricite, internet DE LA MAISON (pas travail)',trHome:'Transport de la MAISON (pas travail)',loyer:'Loyer DE LA MAISON'},
-      en:{brut:'Income this month - Month 1 of 3',p1:'Income last month - Month 2 of 3',p2:'Income month before - Month 3 of 3',unpaid:'How much do clients owe you?',title:'1️⃣ 💰 Income - 3 months (this month on top + these 2)',box2:'2️⃣ 📅 Per day',days:'How many days did you work this month?',hours:'How many hours per day?',box3:'3️⃣ 💼 Work expenses',net:'Internet + Phone for work',trans:'Transport for work / Fuel',tools:'Tools / Goods / Shop rent',fact:'Water, electricity, internet OF HOME (not work)',trHome:'Transport of HOME (not work)',loyer:'Rent OF HOME'}
+    var L2=L;
+    var A={
+      ar:{brut:'الدخل ديال هاد الشهر - الشهر 1 من 3',p1:'الدخل ديال الشهر اللي فات - الشهر 2 من 3',p2:'الدخل ديال الشهر اللي قبلو - الشهر 3 من 3',unpaid:'شحال عندك عند الكليان ما خلصوكش؟',title:'1️⃣ 💰 الدخل - 3 شهور',box2:'2️⃣ 📅 بنهار',days:'شحال من نهار خدمتي هاد الشهر؟',hours:'شحال من ساعة كتخدم في النهار؟',box3:'3️⃣ 💼 مصاريف الخدمة',net:'الإنترنت + الهاتف ديال الخدمة',trans:'النقل للخدمة / البنزين',tools:'الأدوات / السلعة / كراء المحل',fact:'الماء والضو والإنترنت ديال الدار (ماشي الخدمة)',trHome:'النقل والبنزين ديال الدار (ماشي الخدمة)',loyer:'الكراء ديال الدار'},
+      fr:{brut:'Revenu de ce mois - Mois 1 sur 3',p1:'Revenu du mois dernier - Mois 2 sur 3',p2:'Revenu du mois avant - Mois 3 sur 3',unpaid:'Combien tes clients te doivent ?',title:'1️⃣ 💰 Revenu - 3 mois',box2:'2️⃣ 📅 Par jour',days:'Combien de jours as-tu travaille ce mois ?',hours:'Combien d heures par jour ?',box3:'3️⃣ 💼 Frais de travail',net:'Internet + Telephone pour le travail',trans:'Transport pour le travail / Carburant',tools:'Outils / Marchandise / Loyer du local',fact:'Eau, electricite, internet DE LA MAISON (pas travail)',trHome:'Transport de la MAISON (pas travail)',loyer:'Loyer DE LA MAISON'},
+      en:{brut:'Income this month - Month 1 of 3',p1:'Income last month - Month 2 of 3',p2:'Income month before - Month 3 of 3',unpaid:'How much do clients owe you?',title:'1️⃣ 💰 Income - 3 months',box2:'2️⃣ 📅 Per day',days:'How many days did you work this month?',hours:'How many hours per day?',box3:'3️⃣ 💼 Work expenses',net:'Internet + Phone for work',trans:'Transport for work / Fuel',tools:'Tools / Goods / Shop rent',fact:'Water, electricity, internet OF HOME (not work)',trHome:'Transport of HOME (not work)',loyer:'Rent OF HOME'},
+      sw:{brut:'Mapato ya mwezi huu - Mwezi 1 kati ya 3',p1:'Mapato ya mwezi uliopita - Mwezi 2 kati ya 3',p2:'Mapato ya mwezi kabla yake - Mwezi 3 kati ya 3',unpaid:'Wateja wanakudai kiasi gani?',title:'1️⃣ 💰 Mapato - Miezi 3',box2:'2️⃣ 📅 Kwa siku',days:'Umefanya kazi siku ngapi mwezi huu?',hours:'Saa ngapi kwa siku?',box3:'3️⃣ 💼 Gharama za kazi',net:'Intaneti + Simu ya kazi',trans:'Usafiri wa kazi / Mafuta',tools:'Vifaa / Bidhaa / Kodi ya duka',fact:'Maji, umeme, intaneti YA NYUMBANI (si kazi)',trHome:'Usafiri wa NYUMBANI (si kazi)',loyer:'Kodi YA NYUMBANI'},
+      es:{brut:'Ingreso de este mes - Mes 1 de 3',p1:'Ingreso del mes pasado - Mes 2 de 3',p2:'Ingreso del mes anterior - Mes 3 de 3',unpaid:'Cuanto te deben los clientes?',title:'1️⃣ 💰 Ingreso - 3 meses',box2:'2️⃣ 📅 Por dia',days:'Cuantos dias trabajaste este mes?',hours:'Cuantas horas por dia?',box3:'3️⃣ 💼 Gastos de trabajo',net:'Internet + Telefono de trabajo',trans:'Transporte para el trabajo / Gasolina',tools:'Herramientas / Mercancia / Alquiler del local',fact:'Agua, luz, internet DE CASA (no trabajo)',trHome:'Transporte DE CASA (no trabajo)',loyer:'Alquiler DE CASA'},
+      pt:{brut:'Rendimento deste mes - Mes 1 de 3',p1:'Rendimento do mes passado - Mes 2 de 3',p2:'Rendimento do mes anterior - Mes 3 de 3',unpaid:'Quanto te devem os clientes?',title:'1️⃣ 💰 Rendimento - 3 meses',box2:'2️⃣ 📅 Por dia',days:'Quantos dias trabalhaste este mes?',hours:'Quantas horas por dia?',box3:'3️⃣ 💼 Despesas de trabalho',net:'Internet + Telefone de trabalho',trans:'Transporte para o trabalho / Combustivel',tools:'Ferramentas / Mercadoria / Renda da loja',fact:'Agua, luz, internet DE CASA (nao trabalho)',trHome:'Transporte DE CASA (nao trabalho)',loyer:'Renda DE CASA'},
+      zgh:{brut:'ⴰⴷⵅⵍ ⵏ ⵓⵢⵢⵓⵔ ⴰⴷ - ⴰⵢⵢⵓⵔ 1 ⴳ 3',p1:'ⴰⴷⵅⵍ ⵏ ⵓⵢⵢⵓⵔ ⵉⵣⵔⵉⵏ - ⴰⵢⵢⵓⵔ 2 ⴳ 3',p2:'ⴰⴷⵅⵍ ⵏ ⵓⵢⵢⵓⵔ ⵉⵣⵡⴰⵔⵏ - ⴰⵢⵢⵓⵔ 3 ⴳ 3',unpaid:'ⵎⵏⵛⴽ ⴰⴽ ⴰⵙⵙⵉⵏⵏ ⵉⵎⵣⴰⵏⵣⵏ?',title:'1️⃣ 💰 ⴰⴷⵅⵍ - 3 ⵉⵢⵢⵓⵔⵏ',box2:'2️⃣ 📅 ⵙ ⵡⴰⵙⵙ',days:'ⵎⵏⵛⴽ ⵏ ⵡⵓⵙⵙⴰⵏ ⵜⵅⴷⵎⴷ ⴳ ⵓⵢⵢⵓⵔ ⴰⴷ?',hours:'ⵎⵏⵛⴽ ⵏ ⵜⵙⴰⵄⵉⵏ ⴳ ⵡⴰⵙⵙ?',box3:'3️⃣ 💼 ⵉⵙⵔⴰⴼⵏ ⵏ ⵜⵅⴷⵎⵜ',net:'ⴰⵏⵜⵉⵔⵏⵉⵜ + ⵜⵉⵍⵉⴼⵓⵏ ⵏ ⵜⵅⴷⵎⵜ',trans:'ⴰⵎⵓⴷⴷⵓ ⵏ ⵜⵅⴷⵎⵜ / ⵓⴱⵏⵣⵉⵏ',tools:'ⵉⴼⴰⵙⵙⵏ / ⵙⵍⵄⴰ / ⴰⴽⵔⴰⵢ ⵏ ⵍⵎⵃⴰⵍ',fact:'ⴰⵎⴰⵏ, ⵜⴰⴼⴰⵡⵜ, ⴰⵏⵜⵉⵔⵏⵉⵜ ⵏ ⵜⴰⴷⴷⴰⵔⵜ (ⵓⵔ ⴷ ⵜⵅⴷⵎⵜ)',trHome:'ⴰⵎⵓⴷⴷⵓ ⵏ ⵜⴰⴷⴷⴰⵔⵜ (ⵓⵔ ⴷ ⵜⵅⴷⵎⵜ)',loyer:'ⴰⴽⵔⴰⵢ ⵏ ⵜⴰⴷⴷⴰⵔⵜ'}
     };
-    var t=txt[L]||txt['ar'];
-    if(p=='freelancer'){
-      var b=document.getElementById('t_brut'); if(b) b.textContent=t.brut+' ('+cur+')';
-      var f=document.getElementById('t_factures'); if(f) f.textContent=t.fact+' ('+cur+')';
-      var tr=document.getElementById('t_transport'); if(tr) tr.textContent=t.trHome+' ('+cur+')';
-      var ly=document.getElementById('t_loyer'); if(ly) ly.textContent=t.loyer+' ('+cur+')';
+    var t=A[L2]||A['en'];
+    function set(id,txt,withCur){ var el=document.getElementById(id); if(el) el.textContent=txt+(withCur?' ('+cur+')':''); }
+    set('t_brut',t.brut,true);
+    set('t_f_prev1',t.p1,true);
+    set('t_f_prev2',t.p2,true);
+    set('t_f_unpaid',t.unpaid,true);
+    set('t_f_net',t.net,true);
+    set('t_f_trans',t.trans,true);
+    set('t_f_tools',t.tools,true);
+    set('t_f_days',t.days,false);
+    set('t_f_hours',t.hours,false);
+    set('freeTitle1',t.title,false);
+    set('freeTitle2',t.box2,false);
+    set('freeTitle3',t.box3,false);
+    if(document.getElementById('profile').value=='freelancer'){
+      set('t_factures',t.fact,true);
+      set('t_transport',t.trHome,true);
+      set('t_loyer',t.loyer,true);
     }
-    var l1=document.getElementById('t_f_prev1'); if(l1) l1.textContent=t.p1+' ('+cur+')';
-    var l2=document.getElementById('t_f_prev2'); if(l2) l2.textContent=t.p2+' ('+cur+')';
-    var l3=document.getElementById('t_f_unpaid'); if(l3) l3.textContent=t.unpaid+' ('+cur+')';
-    var l4=document.getElementById('t_f_net'); if(l4) l4.textContent=t.net+' ('+cur+')';
-    var l5=document.getElementById('t_f_trans'); if(l5) l5.textContent=t.trans+' ('+cur+')';
-    var l6=document.getElementById('t_f_tools'); if(l6) l6.textContent=t.tools+' ('+cur+')';
-    var ft=document.getElementById('freeTitle1'); if(ft) ft.textContent=t.title;
-    var ft2=document.getElementById('freeTitle2'); if(ft2) ft2.textContent=t.box2;
-    var ft3=document.getElementById('freeTitle3'); if(ft3) ft3.textContent=t.box3;
-    var dd=document.getElementById('t_f_days'); if(dd) dd.textContent=t.days;
-    var hh=document.getElementById('t_f_hours'); if(hh) hh.textContent=t.hours;
   }catch(e){}
 }
 function calcFree3(){
