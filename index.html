@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -96,14 +96,14 @@ ul{padding-inline-start:20px}
 <input id="f_unpaid" type="number" placeholder="مثال: 5000" oninput="calcFree3()">
 </div>
 <div class="free3">
-<h2>2️⃣ 📅 بنهار</h2>
+<h2 id="freeTitle2">2️⃣ 📅 بنهار</h2>
 <label id="t_f_days">شحال من نهار خدمتي هاد الشهر؟</label>
 <input id="f_days" type="number" placeholder="مثال: 20" oninput="calcFree3()">
 <label id="t_f_hours">شحال من ساعة كتخدم في النهار؟</label>
 <input id="f_hours" type="number" placeholder="مثال: 8" oninput="calcFree3()">
 </div>
 <div class="free3">
-<h2>3️⃣ 💼 مصاريف الخدمة</h2>
+<h2 id="freeTitle3">3️⃣ 💼 مصاريف الخدمة</h2>
 <label id="t_f_net">الإنترنت + الهاتف ديال الخدمة</label>
 <input id="f_net" type="number" placeholder="مثال: 200" oninput="calcFree3()">
 <label id="t_f_trans">النقل للخدمة / البنزين</label>
@@ -309,9 +309,9 @@ function updateFreeLabels(){
     var cur=CUR;
     var p=document.getElementById('profile').value;
     var txt={
-      ar:{brut:'الدخل ديال هاد الشهر - الشهر 1 من 3',p1:'الدخل ديال الشهر اللي فات - الشهر 2 من 3',p2:'الدخل ديال الشهر اللي قبلو - الشهر 3 من 3',unpaid:'شحال عندك عند الكليان ما خلصوكش؟',title:'1️⃣ 💰 الدخل - 3 شهور (هاد الشهر لفوق + هادو 2)',net:'الإنترنت + الهاتف ديال الخدمة',trans:'النقل للخدمة / البنزين',tools:'الأدوات / السلعة / كراء المحل',fact:'الماء والضو والإنترنت ديال الدار (ماشي الخدمة)',trHome:'النقل والبنزين ديال الدار (ماشي الخدمة)',loyer:'الكراء ديال الدار'},
-      fr:{brut:'Revenu de ce mois - Mois 1 sur 3',p1:'Revenu du mois dernier - Mois 2 sur 3',p2:'Revenu du mois avant - Mois 3 sur 3',unpaid:'Combien tes clients te doivent ?',title:'1️⃣ 💰 Revenu - 3 mois (ce mois en haut + ces 2)',net:'Internet + Telephone pour le travail',trans:'Transport pour le travail / Carburant',tools:'Outils / Marchandise / Loyer du local',fact:'Eau, electricite, internet DE LA MAISON (pas travail)',trHome:'Transport de la MAISON (pas travail)',loyer:'Loyer DE LA MAISON'},
-      en:{brut:'Income this month - Month 1 of 3',p1:'Income last month - Month 2 of 3',p2:'Income month before - Month 3 of 3',unpaid:'How much do clients owe you?',title:'1️⃣ 💰 Income - 3 months (this month on top + these 2)',net:'Internet + Phone for work',trans:'Transport for work / Fuel',tools:'Tools / Goods / Shop rent',fact:'Water, electricity, internet OF HOME (not work)',trHome:'Transport of HOME (not work)',loyer:'Rent OF HOME'}
+      ar:{brut:'الدخل ديال هاد الشهر - الشهر 1 من 3',p1:'الدخل ديال الشهر اللي فات - الشهر 2 من 3',p2:'الدخل ديال الشهر اللي قبلو - الشهر 3 من 3',unpaid:'شحال عندك عند الكليان ما خلصوكش؟',title:'1️⃣ 💰 الدخل - 3 شهور (هاد الشهر لفوق + هادو 2)',box2:'2️⃣ 📅 بنهار',days:'شحال من نهار خدمتي هاد الشهر؟',hours:'شحال من ساعة كتخدم في النهار؟',box3:'3️⃣ 💼 مصاريف الخدمة',net:'الإنترنت + الهاتف ديال الخدمة',trans:'النقل للخدمة / البنزين',tools:'الأدوات / السلعة / كراء المحل',fact:'الماء والضو والإنترنت ديال الدار (ماشي الخدمة)',trHome:'النقل والبنزين ديال الدار (ماشي الخدمة)',loyer:'الكراء ديال الدار'},
+      fr:{brut:'Revenu de ce mois - Mois 1 sur 3',p1:'Revenu du mois dernier - Mois 2 sur 3',p2:'Revenu du mois avant - Mois 3 sur 3',unpaid:'Combien tes clients te doivent ?',title:'1️⃣ 💰 Revenu - 3 mois (ce mois en haut + ces 2)',box2:'2️⃣ 📅 Par jour',days:'Combien de jours as-tu travaille ce mois ?',hours:'Combien d heures par jour ?',box3:'3️⃣ 💼 Frais de travail',net:'Internet + Telephone pour le travail',trans:'Transport pour le travail / Carburant',tools:'Outils / Marchandise / Loyer du local',fact:'Eau, electricite, internet DE LA MAISON (pas travail)',trHome:'Transport de la MAISON (pas travail)',loyer:'Loyer DE LA MAISON'},
+      en:{brut:'Income this month - Month 1 of 3',p1:'Income last month - Month 2 of 3',p2:'Income month before - Month 3 of 3',unpaid:'How much do clients owe you?',title:'1️⃣ 💰 Income - 3 months (this month on top + these 2)',box2:'2️⃣ 📅 Per day',days:'How many days did you work this month?',hours:'How many hours per day?',box3:'3️⃣ 💼 Work expenses',net:'Internet + Phone for work',trans:'Transport for work / Fuel',tools:'Tools / Goods / Shop rent',fact:'Water, electricity, internet OF HOME (not work)',trHome:'Transport of HOME (not work)',loyer:'Rent OF HOME'}
     };
     var t=txt[L]||txt['ar'];
     if(p=='freelancer'){
@@ -327,6 +327,10 @@ function updateFreeLabels(){
     var l5=document.getElementById('t_f_trans'); if(l5) l5.textContent=t.trans+' ('+cur+')';
     var l6=document.getElementById('t_f_tools'); if(l6) l6.textContent=t.tools+' ('+cur+')';
     var ft=document.getElementById('freeTitle1'); if(ft) ft.textContent=t.title;
+    var ft2=document.getElementById('freeTitle2'); if(ft2) ft2.textContent=t.box2;
+    var ft3=document.getElementById('freeTitle3'); if(ft3) ft3.textContent=t.box3;
+    var dd=document.getElementById('t_f_days'); if(dd) dd.textContent=t.days;
+    var hh=document.getElementById('t_f_hours'); if(hh) hh.textContent=t.hours;
   }catch(e){}
 }
 function calcFree3(){
@@ -398,7 +402,6 @@ if(p=='student_work'){
   document.getElementById('t_brut').textContent=T[L].brut+' ('+CUR+')';
   document.getElementById('t_aide').textContent=T[L].aide+' ('+CUR+')';
   document.getElementById('t_ecole').textContent=T[L].ecole+' ('+CUR+')';
-  // رجع سميات الدار عادية ملي ماشي خدام حر
   document.getElementById('t_factures').textContent=T[L].factures+' ('+CUR+')';
   document.getElementById('t_transport').textContent=T[L].transport+' ('+CUR+')';
   document.getElementById('t_loyer').textContent=T[L].loyer+' ('+CUR+')';
