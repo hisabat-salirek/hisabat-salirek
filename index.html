@@ -83,8 +83,6 @@ ul{padding-inline-start:20px}
 <label id="t_profile">شنو هي الحالة ديالك؟</label><select id="profile" onchange="applyProfile()"></select>
 <p id="t_opt">في حالة عدم توفر المعلومة، اتركها فارغة</p>
 <label id="t_brut">الصالير لي كتشدو كل شهر (MAD)</label><input id="brut" type="number" placeholder="مثال: 8000">
-<label id="t_autre">إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك (MAD)</label><input id="revenu2" type="number" placeholder="مثال: 1000">
-<div id="w_mutuelle"><label id="t_mutuelle">التأمين اللي كتخلصو كل شهر (MAD)</label><input id="mutuelle" type="number" placeholder="مثال: 150"></div>
 <div id="free3Box" style="display:none">
 <div class="free3">
 <h2 id="freeTitle1">1️⃣ 💰 الدخل - 3 شهور (هاد الشهر لفوق + هادو 2)</h2>
@@ -112,6 +110,9 @@ ul{padding-inline-start:20px}
 <input id="f_tools" type="number" placeholder="مثال: 1000" oninput="calcFree3()">
 </div>
 </div>
+<label id="t_autre">واش دخلات ليك شي فلوس أخرين هاد الشهر؟ (MAD)</label><input id="revenu2" type="number" placeholder="مثال: 1000">
+<small style="display:block;margin:-10px 0 14px;color:#666;font-size:15px">مثلا: خدمة زايدة، بيع شي حاجة، كراء</small>
+<div id="w_mutuelle"><label id="t_mutuelle">التأمين اللي كتخلصو كل شهر (MAD)</label><input id="mutuelle" type="number" placeholder="مثال: 150"></div>
 <h2 id="t_dep">مصاريف الشهر</h2>
 <div id="w_loyer"><label id="t_loyer">الكراء (MAD)</label><input id="loyer" type="number" placeholder="مثال: 2000"></div>
 <div id="w_factures"><label id="t_factures">الماء والضو والإنترنت (MAD)</label><input id="factures" type="number" placeholder="مثال: 400"></div>
@@ -253,7 +254,7 @@ es:['Cual es tu situacion?','Soltero con los padres','Soltero, alquilo solo','Ca
 sw:['Hali yako ni ipi?','Sijaoa, naishi na wazazi','Sijaoa, napanga peke yangu','Nimeoa, sina watoto','Nimeoa, nina watoto','Ninasaidia familia','Kwa mwaka, utakuwa na','Freelancer'],
 zgh:['ⵎⴰⵜⵜⴰ ⵍⵃⴰⵍⴰ ⵏⵏⴽ?','ⵓⵔ ⵛⴽⵉⵖ, ⴷⴷⵔⵖ ⴷ ⵉⵎⴰⵔⴰⵡⵏ','ⵓⵔ ⵛⴽⵉⵖ, ⴽⵔⵉⵖ ⵉⵅⴼ ⵉⵏⵓ','ⵛⴽⵉⵖ, ⵓⵔ ⵍⵍⵉⵏ ⵉⵔⴰⵡⵏ','ⵛⴽⵉⵖ, ⵍⵍⴰⵏ ⵉⵔⴰⵡⵏ','ⵏⴽⴽ ⴰⵢⴷ ⵉⵀⴰⵣⵣⵏ ⵜⵡⵊⴰ','ⴳ ⵓⵙⴳⴳⵯⴰⵙ ⵔⴰⴷ ⴰⴽ ⵉⵇⵇⵉⵎ','ⴰⵅⴷⴷⴰⵎ ⴰⵃⵓⵔ']};
 const AUTRE={
-ar:{single:'إلا عندك دخل آخر من غير الصالير: خدمة زايدة، تجارة، كراء...',married:'إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك',student:'المصروف اللي كيعطيوك والديك كل شهر',freelancer:'دخل آخر هاد الشهر: مشروع آخر، كراء...'},
+ar:{single:'إلا عندك دخل آخر من غير الصالير: خدمة زايدة، تجارة، كراء...',married:'إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك',student:'المصروف اللي كيعطيوك والديك كل شهر',freelancer:'واش دخلات ليك شي فلوس أخرين هاد الشهر؟'},
 fr:{single:'Autre revenu chaque mois',married:'Autre revenu ou aide de ton conjoint chaque mois',student:'Argent que tes parents te donnent chaque mois',freelancer:'Autre revenu ce mois'},
 en:{single:'Other income every month',married:'Other income or spouse contribution every month',student:'Money your parents give you every month',freelancer:'Other income this month'},
 pt:{single:'Outro rendimento cada mes',married:'Outro rendimento ou ajuda do conjuge cada mes',student:'Dinheiro que os teus pais te dao cada mes',freelancer:'Outro rendimento este mes'},
@@ -315,7 +316,7 @@ function updateFreeLabels(){
       sw:{brut:'Mapato ya mwezi huu - Mwezi 1 kati ya 3',p1:'Mapato ya mwezi uliopita - Mwezi 2 kati ya 3',p2:'Mapato ya mwezi kabla yake - Mwezi 3 kati ya 3',unpaid:'Wateja wanakudai kiasi gani?',title:'1️⃣ 💰 Mapato - Miezi 3',box2:'2️⃣ 📅 Kwa siku',days:'Umefanya kazi siku ngapi mwezi huu?',hours:'Saa ngapi kwa siku?',box3:'3️⃣ 💼 Gharama za kazi',net:'Intaneti + Simu ya kazi',trans:'Usafiri wa kazi / Mafuta',tools:'Vifaa / Bidhaa / Kodi ya duka',fact:'Maji, umeme, intaneti YA NYUMBANI (si kazi)',trHome:'Usafiri wa NYUMBANI (si kazi)',loyer:'Kodi YA NYUMBANI'},
       es:{brut:'Ingreso de este mes - Mes 1 de 3',p1:'Ingreso del mes pasado - Mes 2 de 3',p2:'Ingreso del mes anterior - Mes 3 de 3',unpaid:'Cuanto te deben los clientes?',title:'1️⃣ 💰 Ingreso - 3 meses',box2:'2️⃣ 📅 Por dia',days:'Cuantos dias trabajaste este mes?',hours:'Cuantas horas por dia?',box3:'3️⃣ 💼 Gastos de trabajo',net:'Internet + Telefono de trabajo',trans:'Transporte para el trabajo / Gasolina',tools:'Herramientas / Mercancia / Alquiler del local',fact:'Agua, luz, internet DE CASA (no trabajo)',trHome:'Transporte DE CASA (no trabajo)',loyer:'Alquiler DE CASA'},
       pt:{brut:'Rendimento deste mes - Mes 1 de 3',p1:'Rendimento do mes passado - Mes 2 de 3',p2:'Rendimento do mes anterior - Mes 3 de 3',unpaid:'Quanto te devem os clientes?',title:'1️⃣ 💰 Rendimento - 3 meses',box2:'2️⃣ 📅 Por dia',days:'Quantos dias trabalhaste este mes?',hours:'Quantas horas por dia?',box3:'3️⃣ 💼 Despesas de trabalho',net:'Internet + Telefone de trabalho',trans:'Transporte para o trabalho / Combustivel',tools:'Ferramentas / Mercadoria / Renda da loja',fact:'Agua, luz, internet DE CASA (nao trabalho)',trHome:'Transporte DE CASA (nao trabalho)',loyer:'Renda DE CASA'},
-      zgh:{brut:'ⴰⴷⵅⵍ ⵏ ⵓⵢⵢⵓⵔ ⴰⴷ - ⴰⵢⵢⵓⵔ 1 ⴳ 3',p1:'ⴰⴷⵅⵍ ⵏ ⵓⵢⵢⵓⵔ ⵉⵣⵔⵉⵏ - ⴰⵢⵢⵓⵔ 2 ⴳ 3',p2:'ⴰⴷⵅⵍ ⵏ ⵓⵢⵢⵓⵔ ⵉⵣⵡⴰⵔⵏ - ⴰⵢⵢⵓⵔ 3 ⴳ 3',unpaid:'ⵎⵏⵛⴽ ⴰⴽ ⴰⵙⵙⵉⵏⵏ ⵉⵎⵣⴰⵏⵣⵏ?',title:'1️⃣ 💰 ⴰⴷⵅⵍ - 3 ⵉⵢⵢⵓⵔⵏ',box2:'2️⃣ 📅 ⵙ ⵡⴰⵙⵙ',days:'ⵎⵏⵛⴽ ⵏ ⵡⵓⵙⵙⴰⵏ ⵜⵅⴷⵎⴷ ⴳ ⵓⵢⵢⵓⵔ ⴰⴷ?',hours:'ⵎⵏⵛⴽ ⵏ ⵜⵙⴰⵄⵉⵏ ⴳ ⵡⴰⵙⵙ?',box3:'3️⃣ 💼 ⵉⵙⵔⴰⴼⵏ ⵏ ⵜⵅⴷⵎⵜ',net:'ⴰⵏⵜⵉⵔⵏⵉⵜ + ⵜⵉⵍⵉⴼⵓⵏ ⵏ ⵜⵅⴷⵎⵜ',trans:'ⴰⵎⵓⴷⴷⵓ ⵏ ⵜⵅⴷⵎⵜ / ⵓⴱⵏⵣⵉⵏ',tools:'ⵉⴼⴰⵙⵙⵏ / ⵙⵍⵄⴰ / ⴰⴽⵔⴰⵢ ⵏ ⵍⵎⵃⴰⵍ',fact:'ⴰⵎⴰⵏ, ⵜⴰⴼⴰⵡⵜ, ⴰⵏⵜⵉⵔⵏⵉⵜ ⵏ ⵜⴰⴷⴷⴰⵔⵜ (ⵓⵔ ⴷ ⵜⵅⴷⵎⵜ)',trHome:'ⴰⵎⵓⴷⴷⵓ ⵏ ⵜⴰⴷⴷⴰⵔⵜ (ⵓⵔ ⴷ ⵜⵅⴷⵎⵜ)',loyer:'ⴰⴽⵔⴰⵢ ⵏ ⵜⴰⴷⴷⴰⵔⵜ'}
+      zgh:{brut:'ⴰⴷⵅⵍ ⵏ ⵓⵢⵢⵓⵔ ⴰⴷ - ⴰⵢⵢⵓⵔ 1 ⴳ 3',p1:'ⴰⴷⵅⵍ ⵏ ⵓⵢⵢⵓⵔ ⵉⵣⵔⵉⵏ - ⴰⵢⵢⵓⵔ 2 ⴳ 3',p2:'ⴰⴷⵅⵍ ⵏ ⵓⵢⵢⵓⵔ ⵉⵣⵡⴰⵔⵏ - ⴰⵢⵢⵓⵔ 3 ⴳ 3',unpaid:'ⵎⵏⵛⴽ ⴰⴽ ⴰⵙⵙⵉⵏⵏ ⵉⵎⵣⴰⵏⵣⵏ?',title:'1️⃣ 💰 ⴰⴷⵅⵍ - 3 ⵉⵢⵢⵓⵔⵏ',box2:'2️⃣ 📅 ⵙ ⵡⴰⵙⵙ',days:'ⵎⵏⵛⴽ ⵏ ⵡⵓⵙⵙⴰⵏ ⵜⵅⴷⵎⴷ ⴳ ⵓⵢⵢⵓⵔ ⴴⴷ?',hours:'ⵎⵏⵛⴽ ⵏ ⵜⵙⴰⵄⵉⵏ ⴳ ⵡⴰⵙⵙ?',box3:'3️⃣ 💼 ⵉⵙⵔⴰⴼⵏ ⵏ ⵜⵅⴷⵎⵜ',net:'ⴰⵏⵜⵉⵔⵏⵉⵜ + ⵜⵉⵍⵉⴼⵓⵏ ⵏ ⵜⵅⴷⵎⵜ',trans:'ⴰⵎⵓⴷⴷⵓ ⵏ ⵜⵅⴷⵎⵜ / ⵓⴱⵏⵣⵉⵏ',tools:'ⵉⴼⴰⵙⵙⵏ / ⵙⵍⵄⴰ / ⴰⴽⵔⴰⵢ ⵏ ⵍⵎⵃⴰⵍ',fact:'ⴰⵎⴰⵏ, ⵜⴰⴼⴰⵡⵜ, ⴰⵏⵜⵉⵔⵏⵉⵜ ⵏ ⵜⴰⴷⴷⴰⵔⵜ (ⵓⵔ ⴷ ⵜⵅⴷⵎⵜ)',trHome:'ⴰⵎⵓⴷⴷⵓ ⵏ ⵜⴰⴷⴷⴰⵔⵜ (ⵓⵔ ⴷ ⵜⵅⴷⵎⵜ)',loyer:'ⴰⴽⵔⴰⵢ ⵏ ⵜⴰⴷⴷⴰⵔⵜ'}
     };
     var t=A[L2]||A['en'];
     function set(id,txt,withCur){ var el=document.getElementById(id); if(el) el.textContent=txt+(withCur?' ('+cur+')':''); }
