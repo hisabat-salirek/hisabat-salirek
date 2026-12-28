@@ -85,36 +85,34 @@ ul{padding-inline-start:20px}
 <label id="t_brut">الصالير لي كتشدو كل شهر (MAD)</label><input id="brut" type="number" placeholder="مثال: 8000">
 <label id="t_autre">إلا عندك دخل آخر أو مراتك كتعاونك / راجلك كيعاونك (MAD)</label><input id="revenu2" type="number" placeholder="مثال: 1000">
 <div id="w_mutuelle"><label id="t_mutuelle">التأمين اللي كتخلصو كل شهر (MAD)</label><input id="mutuelle" type="number" placeholder="مثال: 150"></div>
-
 <div id="free3Box" style="display:none">
 <div class="free3">
-<h2>1️⃣ 💰 الدخل - 3 شهور</h2>
-<label>الدخل ديال الشهر اللي فات (MAD)</label>
+<h2 id="freeTitle1">1️⃣ 💰 الدخل - 3 شهور (هاد الشهر لفوق + هادو 2)</h2>
+<label id="t_f_prev1">الدخل ديال الشهر اللي فات - الشهر 2 من 3</label>
 <input id="f_prev1" type="number" placeholder="مثال: 4000" oninput="calcFree3()">
-<label>الدخل ديال الشهر اللي قبلو (MAD)</label>
+<label id="t_f_prev2">الدخل ديال الشهر اللي قبلو - الشهر 3 من 3</label>
 <input id="f_prev2" type="number" placeholder="مثال: 8000" oninput="calcFree3()">
-<label>شحال عندك عند الكليان ما خلصوكش؟ (MAD)</label>
+<label id="t_f_unpaid">شحال عندك عند الكليان ما خلصوكش؟</label>
 <input id="f_unpaid" type="number" placeholder="مثال: 5000" oninput="calcFree3()">
 </div>
 <div class="free3">
 <h2>2️⃣ 📅 بنهار</h2>
-<label>شحال من نهار خدمتي هاد الشهر؟</label>
+<label id="t_f_days">شحال من نهار خدمتي هاد الشهر؟</label>
 <input id="f_days" type="number" placeholder="مثال: 20" oninput="calcFree3()">
-<label>شحال من ساعة كتخدم في النهار؟</label>
+<label id="t_f_hours">شحال من ساعة كتخدم في النهار؟</label>
 <input id="f_hours" type="number" placeholder="مثال: 8" oninput="calcFree3()">
 </div>
 <div class="free3">
 <h2>3️⃣ 💼 مصاريف الخدمة</h2>
-<label>الإنترنت + الهاتف ديال الخدمة (MAD)</label>
+<label id="t_f_net">الإنترنت + الهاتف ديال الخدمة</label>
 <input id="f_net" type="number" placeholder="مثال: 200" oninput="calcFree3()">
-<label>النقل للخدمة / البنزين (MAD)</label>
+<label id="t_f_trans">النقل للخدمة / البنزين</label>
 <input id="f_trans" type="number" placeholder="مثال: 500" oninput="calcFree3()">
-<label>الأدوات / السلعة / كراء المحل (MAD)</label>
+<label id="t_f_tools">الأدوات / السلعة / كراء المحل</label>
 <input id="f_tools" type="number" placeholder="مثال: 1000" oninput="calcFree3()">
 </div>
 <div id="freeRes3" class="freeRes3"></div>
 </div>
-
 <h2 id="t_dep">مصاريف الشهر</h2>
 <div id="w_loyer"><label id="t_loyer">الكراء (MAD)</label><input id="loyer" type="number" placeholder="مثال: 2000"></div>
 <div id="w_factures"><label id="t_factures">الماء والضو والإنترنت (MAD)</label><input id="factures" type="number" placeholder="مثال: 400"></div>
@@ -306,25 +304,38 @@ function setPremium(){try{let p=PREMIUM[L];['protitle','prodesc','oldprice','dis
 function buildCountries(){let s=document.getElementById('country');if(!s)return;s.innerHTML='';COUNTRIES.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c[1]+' ('+c[2]+')';s.appendChild(o);});}
 function setCountry(){let c=COUNTRIES[document.getElementById('country').value];if(!c)return;CUR=c[2];setLang(c[3]);updateFlagBox();}
 function updateAutre(){try{let p=document.getElementById('profile').value||'married_kids';if(p=='student_work'){document.getElementById('t_autre').textContent=(AUTRE[L].student||AUTRE[L].single)+' ('+CUR+')';return;}if(p=='freelancer'){document.getElementById('t_autre').textContent=(AUTRE[L].freelancer||AUTRE[L].single)+' ('+CUR+')';return;}let married=p=='married_no'||p=='married_kids';document.getElementById('t_autre').textContent=(married?AUTRE[L].married:AUTRE[L].single)+' ('+CUR+')';}catch(e){}}
+function updateFreeLabels(){
+  // نصلحو سميات و العملة ديال الخدام الحر على حساب الدولة
+  try{
+    var b=document.getElementById('t_brut');
+    var p=document.getElementById('profile').value;
+    if(p=='freelancer' && b) b.textContent='الدخل ديال هاد الشهر - الشهر 1 من 3 ('+CUR+')';
+    var l1=document.getElementById('t_f_prev1'); if(l1) l1.textContent='الدخل ديال الشهر اللي فات - الشهر 2 من 3 ('+CUR+')';
+    var l2=document.getElementById('t_f_prev2'); if(l2) l2.textContent='الدخل ديال الشهر اللي قبلو - الشهر 3 من 3 ('+CUR+')';
+    var l3=document.getElementById('t_f_unpaid'); if(l3) l3.textContent='شحال عندك عند الكليان ما خلصوكش؟ ('+CUR+')';
+    var l4=document.getElementById('t_f_net'); if(l4) l4.textContent='الإنترنت + الهاتف ديال الخدمة ('+CUR+')';
+    var l5=document.getElementById('t_f_trans'); if(l5) l5.textContent='النقل للخدمة / البنزين ('+CUR+')';
+    var l6=document.getElementById('t_f_tools'); if(l6) l6.textContent='الأدوات / السلعة / كراء المحل ('+CUR+')';
+    var ft=document.getElementById('freeTitle1'); if(ft) ft.textContent='1️⃣ 💰 الدخل - 3 شهور (هاد الشهر لفوق + هادو 2)';
+  }catch(e){}
+}
 function calcFree3(){
 try{
 let cur=num('brut'),p1=num('f_prev1'),p2=num('f_prev2'),unpaid=num('f_unpaid'),days=num('f_days'),hours=num('f_hours'),net=num('f_net'),trans=num('f_trans'),tools=num('f_tools');
 let res=document.getElementById('freeRes3'); if(!res) return;
 if(!cur && !p1 && !p2){ res.innerHTML=''; return; }
 let cnt=1,sum=cur; if(p1){sum+=p1;cnt++;} if(p2){sum+=p2;cnt++;}
-let avg=sum/cnt, daily=avg/30, dailyWork=days?cur/days:0, hourly=(days&&hours&&cur)?cur/(days*hours):0, service=net+trans+tools;
+let avg=sum/cnt, dailyWork=days?cur/days:0, hourly=(days&&hours&&cur)?cur/(days*hours):0, service=net+trans+tools;
 let h='';
 h+='📊 <b>دخلك الحقيقي (معدل 3 شهور):</b> <b>'+avg.toFixed(0)+' '+CUR+'</b><br>';
-h+='📅 <b>بنهار:</b> <b style="color:#0a7d42;font-size:22px">'+daily.toFixed(0)+' '+CUR+' / نهار</b><br>';
-if(dailyWork) h+='💼 <b>بنهار الخدمة:</b> <b>'+dailyWork.toFixed(0)+' '+CUR+' / نهار</b><br>';
+if(dailyWork) h+='📅 <b>بنهار:</b> <b style="color:#0a7d42;font-size:22px">'+dailyWork.toFixed(0)+' '+CUR+' / نهار</b><br>';
 if(hourly) h+='⏱️ <b>بالساعة:</b> <b>'+hourly.toFixed(0)+' '+CUR+' / ساعة</b><br>';
 h+='💼 <b>مصاريف الخدمة:</b> <b>'+service.toFixed(0)+' '+CUR+'</b><br>';
 h+='✅ <b>الربح الصافي ديال الخدمة:</b> <b>'+(avg-service).toFixed(0)+' '+CUR+'</b><br>';
 if(unpaid) h+='⏳ <b>عندك عند الكليان:</b> <b>'+unpaid+' '+CUR+'</b> - ما تحسبهاش حتى تشدها<br>';
-// اقتراحات
 h+='<br><b>💡 اقتراحات ليك:</b><br>';
 if(unpaid>avg*0.5) h+='⚠️ <b>الكليان كيتعطلو عليك بزاف!</b> طلب تسبيق 50% قبل ما تبدا الخدمة.<br>';
-if(daily<100) h+='💡 دخلك بنهار طايح، جرب تزيد الثمن ديالك شوية ولا قلب على كليان جداد.<br>';
+if(dailyWork && dailyWork<100) h+='💡 دخلك بنهار طايح، جرب تزيد الثمن ديالك شوية ولا قلب على كليان جداد.<br>';
 if(service>avg*0.4) h+='⚠️ مصاريف الخدمة كتاكل ليك كتر من 40%، قلب على طريقة تنقصها.<br>';
 if(avg>0) h+='🛟 <b>صندوق الطوارئ اللي خاصك:</b> <b>'+(avg*3).toFixed(0)+' '+CUR+'</b> (3 شهور) - حيت الخدام الحر إلا مرض، ما كيدخل والو.<br>';
 h+='💡 حسب مصاريفك على المعدل، ماشي على الشهر المزيان.';
@@ -358,7 +369,7 @@ if(p=='student_work'){
   let po=document.getElementById('poche'); if(po) po.value='';
   let en=document.getElementById('enfants'); if(en) en.value='';
   let m=document.getElementById('mutuelle'); if(m) m.value='';
-  document.getElementById('t_brut').textContent=(L=='ar'?'الدخل ديال هاد الشهر (ماشي ثابت)':'Income this month')+' ('+CUR+')';
+  updateFreeLabels();
   calcFree3();
 } else {
   if(wStudent) wStudent.style.display='none';
@@ -408,7 +419,7 @@ sel.value=cur||'married_kids';
 let ph={brut:'8000',revenu2:'1000',enfants:'2',mutuelle:'150',loyer:'2000',factures:'400',nourriture:'1500',transport:'500',sante:'300',sport:'250',aide:'1000',ecole:'800',poche:'300',credits:'1000',epargne:'500',autresdep:'300',goalamount:'30000',goalmonths:'12'};
 Object.keys(ph).forEach(k=>{let el=document.getElementById(k);if(el)el.placeholder=t.ex+ph[k];});
 let tk=document.getElementById('t_kidsTitle'); if(tk) tk.textContent=(L=='ar'?'👶 الوليدات':L=='fr'?'👶 Enfants':'👶 Children');
-applyProfile();renderHistory();setPremium();updateFlagBox();
+applyProfile();updateFreeLabels();renderHistory();setPremium();updateFlagBox();
 }catch(e){}}
 function save(){try{let o={country:document.getElementById('country').value,profile:document.getElementById('profile').value};IDS.forEach(id=>{let el=document.getElementById(id);if(el)o[id]=el.value;});localStorage.setItem('hisabat3',JSON.stringify(o));}catch(e){}}
 function load(){try{let o=JSON.parse(localStorage.getItem('hisabat3'));if(!o)return;IDS.forEach(id=>{let el=document.getElementById(id);if(el&&o[id])el.value=o[id];});if(o.country)document.getElementById('country').value=o.country;if(o.profile)document.getElementById('profile').dataset.saved=o.profile;}catch(e){}}
