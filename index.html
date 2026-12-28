@@ -111,7 +111,6 @@ ul{padding-inline-start:20px}
 <label id="t_f_tools">الأدوات / السلعة / كراء المحل</label>
 <input id="f_tools" type="number" placeholder="مثال: 1000" oninput="calcFree3()">
 </div>
-<div id="freeRes3" class="freeRes3"></div>
 </div>
 <h2 id="t_dep">مصاريف الشهر</h2>
 <div id="w_loyer"><label id="t_loyer">الكراء (MAD)</label><input id="loyer" type="number" placeholder="مثال: 2000"></div>
@@ -145,6 +144,7 @@ ul{padding-inline-start:20px}
 <div id="remindMsg" style="font-size:16px;color:#0a7d42;margin-bottom:14px"></div>
 <button id="t_calc" onclick="calc()">🧮 احسب النتيجة</button>
 <div id="r"></div>
+<div id="freeRes3" class="freeRes3" style="display:none"></div>
 <button id="share" onclick="shareWA()">صيفطها في واتساب</button>
 <div id="history"></div>
 <div class="premium">
@@ -305,25 +305,35 @@ function buildCountries(){let s=document.getElementById('country');if(!s)return;
 function setCountry(){let c=COUNTRIES[document.getElementById('country').value];if(!c)return;CUR=c[2];setLang(c[3]);updateFlagBox();}
 function updateAutre(){try{let p=document.getElementById('profile').value||'married_kids';if(p=='student_work'){document.getElementById('t_autre').textContent=(AUTRE[L].student||AUTRE[L].single)+' ('+CUR+')';return;}if(p=='freelancer'){document.getElementById('t_autre').textContent=(AUTRE[L].freelancer||AUTRE[L].single)+' ('+CUR+')';return;}let married=p=='married_no'||p=='married_kids';document.getElementById('t_autre').textContent=(married?AUTRE[L].married:AUTRE[L].single)+' ('+CUR+')';}catch(e){}}
 function updateFreeLabels(){
-  // نصلحو سميات و العملة ديال الخدام الحر على حساب الدولة
   try{
-    var b=document.getElementById('t_brut');
+    var cur=CUR;
     var p=document.getElementById('profile').value;
-    if(p=='freelancer' && b) b.textContent='الدخل ديال هاد الشهر - الشهر 1 من 3 ('+CUR+')';
-    var l1=document.getElementById('t_f_prev1'); if(l1) l1.textContent='الدخل ديال الشهر اللي فات - الشهر 2 من 3 ('+CUR+')';
-    var l2=document.getElementById('t_f_prev2'); if(l2) l2.textContent='الدخل ديال الشهر اللي قبلو - الشهر 3 من 3 ('+CUR+')';
-    var l3=document.getElementById('t_f_unpaid'); if(l3) l3.textContent='شحال عندك عند الكليان ما خلصوكش؟ ('+CUR+')';
-    var l4=document.getElementById('t_f_net'); if(l4) l4.textContent='الإنترنت + الهاتف ديال الخدمة ('+CUR+')';
-    var l5=document.getElementById('t_f_trans'); if(l5) l5.textContent='النقل للخدمة / البنزين ('+CUR+')';
-    var l6=document.getElementById('t_f_tools'); if(l6) l6.textContent='الأدوات / السلعة / كراء المحل ('+CUR+')';
-    var ft=document.getElementById('freeTitle1'); if(ft) ft.textContent='1️⃣ 💰 الدخل - 3 شهور (هاد الشهر لفوق + هادو 2)';
+    var txt={
+      ar:{brut:'الدخل ديال هاد الشهر - الشهر 1 من 3',p1:'الدخل ديال الشهر اللي فات - الشهر 2 من 3',p2:'الدخل ديال الشهر اللي قبلو - الشهر 3 من 3',unpaid:'شحال عندك عند الكليان ما خلصوكش؟',title:'1️⃣ 💰 الدخل - 3 شهور (هاد الشهر لفوق + هادو 2)',net:'الإنترنت + الهاتف ديال الخدمة',trans:'النقل للخدمة / البنزين',tools:'الأدوات / السلعة / كراء المحل',fact:'الماء والضو والإنترنت ديال الدار (ماشي الخدمة)',trHome:'النقل والبنزين ديال الدار (ماشي الخدمة)',loyer:'الكراء ديال الدار'},
+      fr:{brut:'Revenu de ce mois - Mois 1 sur 3',p1:'Revenu du mois dernier - Mois 2 sur 3',p2:'Revenu du mois avant - Mois 3 sur 3',unpaid:'Combien tes clients te doivent ?',title:'1️⃣ 💰 Revenu - 3 mois (ce mois en haut + ces 2)',net:'Internet + Telephone pour le travail',trans:'Transport pour le travail / Carburant',tools:'Outils / Marchandise / Loyer du local',fact:'Eau, electricite, internet DE LA MAISON (pas travail)',trHome:'Transport de la MAISON (pas travail)',loyer:'Loyer DE LA MAISON'},
+      en:{brut:'Income this month - Month 1 of 3',p1:'Income last month - Month 2 of 3',p2:'Income month before - Month 3 of 3',unpaid:'How much do clients owe you?',title:'1️⃣ 💰 Income - 3 months (this month on top + these 2)',net:'Internet + Phone for work',trans:'Transport for work / Fuel',tools:'Tools / Goods / Shop rent',fact:'Water, electricity, internet OF HOME (not work)',trHome:'Transport of HOME (not work)',loyer:'Rent OF HOME'}
+    };
+    var t=txt[L]||txt['ar'];
+    if(p=='freelancer'){
+      var b=document.getElementById('t_brut'); if(b) b.textContent=t.brut+' ('+cur+')';
+      var f=document.getElementById('t_factures'); if(f) f.textContent=t.fact+' ('+cur+')';
+      var tr=document.getElementById('t_transport'); if(tr) tr.textContent=t.trHome+' ('+cur+')';
+      var ly=document.getElementById('t_loyer'); if(ly) ly.textContent=t.loyer+' ('+cur+')';
+    }
+    var l1=document.getElementById('t_f_prev1'); if(l1) l1.textContent=t.p1+' ('+cur+')';
+    var l2=document.getElementById('t_f_prev2'); if(l2) l2.textContent=t.p2+' ('+cur+')';
+    var l3=document.getElementById('t_f_unpaid'); if(l3) l3.textContent=t.unpaid+' ('+cur+')';
+    var l4=document.getElementById('t_f_net'); if(l4) l4.textContent=t.net+' ('+cur+')';
+    var l5=document.getElementById('t_f_trans'); if(l5) l5.textContent=t.trans+' ('+cur+')';
+    var l6=document.getElementById('t_f_tools'); if(l6) l6.textContent=t.tools+' ('+cur+')';
+    var ft=document.getElementById('freeTitle1'); if(ft) ft.textContent=t.title;
   }catch(e){}
 }
 function calcFree3(){
 try{
 let cur=num('brut'),p1=num('f_prev1'),p2=num('f_prev2'),unpaid=num('f_unpaid'),days=num('f_days'),hours=num('f_hours'),net=num('f_net'),trans=num('f_trans'),tools=num('f_tools');
 let res=document.getElementById('freeRes3'); if(!res) return;
-if(!cur && !p1 && !p2){ res.innerHTML=''; return; }
+if(!cur && !p1 && !p2){ res.innerHTML=''; res.style.display='none'; return; }
 let cnt=1,sum=cur; if(p1){sum+=p1;cnt++;} if(p2){sum+=p2;cnt++;}
 let avg=sum/cnt, dailyWork=days?cur/days:0, hourly=(days&&hours&&cur)?cur/(days*hours):0, service=net+trans+tools;
 let h='';
@@ -388,6 +398,10 @@ if(p=='student_work'){
   document.getElementById('t_brut').textContent=T[L].brut+' ('+CUR+')';
   document.getElementById('t_aide').textContent=T[L].aide+' ('+CUR+')';
   document.getElementById('t_ecole').textContent=T[L].ecole+' ('+CUR+')';
+  // رجع سميات الدار عادية ملي ماشي خدام حر
+  document.getElementById('t_factures').textContent=T[L].factures+' ('+CUR+')';
+  document.getElementById('t_transport').textContent=T[L].transport+' ('+CUR+')';
+  document.getElementById('t_loyer').textContent=T[L].loyer+' ('+CUR+')';
 }
 if(p=='student_work'){
   document.getElementById('t_brut').textContent=STUDENT[L][1]+' ('+CUR+')';
@@ -469,7 +483,11 @@ if(reste>0&&val('epargne')==0)tips+=n.tipsave+'<br>';
 if(tips)h+='<div class="tip">'+tips+'</div>';
 document.getElementById('r').innerHTML=h;
 document.getElementById('share').style.display='block';
-if(document.getElementById('profile').value=='freelancer') calcFree3();
+if(document.getElementById('profile').value=='freelancer'){
+  calcFree3();
+  var rr=document.getElementById('freeRes3');
+  if(rr && rr.innerHTML.trim()!='') rr.style.display='block';
+}
 saveHistory(total,dep,reste);
 }
 function calcGoal(){let n=NEW[L];let a=num('goalamount'),m=num('goalmonths');let box=document.getElementById('goalr');if(!a||!m){box.textContent=n.goalerr;return;}box.innerHTML=n.goalres+' <b class="num">'+a.toFixed(2)+' '+CUR+'</b> '+n.goalfor+' <b>'+document.getElementById('goalname').value+'</b> '+n.goalin+' '+m+' '+n.goalmonth+' <b class="num">'+(a/m).toFixed(2)+' '+CUR+'</b> '+n.goalper+'.';}
