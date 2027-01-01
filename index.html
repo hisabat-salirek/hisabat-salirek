@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -286,7 +286,8 @@ details summary::-webkit-details-marker{display:none}
 <p class="pos">✅ النسخة الكاملة مفعلة، مرحبا بيك</p>
 <h2>💸 شحال باقي ليا اليوم؟</h2>
 <div id="x_today" class="goalres"></div>
-<h2>📝 تسجيل سريع</h2>
+<h2>☕ مصاريف اليوم</h2>
+<p style="background:#fff8e1;border:1px solid #eee3c8;border-radius:14px;padding:12px;margin:0 0 12px;line-height:1.8;color:#26324a">💡 <b>الدراهم الصغار هما اللي كيمشيو بلا ما تحس!</b><br>قهوة، طاكسي، كاسكروط... قيدهم كل نهار باش تعرف فين مشاو فلوسك، وشحال باقي ليك، وفين تقدر توفر.</p>
 <label>1. كتب المبلغ  2. ضغط على النوع</label><input id="x_amt" type="number" inputmode="decimal" placeholder="المبلغ">
 <div class="quick"><button type="button" class="white" onclick="addSpend('☕ قهوة')">☕ قهوة</button><button type="button" class="white" onclick="addSpend('🚕 طاكسي')">🚕 طاكسي</button><button type="button" class="white" onclick="addSpend('🍽️ ماكلة')">🍽️ ماكلة</button><button type="button" class="white" onclick="addSpend('🛒 أخرى')">🛒 أخرى</button></div>
 <small>غير للمصاريف اللي ما كتبتيهمش فوق.</small>
@@ -308,13 +309,15 @@ details summary::-webkit-details-marker{display:none}
 <h2>🏅 الشارات ديالي</h2>
 <div id="x_badges" class="goalres"></div>
 <button type="button" class="green" onclick="shareBadges()">شاركها فواتساب</button>
-<h2>🔥 تحدي التوفير</h2>
+<h2>🔥 تحدي 30 يوم</h2>
+<p style="background:#fff8e1;border:1px solid #eee3c8;border-radius:14px;padding:12px;margin:0 0 12px;line-height:1.8;color:#26324a">💡 <b>خبي مبلغ صغير كل نهار لمدة 30 يوم.</b><br>حط الفلوس فبلاصة بوحدها، ومن بعد ضغط على الزر باش تتسجل.</p>
 <label>شحال غادي تخبي كل نهار؟</label>
 <input id="ch_amount" type="number" value="20" onchange="renderChallenge(true)">
 <button type="button" class="green" onclick="markToday()">✅ خبيت ديال اليوم</button>
 <div id="ch_out" class="goalres"></div>
-<h2>⚖️ نتا والميزانية المقترحة</h2>
-<button type="button" class="white" onclick="compareBudget()">قارن مصاريفي</button>
+<h2>⚖️ واش كتصرف بزاف؟</h2>
+<p style="background:#fff8e1;border:1px solid #eee3c8;border-radius:14px;padding:12px;margin:0 0 12px;line-height:1.8;color:#26324a">💡 <b>عرف فين كتزيد فالمصاريف.</b><br>دخل الصالير والمصاريف فقسم «الحساب»، ومن بعد ضغط على الزر.</p>
+<button type="button" class="white" onclick="compareBudget()">🔍 شوف النتيجة</button>
 <div id="cmpOut" class="goalres"></div>
 <h2>🎯 أهداف بلا حدود</h2>
 <input id="pg_name" type="text" placeholder="اسم الهدف: طوموبيل">
@@ -721,7 +724,7 @@ function saveDaret(){let x=getX();x.daret={a:num('d_amt'),n:num('d_n'),t:num('d_
 function badges(){let c=getCh().days.length,x=getX(),b=[];if(c>=1)b.push('🌱 البداية');if(c>=7)b.push('🔥 7 أيام ديال التوفير');if(c>=30)b.push('🏆 30 يوم');if(x.spend.length>=10)b.push('📝 10 مصاريف مسجلة');return b;}
 function shareBadges(){let b=badges();if(!b.length)return;window.open('https://wa.me/?text='+encodeURIComponent('الشارات ديالي: '+b.join('، ')+'\nhttps://hisabat-salirek.github.io/hisabat-salirek/'),'_blank');}
 function renderExtra(){let x=getX(),el=id=>document.getElementById(id),m=monthSpend(),g={};m.forEach(e=>g[e.k]=(g[e.k]||0)+e.a);
-el('x_spend').innerHTML=m.length?Object.keys(g).map(k=>esc(k)+': '+money(g[k])).join('<br>')+'<br><b>المجموع: '+money(m.reduce((t,e)=>t+e.a,0))+'</b><br><button type="button" class="white" onclick="undoSpend()">↩️ مسح الأخير</button>':'';
+el('x_spend').innerHTML=m.length?Object.keys(g).map(k=>esc(k)+': '+money(g[k])).join('<br>')+'<br><b>المجموع: '+money(m.reduce((t,e)=>t+e.a,0))+'</b>':'';
 el('x_debts').innerHTML=x.debts.map((d,i)=>'<b>'+esc(d.n)+'</b> · '+(d.t=='in'?'كتسالو':'كيتسالك')+' '+money(d.a)+'<br><button type="button" class="white" style="width:auto;padding:8px 14px" onclick="delDebt('+i+')">✅ تخلص</button> '+(d.d?'<br>⏰ '+esc(d.d):'')).join('<hr>');
 let d=x.daret;if(d&&d.a&&d.n&&d.t>=1&&d.t<=d.n){el('d_amt').value=d.a;el('d_n').value=d.n;el('d_turn').value=d.t;el('d_start').value=d.s;let when='';if(d.s){let p=d.s.split('-'),dt=new Date(+p[0],+p[1]-1+d.t-1,1);when=' · فشهر <b class="num">'+dateText(dt).slice(0,7)+'</b>';}el('x_daret').innerHTML='غادي تشد <b>'+money(d.a*d.n)+'</b>'+when;}else el('x_daret').innerHTML='';
 el('x_badges').innerHTML=badges().join('<br>')||'بدا تحدي التوفير باش تربح أول شارة 🌱';}
@@ -747,7 +750,7 @@ keys.forEach((k,i)=>{let v=h[k].reste,bh=Math.abs(v)/max*120;ctx.fillStyle=v<0?'
 }
 function getGoals(){try{return JSON.parse(localStorage.getItem('hisabatGoals'))||[];}catch(e){return [];}}
 function addGoal(){let name=document.getElementById('pg_name').value||'هدف';let a=num('pg_amount'),m=num('pg_months');if(a<=0||m<=0){alert('دخل المبلغ وعدد الشهور');return;}let g=getGoals();g.push({name:name,a:a,m:m});try{localStorage.setItem('hisabatGoals',JSON.stringify(g));}catch(e){}renderGoals();}
-function renderGoals(){let g=getGoals(),box=document.getElementById('pg_list');box.innerHTML=g.map((x,i)=>'<b>'+esc(x.name)+'</b>: <span class="num">'+(x.a/x.m).toFixed(2)+' '+CUR+'</span> كل شهر لمدة '+x.m+' شهر <button type="button" class="white" style="width:auto;padding:4px 12px" onclick="delGoal('+i+')">مسح</button>').join('<br>');}
+function renderGoals(){let g=getGoals(),box=document.getElementById('pg_list');box.innerHTML=g.map((x,i)=>'<b>'+esc(x.name)+'</b>: <span class="num">'+(x.a/x.m).toFixed(2)+' '+CUR+'</span> كل شهر لمدة '+x.m+' شهر').join('<br>');}
 function delGoal(i){let g=getGoals();g.splice(i,1);try{localStorage.setItem('hisabatGoals',JSON.stringify(g));}catch(e){}renderGoals();}
 function proCalc(){
 if(!(num('brut')+num('revenu2'))){document.getElementById('proOut').textContent='دخل الصالير ديالك الأول.';return;}calc();
@@ -807,11 +810,11 @@ let goals=card('pg_name'),old=el('p_season');
 if(old.previousElementSibling&&old.previousElementSibling.tagName=='LABEL')old.previousElementSibling.style.display='none';old.style.display='none';old.value='';
 goals.querySelector('summary').textContent='🎯 أهدافي';
 let oc=document.createElement('details');oc.className='pcard';
-oc.innerHTML='<summary>🌙 مناسباتي</summary><label>أشمن مناسبة؟</label><select id="oc_name"><option>🌙 رمضان</option><option>🐑 العيد الكبير</option><option>🎉 العيد الصغير</option><option>🎒 الدخول المدرسي</option><option>💍 العرس</option><option>✈️ السفر</option><option>👶 المولود الجديد</option></select><label>شحال غادي تحتاج؟</label><input id="oc_amt" type="number" inputmode="decimal"><label>شحال من شهر باقي ليها؟</label><input id="oc_m" type="number" inputmode="numeric"><button type="button">زيد المناسبة</button><div id="oc_list" class="goalres"></div>';
+oc.innerHTML='<summary>🌙 مناسباتي</summary><p style="background:#fff8e1;border:1px solid #eee3c8;border-radius:14px;padding:12px;margin:0 0 12px;line-height:1.8;color:#26324a">💡 <b>وجد للمناسبة قبل ما توصل.</b><br>كتب شحال غادي تحتاج وشحال باقي ليها، ونقولو ليك شحال تخبي كل شهر.</p><label>أشمن مناسبة؟</label><select id="oc_name"><option>🌙 رمضان</option><option>🐑 العيد الكبير</option><option>🎉 العيد الصغير</option><option>🎒 الدخول المدرسي</option><option>💍 العرس</option><option>✈️ السفر</option><option>👶 المولود الجديد</option></select><label>شحال غادي تحتاج؟</label><input id="oc_amt" type="number" inputmode="decimal"><label>شحال من شهر باقي ليها؟</label><input id="oc_m" type="number" inputmode="numeric"><button type="button">💰 شحال نخبي كل شهر؟</button><div id="oc_list" class="goalres"></div>';
 a.appendChild(oc);
 let get=()=>{try{return JSON.parse(localStorage.getItem('hisabatOcc'))||[];}catch(e){return [];}};
 let set=x=>{try{localStorage.setItem('hisabatOcc',JSON.stringify(x));}catch(e){}draw();};
-function draw(){let x=get();el('oc_list').innerHTML=x.map((o,i)=>'<b>'+esc(o.n)+'</b><br>خبي <b>'+money(o.a/o.m)+'</b> كل شهر لمدة '+o.m+' شهر <button type="button" data-i="'+i+'" style="width:auto;padding:4px 12px">مسح</button>').join('<hr>');}
+function draw(){let x=get();el('oc_list').innerHTML=x.map((o,i)=>'<b>'+esc(o.n)+'</b><br>خاصك تخبي <b>'+money(o.a/o.m)+'</b> كل شهر<br>باش تجمع '+money(o.a)+' ('+(o.m==1?'فشهر واحد':o.m==2?'فشهرين':'ف '+o.m+(o.m<=10?' شهور':' شهر'))+')').join('<hr>');}
 oc.addEventListener('click',e=>{let t=e.target;if(t.tagName!='BUTTON')return;let x=get();if(t.dataset.i!==undefined){x.splice(+t.dataset.i,1);set(x);return;}
 let v=+el('oc_amt').value,m=+el('oc_m').value;if(!(v>0&&m>0)){alert('دخل المبلغ وعدد الشهور');return;}x.push({n:el('oc_name').value,a:v,m:m});el('oc_amt').value=el('oc_m').value='';set(x);});
 draw();
@@ -895,6 +898,30 @@ c.querySelectorAll('input').forEach(i=>i.value='');c.querySelectorAll('select').
 c.querySelectorAll('.goalres').forEach(o=>o.innerHTML='');
 if(d)d.del();};});
 })();
+</script>
+<script>
+(function(){
+let old=renderChallenge;
+renderChallenge=function(save){old(save);
+let c=getCh(),n=c.days.length,total=c.days.reduce((t,d)=>t+d.a,0),a=num('ch_amount')||20,done=c.days.some(x=>x.d==dateText(new Date()));
+let b=document.querySelector('[onclick="markToday()"]');
+if(!b.querySelector('i'))b.innerHTML='<b></b><span style="display:block;height:12px;margin-top:10px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden;pointer-events:none"><i style="display:block;height:100%;width:0;background:#ffe27a;border-radius:99px;transition:width 1s"></i></span><span style="display:block;margin-top:4px;font-size:14px"></span>';
+b.querySelector('b').textContent=done?'👏 خبيتي ديال اليوم، رجع غدا':'✅ خبيت ديال اليوم';b.lastElementChild.textContent=n+' / 30 يوم';
+b.disabled=done;b.style.opacity='1';b.style.color='#fff';b.style.borderRadius='24px';
+let fill=b.querySelector('i');fill.offsetWidth;fill.style.width=Math.min(n/30*100,100)+'%';
+document.getElementById('ch_out').innerHTML='جمعتي <b class="reste" style="color:#0a7d42">'+money(total)+'</b><br>'+(n>=30?'🏆 برافو! كملتي 30 يوم.':'🎯 فالآخر غادي تكون جامع تقريبا <b>'+money(total+a*(30-n))+'</b>');};
+renderChallenge();
+})();
+</script>
+<script>
+compareBudget=function(){
+let total=num('brut')+num('revenu2'),box=document.getElementById('cmpOut');
+if(!total){box.textContent='دخل الصالير فقسم «الحساب» أولا.';return;}
+let kids=document.getElementById('profile').value=='married_kids';
+let G={loyer:['🏠 الكراء',30],nourriture:['🛒 الماكلة',kids?30:25],factures:['💡 الماء والضو والإنترنت',8],transport:['🚌 النقل',10],sante:['💊 العلاج',5],sport:['☕ القهوة والترفيه',5]};
+let h=Object.keys(G).filter(id=>val(id)).map(id=>{let v=val(id),g=total*G[id][1]/100,over=v>g;
+return '<div style="background:#fff;border-radius:12px;padding:10px;margin-bottom:8px;border-inline-start:6px solid '+(over?'#d33':'#0a7d42')+'"><b>'+G[id][0]+'</b><br>كتصرف: <b>'+money(v)+'</b><br>المعقول ما يفوتش: '+money(g)+'<br><b style="color:'+(over?'#b00020':'#0a7d42')+'">'+(over?'🔴 زايد بـ '+money(v-g)+'، حاول تنقص':'🟢 مزيان، كمل هكا')+'</b></div>';}).join('');
+box.innerHTML=h?h+'<span style="font-size:14px;color:#666">«المعقول» غير رقم تقريبي على حساب الدخل ديالك.</span>':'دخل المصاريف فقسم «الحساب» أولا.';};
 </script>
 </body>
 </html>
