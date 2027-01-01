@@ -177,6 +177,14 @@ details summary::-webkit-details-marker{display:none}
 #proArea .pcard button{background:var(--grad)!important;color:#fff!important;border-radius:999px}
 #proArea .pcard .prices button,#proArea .goalres button{background:#fff!important;color:var(--c1)!important;border:1.5px solid var(--c2)!important}
 #proArea .goalres{background:#f7f1e3}
+#proArea .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#proArea .pcard .quick button{background:#f7f1e3!important;color:#26324a!important;border:0!important;border-radius:14px;padding:12px 2px;font-size:14px;line-height:1.8;margin:0}
+.premium .feat{cursor:pointer}
+.premium .feat:after{content:"‹";margin-inline-start:auto;font-size:24px;color:var(--c2)}
+.premium .feat:active{transform:scale(.98)}
+.more{background:#f7f1e3;border-radius:16px;padding:12px;margin:-2px 0 10px;text-align:center}
+.more b{display:block;margin-bottom:8px;color:#26324a}
+.more button{padding:11px;margin-bottom:6px;font-size:16px}
 </style>
 </head>
 <body>
@@ -280,13 +288,14 @@ details summary::-webkit-details-marker{display:none}
 <button type="button" class="gold" onclick="todayLeft()">وريني</button>
 <div id="x_today" class="goalres"></div>
 <h2>📝 تسجيل سريع</h2>
-<input id="x_amt" type="number" placeholder="المبلغ">
-<div class="prices"><button type="button" class="white" onclick="addSpend('☕ قهوة')">☕ قهوة</button><button type="button" class="white" onclick="addSpend('🚕 طاكسي')">🚕 طاكسي</button><button type="button" class="white" onclick="addSpend('🍽️ ماكلة')">🍽️ ماكلة</button><button type="button" class="white" onclick="addSpend('🛒 أخرى')">🛒 أخرى</button></div>
+<label>1. كتب المبلغ  2. ضغط على النوع</label><input id="x_amt" type="number" inputmode="decimal" placeholder="المبلغ">
+<div class="quick"><button type="button" class="white" onclick="addSpend('☕ قهوة')">☕ قهوة</button><button type="button" class="white" onclick="addSpend('🚕 طاكسي')">🚕 طاكسي</button><button type="button" class="white" onclick="addSpend('🍽️ ماكلة')">🍽️ ماكلة</button><button type="button" class="white" onclick="addSpend('🛒 أخرى')">🛒 أخرى</button></div>
 <small>غير للمصاريف اللي ما كتبتيهمش فوق.</small>
 <div id="x_spend" class="goalres"></div>
 <h2>🤝 دفتر السلف</h2>
 <input id="x_name" type="text" placeholder="السمية">
 <input id="x_debt" type="number" placeholder="المبلغ">
+<label>نهار التذكير (اختياري)</label><input id="x_date" type="date">
 <select id="x_type"><option value="in">أنا كنتسالو</option><option value="out">هو كيتسالني</option></select>
 <button type="button" class="white" onclick="addDebt()">زيد</button>
 <div id="x_debts" class="goalres"></div>
@@ -308,8 +317,6 @@ details summary::-webkit-details-marker{display:none}
 <h2>⚖️ نتا والميزانية المقترحة</h2>
 <button type="button" class="white" onclick="compareBudget()">قارن مصاريفي</button>
 <div id="cmpOut" class="goalres"></div>
-<h2>📊 رسم بياني للشهور</h2>
-<canvas id="chart" width="400" height="180"></canvas>
 <h2>🎯 أهداف بلا حدود</h2>
 <input id="pg_name" type="text" placeholder="اسم الهدف: طوموبيل">
 <input id="pg_amount" type="number" placeholder="المبلغ">
@@ -444,11 +451,11 @@ sw:['👑 Toleo kamili','','80 MAD','Punguzo -50%','💬 Lipa WhatsApp: 39.99 MA
 zgh:['👑 ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','','80 MAD','-50%','💬 ⵅⵍⵍⵚ ⴳ WhatsApp: 39,99 MAD','Cash Plus, Wafacash ⵏⵖ ⴰⵢⵍⵍⵉ ⵜⵔⵉⴷ: 39,99 MAD + ⵔⵓⵙⵓⵎ','🏦 ⵅⵍⵍⵚ ⵙ ⵍⴱⴰⵏⴽ: 50 MAD','ⴰⵜⵃⵡⵉⵍ ⴰⴱⴰⵏⴽⵉ: 50 MAD, ⴰⵔⴰ ⴰⵖ ⴳ WhatsApp ⵉ RIB','ⵍⵍⴰ ⴷⴰⵔⴽ ⴽⵓⴷ ⵏ ⵓⵙⵙⵉⴷⴷ?','🔓 ⵙⵙⵉⴷⴷ ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','ⴰⴽⵓⴷ ⵉⵅⵙⵔ, ⵄⴰⵡⴷ.']};
 const PLANS={
 ar:{title:'👑 النسخة المدفوعة',code:'عندك كود التفعيل؟ دخلو هنا',btn:'🔓 فعل الكود',save:'وفر',pay:'اختار المدة وكمل الأداء فواتساب',
-feat:[["⭐ أهم الحوايج", [["💸", "شحال نقدر نصرف اليوم", "كنقسمو اللي بقى ليك على الأيام اللي باقية"], ["🛍️", "واش نشريها ولا نتسنى", "دخل الثمن ويبان ليك واش تقدر"], ["🔥", "تحدي التوفير 30 يوم", "خبي مبلغ صغير كل نهار وشوف شحال جمعتي"], ["🪙", "حساب دارت", "شحال غادي تشد وفأشمن شهر"], ["🤝", "شكون تسالو وشكون كيسالك", "دفتر السلف مع تذكير فواتساب"]]], ["🗓️ خطط لفلوسك", [["📝", "قيد مصاريفك فثانية", "ضغطة وحدة على قهوة ولا طاكسي ولا ماكلة"], ["🎯", "أهدافك ومناسباتك", "العيد، رمضان ولا طوموبيل: شحال تخبي كل شهر"], ["💳", "فوقاش نسالي الكريدي", "شحال من شهر باقي ليك"], ["🕌", "حساب الزكاة", "واش واجبة عليك وشحال"]]], ["📈 فهم فين كيمشيو", [["📊", "تتبع شهورك", "رسم بياني ومقارنة مع الشهر اللي فات"], ["⚖️", "واش كتصرف بزاف", "مصاريفك حدا ميزانية مقترحة"], ["⏱️", "شحال كتربح فالساعة", "دخلك بالنهار وبالساعة"], ["🏅", "شارات ليك", "كل ما توفر تربح شارة وتشاركها"], ["🔐", "فلوسك سرية", "رمز سري، تقرير PDF ونسخة احتياطية"]]]],names:['شهر','3 أشهر','عام ⭐','مدى الحياة']},
+feat:[["⭐ أهم الحوايج", [["💸", "شحال نقدر نصرف اليوم", "كنقسمو اللي بقى ليك على الأيام اللي باقية"], ["🛍️", "واش نشريها ولا نتسنى", "دخل الثمن ويبان ليك واش تقدر"], ["🔥", "تحدي التوفير 30 يوم", "خبي مبلغ صغير كل نهار وشوف شحال جمعتي"], ["🪙", "حساب دارت", "شحال غادي تشد وفأشمن شهر"], ["🤝", "شكون تسالو وشكون كيسالك", "دفتر السلف مع منبه"]]], ["🗓️ خطط لفلوسك", [["📝", "قيد مصاريفك فثانية", "ضغطة وحدة على قهوة ولا طاكسي ولا ماكلة"], ["🎯", "أهدافك ومناسباتك", "العيد، رمضان ولا طوموبيل: شحال تخبي كل شهر"], ["💳", "فوقاش نسالي الكريدي", "شحال من شهر باقي ليك"], ["🕌", "حساب الزكاة", "واش واجبة عليك وشحال"]]], ["📈 فهم فين كيمشيو", [["📊", "تتبع شهورك", "مقارنة مع الشهر اللي فات"], ["⚖️", "واش كتصرف بزاف", "مصاريفك حدا ميزانية مقترحة"], ["⏱️", "شحال كتربح فالساعة", "دخلك بالنهار وبالساعة"], ["🏅", "شارات ليك", "كل ما توفر تربح شارة وتشاركها"], ["🔐", "فلوسك سرية", "رمز سري، تقرير PDF ونسخة احتياطية"]]]],names:['شهر','3 أشهر','عام ⭐','مدى الحياة']},
 fr:{title:'👑 Version payante',code:'Tu as un code d’activation ?',btn:'🔓 Activer',save:'Économie',pay:'Choisis la durée et paie via WhatsApp',
-feat:[["⭐ Les essentiels", [["💸", "Combien dépenser aujourd’hui", "le reste divisé par les jours restants"], ["🛍️", "J’achète ou j’attends", "entre le prix et vois si tu peux"], ["🔥", "Défi épargne 30 jours", "une petite somme chaque jour"], ["🪙", "Calcul Daret", "combien tu reçois et quand"], ["🤝", "Qui me doit, à qui je dois", "carnet de prêts avec rappel WhatsApp"]]], ["🗓️ Planifie ton argent", [["📝", "Noter une dépense vite", "un appui : café, taxi, repas"], ["🎯", "Tes objectifs et tes fêtes", "Aïd, Ramadan ou voiture : combien épargner par mois"], ["💳", "Fin de mon crédit", "combien de mois il reste"], ["🕌", "Calcul de la zakat", "si tu la dois et combien"]]], ["📈 Comprends tes dépenses", [["📊", "Suivi des mois", "graphique et comparaison"], ["⚖️", "Est-ce que je dépense trop", "tes dépenses face à un budget conseillé"], ["⏱️", "Gain par heure", "revenu par jour et par heure"], ["🏅", "Tes badges", "à gagner et à partager"], ["🔐", "Argent privé", "code secret, PDF et sauvegarde"]]]],names:['1 mois','3 mois','1 an ⭐','À vie']},
+feat:[["⭐ Les essentiels", [["💸", "Combien dépenser aujourd’hui", "le reste divisé par les jours restants"], ["🛍️", "J’achète ou j’attends", "entre le prix et vois si tu peux"], ["🔥", "Défi épargne 30 jours", "une petite somme chaque jour"], ["🪙", "Calcul Daret", "combien tu reçois et quand"], ["🤝", "Qui me doit, à qui je dois", "carnet de prêts avec alarme"]]], ["🗓️ Planifie ton argent", [["📝", "Noter une dépense vite", "un appui : café, taxi, repas"], ["🎯", "Tes objectifs et tes fêtes", "Aïd, Ramadan ou voiture : combien épargner par mois"], ["💳", "Fin de mon crédit", "combien de mois il reste"], ["🕌", "Calcul de la zakat", "si tu la dois et combien"]]], ["📈 Comprends tes dépenses", [["📊", "Suivi des mois", "comparaison avec le mois dernier"], ["⚖️", "Est-ce que je dépense trop", "tes dépenses face à un budget conseillé"], ["⏱️", "Gain par heure", "revenu par jour et par heure"], ["🏅", "Tes badges", "à gagner et à partager"], ["🔐", "Argent privé", "code secret, PDF et sauvegarde"]]]],names:['1 mois','3 mois','1 an ⭐','À vie']},
 en:{title:'👑 Paid version',code:'Have an activation code?',btn:'🔓 Activate',save:'Save',pay:'Pick a plan and pay via WhatsApp',
-feat:[["⭐ Highlights", [["💸", "What can I spend today", "what is left, split over the remaining days"], ["🛍️", "Buy it or wait", "enter the price and see"], ["🔥", "30-day savings challenge", "a small amount every day"], ["🪙", "Daret calculator", "how much you get and when"], ["🤝", "Who owes whom", "loan book with WhatsApp reminder"]]], ["🗓️ Plan your money", [["📝", "Log spending fast", "one tap: coffee, taxi, food"], ["🎯", "Your goals and holidays", "Eid, Ramadan or a car: how much to save monthly"], ["💳", "When my debt ends", "months remaining"], ["🕌", "Zakat calculator", "whether it is due and how much"]]], ["📈 Understand your spending", [["📊", "Track your months", "chart and comparison"], ["⚖️", "Am I overspending", "your spending vs a suggested budget"], ["⏱️", "Earnings per hour", "daily and hourly income"], ["🏅", "Your badges", "earn and share them"], ["🔐", "Private money", "PIN, PDF and backup"]]]],names:['1 month','3 months','1 year ⭐','Lifetime']}};
+feat:[["⭐ Highlights", [["💸", "What can I spend today", "what is left, split over the remaining days"], ["🛍️", "Buy it or wait", "enter the price and see"], ["🔥", "30-day savings challenge", "a small amount every day"], ["🪙", "Daret calculator", "how much you get and when"], ["🤝", "Who owes whom", "loan book with alarm"]]], ["🗓️ Plan your money", [["📝", "Log spending fast", "one tap: coffee, taxi, food"], ["🎯", "Your goals and holidays", "Eid, Ramadan or a car: how much to save monthly"], ["💳", "When my debt ends", "months remaining"], ["🕌", "Zakat calculator", "whether it is due and how much"]]], ["📈 Understand your spending", [["📊", "Track your months", "comparison with last month"], ["⚖️", "Am I overspending", "your spending vs a suggested budget"], ["⏱️", "Earnings per hour", "daily and hourly income"], ["🏅", "Your badges", "earn and share them"], ["🔐", "Private money", "PIN, PDF and backup"]]]],names:['1 month','3 months','1 year ⭐','Lifetime']}};
 function setPremium(){try{let p=PLANS[L]||PLANS.en;
 let set=(id,x)=>{document.getElementById(id).textContent=x;};set('t_protitle',p.title);set('t_codelabel',p.code);set('t_unlock',p.btn);
 let price=[['29.99',''],['79.99','89.97'],['199','359.88'],['500','']];
@@ -463,7 +470,7 @@ function proCards(){let a=document.getElementById('proArea');
 let card=id=>document.getElementById(id).closest('details'),out=document.getElementById('proOut'),all=a.querySelector('[onclick="proCalc()"]');all.remove();document.getElementById('p_raise').closest('details').appendChild(out);
 let goals=card('pg_name'),season=card('p_season');if(goals!=season){let l=document.createElement('label');l.textContent='🌙 العيد، رمضان، الدخول المدرسي';goals.append(l,document.getElementById('p_season'));season.remove();goals.querySelector('summary').textContent='🎯 أهدافي ومناسباتي';}
 ['p_season','p_buy','p_debt','p_money','p_workdays','p_raise'].forEach(id=>{let c=card(id),b=document.createElement('button');b.type='button';b.className='gold';b.textContent='احسب';b.onclick=()=>{c.appendChild(out);proCalc();};c.appendChild(b);});
-['x_today','x_amt','p_buy','ch_amount','x_name','d_amt','pg_name','p_debt','p_money','chart','cmpOut','p_workdays','p_raise','x_badges','p_pin','importFile'].forEach(id=>a.appendChild(card(id)));
+['x_today','x_amt','p_buy','ch_amount','x_name','d_amt','pg_name','p_debt','p_money','cmpOut','p_workdays','p_raise','x_badges','p_pin','importFile'].forEach(id=>a.appendChild(card(id)));
 a.addEventListener('toggle',e=>{if(e.target.open){a.querySelectorAll('details[open]').forEach(d=>{if(d!=e.target)d.open=false;});drawChart();}},true);}
 function buildCountries(){let s=document.getElementById('country');if(!s)return;s.innerHTML='';COUNTRIES.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c[1]+' ('+c[2]+')';s.appendChild(o);});}
 function setCountry(){let c=COUNTRIES[document.getElementById('country').value];if(!c)return;CUR=c[2];setLang(c[3]);updateFlagBox();}
@@ -700,21 +707,22 @@ function setX(x){try{localStorage.setItem('hisabatExtra',JSON.stringify(x));}cat
 function esc(t){return String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');}
 function money(v){return '<span class="num">'+Math.round(v)+' '+CUR+'</span>';}
 function monthSpend(){let m=dateText(new Date()).slice(0,7);return getX().spend.filter(e=>e.d.slice(0,7)==m);}
-function todayLeft(){let box=document.getElementById('x_today'),total=num('brut')+num('revenu2');if(!total){box.textContent='دخل الصالير ديالك الأول.';return;}
-let dep=DEP.reduce((t,id)=>t+val(id),0)+val('mutuelle');if(document.getElementById('profile').value=='freelancer')dep+=num('f_net')+num('f_trans')+num('f_tools');
-let left=total-dep-monthSpend().reduce((t,e)=>t+e.a,0),n=new Date(),days=new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-n.getDate()+1;
-box.innerHTML=left>0?'تقدر تصرف <b>'+money(left/days)+'</b> فالنهار ('+days+' يوم باقية).':'⚠️ ما بقى ليك والو هاد الشهر.';}
-function addSpend(k){let a=num('x_amt');if(a<=0)return;let x=getX();x.spend.push({k:k,a:a,d:dateText(new Date())});document.getElementById('x_amt').value='';setX(x);}
+function todayLeft(){let box=document.getElementById('x_today'),total=num('brut')+num('revenu2'),base;
+if(total){let dep=DEP.reduce((t,id)=>t+val(id),0)+val('mutuelle');if(document.getElementById('profile').value=='freelancer')dep+=num('f_net')+num('f_trans')+num('f_tools');base=total-dep;}
+else{let m=getHistory()[monthKey(new Date())];if(!m){box.textContent='دخل الصالير ديالك الأول وضغط «احسب النتيجة».';return;}base=m.reste;}
+let left=base-monthSpend().reduce((t,e)=>t+e.a,0),n=new Date(),days=new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-n.getDate()+1;
+box.innerHTML=left>0?'تقدر تصرف اليوم <b>'+money(left/days)+'</b><br>باقي ليك '+money(left)+' لـ '+days+' يوم.':'⚠️ ما بقى ليك والو هاد الشهر.';}
+function addSpend(k){let a=num('x_amt');if(a<=0){alert('كتب المبلغ أولا');return;}let x=getX();x.spend.push({k:k,a:a,d:dateText(new Date())});document.getElementById('x_amt').value='';setX(x);}
 function undoSpend(){let x=getX();x.spend.pop();setX(x);}
-function addDebt(){let n=document.getElementById('x_name').value.trim(),a=num('x_debt');if(!n||a<=0)return;let x=getX();x.debts.push({n:n,a:a,t:document.getElementById('x_type').value});document.getElementById('x_name').value='';document.getElementById('x_debt').value='';setX(x);}
+function addDebt(){let n=document.getElementById('x_name').value.trim(),a=num('x_debt');if(!n||a<=0)return;let x=getX();x.debts.push({n:n,a:a,t:document.getElementById('x_type').value,d:document.getElementById('x_date').value});playAlarmSound();alert('✅ تسجل السلف ديال '+n);document.getElementById('x_name').value='';document.getElementById('x_debt').value='';setX(x);}
 function delDebt(i){let x=getX();x.debts.splice(i,1);setX(x);}
-function remindDebt(i){let d=getX().debts[i];window.open('https://wa.me/?text='+encodeURIComponent('سلام '+d.n+'، غير تذكير بـ '+d.a+' '+CUR+' 🙏'),'_blank');}
+function checkDebts(){let n=new Date(),today=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'),x=getX(),due=x.debts.filter(d=>d.d&&d.d<=today&&d.rang!=today);if(!isPro()||!due.length)return;due.forEach(d=>d.rang=today);setX(x);playAlarmSound();alert('⏰ تذكير السلف:\n'+due.map(d=>d.n+' : '+d.a+' '+CUR).join('\n'));}
 function saveDaret(){let x=getX();x.daret={a:num('d_amt'),n:num('d_n'),t:num('d_turn'),s:document.getElementById('d_start').value};setX(x);}
 function badges(){let c=getCh().days.length,x=getX(),b=[];if(c>=1)b.push('🌱 البداية');if(c>=7)b.push('🔥 7 أيام ديال التوفير');if(c>=30)b.push('🏆 30 يوم');if(x.spend.length>=10)b.push('📝 10 مصاريف مسجلة');return b;}
 function shareBadges(){let b=badges();if(!b.length)return;window.open('https://wa.me/?text='+encodeURIComponent('الشارات ديالي: '+b.join('، ')+'\nhttps://hisabat-salirek.github.io/hisabat-salirek/'),'_blank');}
 function renderExtra(){let x=getX(),el=id=>document.getElementById(id),m=monthSpend(),g={};m.forEach(e=>g[e.k]=(g[e.k]||0)+e.a);
 el('x_spend').innerHTML=m.length?Object.keys(g).map(k=>esc(k)+': '+money(g[k])).join('<br>')+'<br><b>المجموع: '+money(m.reduce((t,e)=>t+e.a,0))+'</b><br><button type="button" class="white" onclick="undoSpend()">↩️ مسح الأخير</button>':'';
-el('x_debts').innerHTML=x.debts.map((d,i)=>'<b>'+esc(d.n)+'</b> · '+(d.t=='in'?'كتسالو':'كيتسالك')+' '+money(d.a)+'<br><button type="button" class="white" style="width:auto;padding:8px 14px" onclick="delDebt('+i+')">✅ تخلص</button> '+(d.t=='in'?'<button type="button" class="green" style="width:auto;padding:8px 14px" onclick="remindDebt('+i+')">تذكير</button>':'')).join('<hr>');
+el('x_debts').innerHTML=x.debts.map((d,i)=>'<b>'+esc(d.n)+'</b> · '+(d.t=='in'?'كتسالو':'كيتسالك')+' '+money(d.a)+'<br><button type="button" class="white" style="width:auto;padding:8px 14px" onclick="delDebt('+i+')">✅ تخلص</button> '+(d.d?'<br>⏰ '+esc(d.d):'')).join('<hr>');
 let d=x.daret;if(d&&d.a&&d.n&&d.t>=1&&d.t<=d.n){el('d_amt').value=d.a;el('d_n').value=d.n;el('d_turn').value=d.t;el('d_start').value=d.s;let when='';if(d.s){let p=d.s.split('-'),dt=new Date(+p[0],+p[1]-1+d.t-1,1);when=' · فشهر <b class="num">'+dateText(dt).slice(0,7)+'</b>';}el('x_daret').innerHTML='غادي تشد <b>'+money(d.a*d.n)+'</b>'+when;}else el('x_daret').innerHTML='';
 el('x_badges').innerHTML=badges().join('<br>')||'بدا تحدي التوفير باش تربح أول شارة 🌱';}
 function getCh(){try{return JSON.parse(localStorage.getItem('hisabatChallenge'))||{amount:20,days:[]};}catch(e){return {amount:20,days:[]};}}
@@ -776,7 +784,7 @@ document.getElementById('proOut').innerHTML=h;drawChart();
 function setPin(){let pin=document.getElementById('p_pin').value.trim();if(pin.length<4){alert('دخل رمز من 4 أرقام على الأقل');return;}try{localStorage.setItem('hisabatPin',pin);}catch(e){}alert('تحفظ الرمز السري');}
 function toggleHide(){document.getElementById('r').classList.toggle('blur');document.getElementById('history').classList.toggle('blur');}
 function checkPin(){let pin;try{pin=localStorage.getItem('hisabatPin');}catch(e){}if(pin&&isPro()){let entered=prompt('دخل الرمز السري');if(entered!=pin){document.getElementById('r').classList.add('blur');document.getElementById('history').classList.add('blur');}}}
-function exportData(){let data={};['hisabat3','hisabatHistory','hisabatGoals','hisabatExtra','hisabatChallenge'].forEach(k=>{try{data[k]=localStorage.getItem(k);}catch(e){}});let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='hisabat-backup.json';a.click();}
+function exportData(){let data={};['hisabat3','hisabatHistory','hisabatGoals','hisabatExtra','hisabatChallenge','hisabatOcc'].forEach(k=>{try{data[k]=localStorage.getItem(k);}catch(e){}});let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='hisabat-backup.json';a.click();}
 function importData(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=function(){try{let data=JSON.parse(reader.result);Object.keys(data).forEach(k=>{if(data[k])localStorage.setItem(k,data[k]);});location.reload();}catch(err){alert('الملف ما صالحش');}};reader.readAsText(file);}
 function playAlarmSound(){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();[880,880,880,1174,880,880,880,1174].forEach((freq,i)=>{let osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.value=0.25;osc.connect(gain);gain.connect(ctx.destination);let start=ctx.currentTime+i*0.35;osc.start(start);osc.stop(start+0.3);});}catch(e){}if(navigator.vibrate)navigator.vibrate([300,150,300,150,500]);}
 function showReminder(){let txt=REMIND[L][6];document.getElementById('remindMsg').textContent=txt;playAlarmSound();if('Notification' in window&&Notification.permission=='granted')new Notification(T[L].title,{body:txt});}
@@ -784,7 +792,73 @@ function testReminder(){if('Notification' in window&&Notification.permission=='d
 function enableReminder(){let day=num('payday');let time=document.getElementById('paytime').value||'09:00';if(!day||day<1||day>31){alert(REMIND[L][7]);return;}try{localStorage.setItem('payReminder',JSON.stringify({day:day,time:time}));localStorage.removeItem('payReminderDone');}catch(e){}if('Notification' in window&&Notification.permission=='default')Notification.requestPermission();document.getElementById('remindMsg').textContent=REMIND[L][5]+day+' - '+time;checkReminder();}
 function checkReminder(){let r;try{r=JSON.parse(localStorage.getItem('payReminder'));}catch(e){}if(!r)return;let now=new Date();let lastDay=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();let day=Math.min(r.day,lastDay),parts=(r.time||'09:00').split(':');let target=new Date(now.getFullYear(),now.getMonth(),day,+parts[0],+parts[1]);let key=now.getFullYear()+'-'+now.getMonth()+'-'+day+'-'+r.time,done;try{done=localStorage.getItem('payReminderDone');}catch(e){}if(now>=target&&done!=key){try{localStorage.setItem('payReminderDone',key);}catch(e){}showReminder();}}
 function loadReminder(){try{let r=JSON.parse(localStorage.getItem('payReminder'));if(r){document.getElementById('payday').value=r.day;document.getElementById('paytime').value=r.time;document.getElementById('remindMsg').textContent=REMIND[L][5]+r.day+' - '+r.time;}}catch(e){}setInterval(checkReminder,60000);checkReminder();}
-try{proCards();buildCountries();load();setCountry();let saved=document.getElementById('profile').dataset.saved;if(saved){document.getElementById('profile').value=saved;applyProfile();}loadReminder();renderHistory();showPro();checkPin();}catch(e){}
+document.getElementById('plans').addEventListener('click',e=>{let c=e.target.closest('.feat');if(!c)return;let more=c.nextElementSibling,open=more&&more.className=='more';document.querySelectorAll('#plans .more').forEach(m=>m.remove());if(open)return;
+let T2=({ar:['🔒 هادي فالنسخة المدفوعة','شوف الثمن','عندي كود'],fr:['🔒 Dans la version payante','Voir le prix','J’ai un code'],en:['🔒 In the paid version','See price','I have a code']})[PLANS[L]?L:'en'];
+let d=document.createElement('div');d.className='more';d.innerHTML='<b>'+T2[0]+'</b><button type="button">'+T2[1]+'</button><button type="button" class="white">'+T2[2]+'</button>';
+let b=d.querySelectorAll('button');b[0].onclick=()=>document.querySelector('#plans .hero').scrollIntoView({behavior:'smooth'});b[1].onclick=()=>{let i=document.getElementById('procode');i.scrollIntoView({behavior:'smooth'});i.focus();};c.after(d);});
+try{proCards();buildCountries();load();setCountry();let saved=document.getElementById('profile').dataset.saved;if(saved){document.getElementById('profile').value=saved;applyProfile();}loadReminder();renderHistory();showPro();checkPin();checkDebts();setInterval(checkDebts,60000);}catch(e){}
+</script>
+<script>
+(function(){
+let a=document.getElementById('proArea'),el=id=>document.getElementById(id),card=id=>el(id).closest('details');
+/* goals on their own again; occasions get their own card */
+let goals=card('pg_name'),old=el('p_season');
+[...goals.querySelectorAll('button')].filter(b=>b.textContent=='احسب').forEach(b=>b.remove());
+if(old.previousElementSibling&&old.previousElementSibling.tagName=='LABEL')old.previousElementSibling.style.display='none';old.style.display='none';old.value='';
+goals.querySelector('summary').textContent='🎯 أهدافي';
+let oc=document.createElement('details');oc.className='pcard';
+oc.innerHTML='<summary>🌙 مناسباتي</summary><label>أشمن مناسبة؟</label><select id="oc_name"><option>🌙 رمضان</option><option>🐑 العيد الكبير</option><option>🎉 العيد الصغير</option><option>🎒 الدخول المدرسي</option><option>💍 العرس</option><option>✈️ السفر</option><option>👶 المولود الجديد</option></select><label>شحال غادي تحتاج؟</label><input id="oc_amt" type="number" inputmode="decimal"><label>شحال من شهر باقي ليها؟</label><input id="oc_m" type="number" inputmode="numeric"><button type="button">زيد المناسبة</button><div id="oc_list" class="goalres"></div>';
+a.appendChild(oc);
+let get=()=>{try{return JSON.parse(localStorage.getItem('hisabatOcc'))||[];}catch(e){return [];}};
+let set=x=>{try{localStorage.setItem('hisabatOcc',JSON.stringify(x));}catch(e){}draw();};
+function draw(){let x=get();el('oc_list').innerHTML=x.map((o,i)=>'<b>'+esc(o.n)+'</b><br>خبي <b>'+money(o.a/o.m)+'</b> كل شهر لمدة '+o.m+' شهر <button type="button" data-i="'+i+'" style="width:auto;padding:4px 12px">مسح</button>').join('<hr>');}
+oc.addEventListener('click',e=>{let t=e.target;if(t.tagName!='BUTTON')return;let x=get();if(t.dataset.i!==undefined){x.splice(+t.dataset.i,1);set(x);return;}
+let v=+el('oc_amt').value,m=+el('oc_m').value;if(!(v>0&&m>0)){alert('دخل المبلغ وعدد الشهور');return;}x.push({n:el('oc_name').value,a:v,m:m});el('oc_amt').value=el('oc_m').value='';set(x);});
+draw();
+/* titled sections */
+[['📅 كل يوم',['x_today','x_amt','p_buy','ch_amount']],['🌙 المناسبات',['oc_name']],['🎯 الأهداف',['pg_name']],['🤝 السلف ودارت',['x_name','d_amt']],['💳 الكريدي والزكاة',['p_debt','p_money']],['📈 تقاريرك',['cmpOut','p_workdays','p_raise','x_badges']],['⚙️ الأمان والنسخ',['p_pin','importFile']]].forEach(([t,ids])=>{let h=document.createElement('h3');h.className='ghead';h.textContent=t;a.appendChild(h);ids.forEach(i=>a.appendChild(card(i)));});
+})();
+</script>
+<style>
+body{padding-bottom:90px}
+#nav2{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:600px;margin:auto;display:flex;gap:6px;background:#fff;border:1px solid #eee3c8;border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(8,25,55,.18);z-index:9}
+#nav2 button{flex:1;margin:0;padding:11px;font-size:16px;background:none;color:#666;border:0;box-shadow:none}
+#nav2 button.on{background:var(--grad);color:#fff}
+.card>.premium{margin-top:0}
+.premium #t_protitle{margin-top:0}
+@media print{#nav2{display:none}}
+</style>
+<script>
+(function(){
+let card=document.querySelector('.card'),pro=document.querySelector('.premium'),main=document.createElement('div');
+[...card.children].forEach(x=>{if(x!==pro)main.appendChild(x);});card.prepend(main);
+let bar=document.createElement('nav');bar.id='nav2';bar.innerHTML='<button type="button"></button><button type="button"></button>';document.body.appendChild(bar);
+let N={ar:['🧮 الحساب','👑 المدفوعة'],fr:['🧮 Calcul','👑 Premium'],en:['🧮 Calculator','👑 Premium']},cur=0,b=[...bar.children];
+function show(i){cur=i;main.style.display=i?'none':'block';pro.style.display=i?'block':'none';b.forEach((x,j)=>{x.className=j==i?'on':'';x.textContent=(N[L]||N.en)[j];});}
+b.forEach((x,i)=>x.onclick=()=>{show(i);window.scrollTo(0,0);});
+let old=setLang;setLang=l=>{old(l);show(cur);};
+show(0);
+})();
+</script>
+<script>
+(function(){
+let el=id=>document.getElementById(id),card=id=>el(id).closest('details'),n=id=>+el(id).value||0;
+el('proOut').remove();
+/* each field gets a visible label */
+['p_workdays','p_workhours','p_overtime','p_overrate','p_debt','p_debtpay','p_debtextra','p_money','p_gold','p_buy','p_raise'].forEach(id=>{let i=el(id),l=document.createElement('label');l.textContent=i.placeholder.split(':')[0];i.placeholder='';i.before(l);});
+let sal=document.createElement('input');sal.id='h_sal';sal.type='number';sal.inputMode='decimal';let sl=document.createElement('label');sl.textContent='الصالير ديالك فالشهر';el('p_workdays').previousElementSibling.before(sl,sal);
+let income=()=>{let t=n('brut')+n('revenu2');if(t){let dep=DEP.reduce((a,id)=>a+val(id),0)+val('mutuelle');if(el('profile').value=='freelancer')dep+=n('f_net')+n('f_trans')+n('f_tools');return {net:t,reste:t-dep};}
+let h=getHistory(),k=Object.keys(h).sort().pop();return k?h[k]:null;};
+let need='دخل الصالير فقسم «الحساب» وضغط «احسب النتيجة».';
+function tool(id,fn){let c=card(id),b=[...c.querySelectorAll('button')].find(x=>x.textContent=='احسب'),o=document.createElement('div');o.className='goalres';c.appendChild(o);b.onclick=()=>{o.innerHTML=fn();};}
+tool('p_workdays',()=>{let s=n('h_sal')||n('brut');if(!s)return 'كتب الصالير ديالك.';let d=n('p_workdays')||26,h=n('p_workhours')||8,day=s/d,hour=day/h,ot=n('p_overtime'),r=n('p_overrate');
+return 'فالنهار: <b>'+money(day)+'</b><br>فالساعة: <b>'+money(hour)+'</b>'+(ot?'<br>الساعات الزايدة: <b>'+money(ot*(r||hour*1.25))+'</b>':'');});
+tool('p_buy',()=>{let v=n('p_buy'),i=income();if(!v)return 'كتب الثمن.';if(!i)return need;let left=i.reste-v;
+return left>=i.net*0.1?'✅ آه، شريها. غادي يبقى ليك '+money(left):left>=0?'⚠️ تقدر، ولكن غادي يبقى ليك غير '+money(left):i.reste>0?'❌ تسنى. خبي وشريها من بعد '+Math.ceil(v/i.reste)+' شهر.':'❌ لا، ما كيبقى ليك والو.';});
+tool('p_raise',()=>{let v=n('p_raise'),i=income();if(!v)return 'كتب الزيادة.';if(!i)return need;return 'غادي يبقى ليك <b>'+money(i.reste+v)+'</b> فالشهر، و'+money((i.reste+v)*12)+' فالعام.';});
+tool('p_debt',()=>{let d=n('p_debt'),m=n('p_debtpay'),x=n('p_debtextra');if(!(d>0&&m>0))return 'كتب الكريدي وشحال كتخلص فالشهر.';return 'غادي تساليه فـ <b>'+Math.ceil(d/m)+' شهر</b>'+(x>0?'<br>وإلا زدتي '+money(x)+': فـ <b>'+Math.ceil(d/(m+x))+' شهر</b>':'');});
+tool('p_money',()=>{let m=n('p_money'),g=n('p_gold');if(!(m>0&&g>0))return 'كتب الفلوس وثمن غرام الذهب ديال اليوم.';let q=85*g;return 'النصاب تقريبا '+money(q)+'<br>'+(m>=q?'الزكاة: <b>'+money(m*0.025)+'</b> (إلا داز عليها عام)':'ما وصلتيش النصاب.');});
+})();
 </script>
 </body>
 </html>
