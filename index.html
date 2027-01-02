@@ -923,5 +923,120 @@ let h=Object.keys(G).filter(id=>val(id)).map(id=>{let v=val(id),g=total*G[id][1]
 return '<div style="background:#fff;border-radius:12px;padding:10px;margin-bottom:8px;border-inline-start:6px solid '+(over?'#d33':'#0a7d42')+'"><b>'+G[id][0]+'</b><br>كتصرف: <b>'+money(v)+'</b><br>المعقول ما يفوتش: '+money(g)+'<br><b style="color:'+(over?'#b00020':'#0a7d42')+'">'+(over?'🔴 زايد بـ '+money(v-g)+'، حاول تنقص':'🟢 مزيان، كمل هكا')+'</b></div>';}).join('');
 box.innerHTML=h?h+'<span style="font-size:14px;color:#666">«المعقول» غير رقم تقريبي على حساب الدخل ديالك.</span>':'دخل المصاريف فقسم «الحساب» أولا.';};
 </script>
+<script>
+(function(){
+/* [arabic, french, english] */
+const D=[
+['النسخة الكاملة مفعلة، مرحبا بيك','Version complète activée, bienvenue','Full version activated, welcome'],
+['شحال باقي ليا اليوم؟','Combien me reste-t-il aujourd’hui ?','What is left for today?'],
+['مصاريف اليوم','Dépenses du jour','Today’s spending'],
+['الدراهم الصغار هما اللي كيمشيو بلا ما تحس!','La petite monnaie file sans qu’on le sente !','Small change disappears unnoticed!'],
+['قهوة، طاكسي، كاسكروط... قيدهم كل نهار باش تعرف فين مشاو فلوسك، وشحال باقي ليك، وفين تقدر توفر.','Café, taxi, casse-croûte... note-les chaque jour pour savoir où va ton argent et où économiser.','Coffee, taxi, snacks... log them daily to see where your money goes and where to save.'],
+['1. كتب المبلغ  2. ضغط على النوع','1. Écris le montant  2. Choisis le type','1. Enter amount  2. Tap a type'],
+['غير للمصاريف اللي ما كتبتيهمش فوق.','Seulement les dépenses non saisies dans le calculateur.','Only expenses not entered in the calculator.'],
+['قهوة','Café','Coffee'],['طاكسي','Taxi','Taxi'],['ماكلة','Repas','Food'],['أخرى','Autre','Other'],
+['واش تقدر تشريها؟','Peux-tu l’acheter ?','Can you afford it?'],
+['ثمن الحاجة اللي بغيتي','Prix de l’article','Price of the item'],
+['تحدي 30 يوم','Défi 30 jours','30-day challenge'],
+['خبي مبلغ صغير كل نهار لمدة 30 يوم.','Mets une petite somme de côté pendant 30 jours.','Save a small amount daily for 30 days.'],
+['حط الفلوس فبلاصة بوحدها، ومن بعد ضغط على الزر باش تتسجل.','Range l’argent à part, puis appuie sur le bouton.','Put the money aside, then tap the button.'],
+['شحال غادي تخبي كل نهار؟','Combien par jour ?','How much per day?'],
+['خبيتي ديال اليوم، رجع غدا','C’est fait pour aujourd’hui, reviens demain','Done for today, come back tomorrow'],
+['خبيت ديال اليوم','J’ai mis de côté aujourd’hui','I saved today'],
+['يوم','jours','days'],['جمعتي','Tu as réuni','You saved'],
+['برافو! كملتي','Bravo ! Tu as terminé','Bravo! You completed'],
+['فالآخر غادي تكون جامع تقريبا','À la fin tu auras environ','By the end you will have about'],
+['مناسباتي','Mes occasions','My occasions'],
+['وجد للمناسبة قبل ما توصل.','Prépare l’occasion à l’avance.','Prepare ahead.'],
+['كتب شحال غادي تحتاج وشحال باقي ليها، ونقولو ليك شحال تخبي كل شهر.','Indique le montant et le délai : on calcule l’épargne mensuelle.','Enter the amount and time left to get your monthly saving.'],
+['أشمن مناسبة؟','Quelle occasion ?','Which occasion?'],
+['رمضان','Ramadan','Ramadan'],['العيد الكبير','Aïd al-Adha','Eid al-Adha'],['العيد الصغير','Aïd al-Fitr','Eid al-Fitr'],['الدخول المدرسي','Rentrée scolaire','Back to school'],['العرس','Mariage','Wedding'],['السفر','Voyage','Travel'],['المولود الجديد','Nouveau bébé','New baby'],
+['شحال غادي تحتاج؟','Combien te faut-il ?','How much do you need?'],
+['شحال من شهر باقي ليها؟','Dans combien de mois ?','In how many months?'],
+['شحال نخبي كل شهر؟','Combien épargner par mois ?','How much to save monthly?'],
+['خاصك تخبي','Mets de côté','Save'],['كل شهر لمدة','par mois pendant','monthly for'],['كل شهر','par mois','monthly'],
+['باش تجمع','pour réunir','to reach'],['فشهر واحد','en 1 mois','in 1 month'],['فشهرين','en 2 mois','in 2 months'],['شهور','mois','months'],['فشهر','au mois de','in'],['شهر','mois','month(s)'],['ف','en','in'],
+['أهدافي','Mes objectifs','My goals'],['اسم الهدف: طوموبيل','Nom : voiture','Name: car'],['عدد الشهور','Nombre de mois','Number of months'],['زيد هاد الهدف','Ajouter cet objectif','Add goal'],['دخل المبلغ وعدد الشهور','Saisis le montant et les mois','Enter amount and months'],['هدف','Objectif','Goal'],
+['دفتر السلف','Carnet de prêts','Loan book'],['السمية','Nom','Name'],['نهار التذكير (اختياري)','Date de rappel (facultatif)','Reminder date (optional)'],['أنا كنتسالو','Il me doit','They owe me'],['هو كيتسالني','Je lui dois','I owe them'],['فعل المنبه','Activer l’alarme','Set alarm'],['اليوم / الشهر / العام','Jour / Mois / Année','Day / Month / Year'],['تاريخ غير صحيح. مثال','Date incorrecte. Exemple','Invalid date. Example'],['اليوم','Jour','Day'],['الشهر','Mois','Month'],['العام','Année','Year'],['زيد','Ajouter','Add'],['كتسالو','te doit','owes you'],['كيتسالك','tu lui dois','you owe'],['تخلص','Réglé','Paid'],['تسجل السلف ديال','Prêt enregistré :','Loan saved:'],['تذكير السلف','Rappel des prêts','Loan reminder'],
+['دارت','Daret (tontine)','Daret (savings circle)'],['شحال كتخلص فالشهر','Cotisation mensuelle','Monthly payment'],['شحال من واحد','Nombre de membres','Number of members'],['النوبة ديالك (مثلا 4)','Ton tour (ex. 4)','Your turn (e.g. 4)'],['شهر البداية','Mois de début','Start month'],['غادي تشد','Tu recevras','You will receive'],
+['خطة تسديد الكريدي','Remboursement du crédit','Debt payoff'],['شحال بقى عليك من الكريدي','Reste à rembourser','Remaining debt'],['شحال كتخلص كل شهر','Mensualité','Monthly payment'],['شحال تقدر تزيد كل شهر','Supplément mensuel possible','Extra per month'],
+['حساب الزكاة','Calcul de la zakat','Zakat calculator'],['الفلوس اللي عندك مجموعين','Total de ton épargne','Your total savings'],['ثمن غرام الذهب اليوم','Prix du gramme d’or aujourd’hui','Gold price per gram today'],
+['واش كتصرف بزاف؟','Est-ce que je dépense trop ?','Am I overspending?'],['عرف فين كتزيد فالمصاريف.','Repère où tu dépenses trop.','See where you overspend.'],['دخل الصالير والمصاريف فقسم «الحساب»، ومن بعد ضغط على الزر.','Saisis salaire et dépenses dans « Calcul », puis appuie.','Fill in the Calculator tab, then tap.'],['شوف النتيجة','Voir le résultat','See result'],
+['الصالير بالنهار والساعة','Salaire par jour et par heure','Pay per day and hour'],['الصالير ديالك فالشهر','Ton salaire mensuel','Your monthly salary'],['شحال من نهار كتخدم في الشهر','Jours travaillés par mois','Work days per month'],['شحال من ساعة في النهار','Heures par jour','Hours per day'],['الساعات الزايدة هاد الشهر','Heures supplémentaires ce mois','Overtime hours this month'],['شحال كتخلص على الساعة الزايدة','Tarif de l’heure supplémentaire','Overtime rate'],
+['محاكاة زيادة الصالير','Simuler une augmentation','Raise simulator'],['الزيادة في الشهر','Augmentation mensuelle','Monthly raise'],
+['الشارات ديالي','Mes badges','My badges'],['شاركها فواتساب','Partager sur WhatsApp','Share on WhatsApp'],['البداية','Début','First step'],['أيام ديال التوفير','jours d’épargne','days of saving'],['مصاريف مسجلة','dépenses notées','expenses logged'],['بدا تحدي التوفير باش تربح أول شارة','Lance le défi pour gagner ton premier badge','Start the challenge to earn a badge'],
+['القفل السري وإخفاء الأرقام','Code secret et masquage','PIN and hide numbers'],['رمز سري من 4 أرقام','Code à 4 chiffres','4-digit PIN'],['حفظ الرمز السري','Enregistrer le code','Save PIN'],['إخفاء / إظهار الأرقام','Masquer / afficher les chiffres','Hide / show numbers'],['دخل رمز من 4 أرقام على الأقل','Saisis au moins 4 chiffres','Enter at least 4 digits'],['تحفظ الرمز السري','Code enregistré','PIN saved'],['دخل الرمز السري','Saisis le code','Enter PIN'],
+['التقرير والنسخة الاحتياطية','Rapport et sauvegarde','Report and backup'],['حفظ تقرير PDF','Enregistrer en PDF','Save PDF report'],['تحميل نسخة احتياطية','Télécharger la sauvegarde','Download backup'],['استرجاع نسخة احتياطية','Restaurer une sauvegarde','Restore backup'],
+['مسح','Effacer','Clear'],['احسب','Calculer','Calculate'],['المبلغ','Montant','Amount'],['المجموع','Total','Total'],['مثال','Ex','e.g.'],
+['واش متأكد بغيتي تمسح المعلومات ديال هاد الفقرة؟','Effacer les données de cette section ?','Delete this section’s data?'],
+['كتب المبلغ أولا','Saisis d’abord le montant','Enter the amount first'],['دخل الصالير ديالك الأول وضغط «احسب النتيجة».','Saisis ton salaire puis « Calculer ».','Enter your salary, then Calculate.'],['دخل الصالير فقسم «الحساب» وضغط «احسب النتيجة».','Saisis ton salaire dans « Calcul » puis « Calculer ».','Enter salary in Calculator, then Calculate.'],['دخل الصالير فقسم «الحساب» أولا.','Saisis d’abord ton salaire dans « Calcul ».','Enter your salary in Calculator first.'],['دخل المصاريف فقسم «الحساب» أولا.','Saisis d’abord tes dépenses dans « Calcul ».','Enter expenses in Calculator first.'],
+['ما بقى ليك والو هاد الشهر.','Il ne te reste rien ce mois.','Nothing left this month.'],['باقي ليك اليوم','Il te reste aujourd’hui','Left today'],['فتي ميزانية اليوم بـ','Budget du jour dépassé de','Over today’s budget by'],['صرفتي اليوم','Dépensé aujourd’hui','Spent today'],['باقي للشهر','Reste du mois','Left this month'],['على','sur','over'],
+['كتب الصالير ديالك.','Saisis ton salaire.','Enter your salary.'],['فالنهار','Par jour','Per day'],['فالساعة','Par heure','Per hour'],['الساعات الزايدة','Heures supplémentaires','Overtime'],['كتب الثمن.','Saisis le prix.','Enter the price.'],['آه، شريها. غادي يبقى ليك','Oui, achète. Il te restera','Yes, buy it. You will have'],['تقدر، ولكن غادي يبقى ليك غير','Possible, mais il te restera seulement','Possible, but you will only have'],['تسنى. خبي وشريها من بعد','Attends. Épargne et achète dans','Wait. Save and buy in'],['لا، ما كيبقى ليك والو.','Non, il ne te reste rien.','No, nothing is left.'],
+['كتب الزيادة.','Saisis l’augmentation.','Enter the raise.'],['غادي يبقى ليك','Il te restera','You will have'],['فالعام','par an','per year'],['فالشهر','par mois','per month'],['كتب الكريدي وشحال كتخلص فالشهر.','Saisis la dette et la mensualité.','Enter debt and payment.'],['غادي تساليه فـ','Fini dans','Paid off in'],['وإلا زدتي','Avec en plus','If you add'],['فـ','en','in'],
+['كتب الفلوس وثمن غرام الذهب ديال اليوم.','Saisis l’épargne et le prix de l’or.','Enter savings and gold price.'],['النصاب تقريبا','Nissab environ','Nisab approx.'],['الزكاة','Zakat','Zakat'],['(إلا داز عليها عام)','(si détenue depuis un an)','(if held for a year)'],['ما وصلتيش النصاب.','Nissab non atteint.','Below nisab.'],
+['الكراء','Loyer','Rent'],['الماكلة','Nourriture','Food'],['الماء والضو والإنترنت','Eau, électricité, internet','Utilities'],['النقل','Transport','Transport'],['العلاج','Santé','Health'],['القهوة والترفيه','Café et loisirs','Leisure'],['كتصرف','Tu dépenses','You spend'],['المعقول ما يفوتش','Maximum conseillé','Suggested max'],['زايد بـ','Dépassement de','Over by'],['، حاول تنقص',', essaie de réduire',', try to cut'],['مزيان، كمل هكا','Très bien, continue','Good, keep going'],['«المعقول» غير رقم تقريبي على حساب الدخل ديالك.','Le maximum est indicatif, selon ton revenu.','The maximum is a rough guide.'],
+['كل يوم','Chaque jour','Every day'],['المناسبات','Occasions','Occasions'],['الأهداف','Objectifs','Goals'],['السلف ودارت','Prêts et Daret','Loans and Daret'],['الكريدي والزكاة','Crédit et zakat','Debt and zakat'],['تقاريرك','Tes rapports','Your reports'],['الأمان والنسخ','Sécurité et sauvegarde','Security and backup'],
+['هاد الجهاز مفعل بكود آخر.','Appareil déjà activé avec un autre code.','Device already activated with another code.']
+];
+const M={};D.forEach(r=>M[r[0]]=r);
+const esc2=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const RE=new RegExp('(^|[^\u0621-\u064A])('+Object.keys(M).sort((a,b)=>b.length-a.length).map(esc2).join('|')+')(?![\u0621-\u064A])','g');
+const tr=s=>L=='ar'?s:s.replace(RE,(m,p,k)=>p+M[k][L=='fr'?1:2]);
+function node(n){
+ const p=n.parentElement;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName))return;
+ if(p.tagName=='B'&&p.closest('#x_debts,#pg_list'))return; /* names typed by the user */
+ if(n.nodeValue!==n._set)n._orig=n.nodeValue;
+ const v=tr(n._orig);if(v!==n.nodeValue){n._set=v;n.nodeValue=v;}
+}
+function run(){
+ document.querySelectorAll('#oc_name option:not([value])').forEach(o=>o.value=o.textContent);
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())node(n);
+ document.querySelectorAll('input[placeholder]').forEach(i=>{if(i.placeholder!==i._set)i._orig=i.placeholder;const v=tr(i._orig);if(v!==i.placeholder){i._set=v;i.placeholder=v;}});
+}
+['alert','confirm','prompt'].forEach(f=>{const old=window[f].bind(window);window[f]=(s,...a)=>old(tr(String(s)),...a);});
+new MutationObserver(run).observe(document.body,{subtree:true,childList:true,characterData:true});
+const old=setLang;setLang=l=>{old(l);run();};
+run();
+})();
+
+/* boutons */
+document.head.insertAdjacentHTML("beforeend","<style>#proArea summary:after,#proArea details[open]>summary:after{content:\"▾\";flex:0 0 auto;margin-inline-start:8px;padding:0 4px;background:none;border:0;box-shadow:none;color:#9aa0a6;font-size:15px;line-height:1}\n#proArea details[open]>summary:after{content:\"▴\"}\n#proArea>p.pos:after{content:\"👇 اضغط على أي قسم لفتحه\";display:block;margin-top:10px;padding:10px;border-radius:14px;background:#f7f1e3;color:#26324a;font-size:15px;font-weight:600;text-align:center}\nhtml[lang=\"fr\"] #proArea summary:after{content:\"▾\"}html[lang=\"fr\"] #proArea details[open]>summary:after{content:\"▴\"}html[lang=\"fr\"] #proArea>p.pos:after{content:\"👇 Appuie sur une rubrique pour l’ouvrir\"}\nhtml[lang=\"en\"] #proArea summary:after{content:\"▾\"}html[lang=\"en\"] #proArea details[open]>summary:after{content:\"▴\"}html[lang=\"en\"] #proArea>p.pos:after{content:\"👇 Tap any section to open it\"}\nhtml[lang=\"es\"] #proArea summary:after{content:\"▾\"}html[lang=\"es\"] #proArea details[open]>summary:after{content:\"▴\"}html[lang=\"es\"] #proArea>p.pos:after{content:\"👇 Toca una sección para abrirla\"}\nhtml[lang=\"pt\"] #proArea summary:after{content:\"▾\"}html[lang=\"pt\"] #proArea details[open]>summary:after{content:\"▴\"}html[lang=\"pt\"] #proArea>p.pos:after{content:\"👇 Toca numa secção para a abrir\"}\nhtml[lang=\"sw\"] #proArea summary:after{content:\"▾\"}html[lang=\"sw\"] #proArea details[open]>summary:after{content:\"▴\"}html[lang=\"sw\"] #proArea>p.pos:after{content:\"👇 Bofya sehemu yoyote kuifungua\"}</style>");
+
+/* salaf: bouton alarme + date vide */
+(function(){
+const d=document.getElementById('x_date'),b=document.querySelector('[onclick="addDebt()"]');
+b.textContent='🔔 فعل المنبه';
+document.head.insertAdjacentHTML('beforeend','<style>#x_date:not(.filled):not(:focus)::-webkit-datetime-edit{opacity:0}</style>');
+const up=()=>d.classList.toggle('filled',!!d.value);
+d.addEventListener('input',up);d.addEventListener('change',up);d.closest('details').addEventListener('click',up);up();
+})();
+
+/* salaf: 3 cases jour / mois / annee */
+(function(){
+const d=document.getElementById('x_date');d.type='hidden';
+const box=document.createElement('div');box.style.cssText='display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px';
+const f=[['اليوم','15',2],['الشهر','01',2],['العام','2027',4]].map(([t,ph,n])=>{
+ const w=document.createElement('div'),l=document.createElement('label'),i=document.createElement('input');
+ l.textContent=t;l.style.cssText='display:block;text-align:center;font-size:14px';
+ i.type='text';i.inputMode='numeric';i.maxLength=n;i.placeholder=ph;i.style.textAlign='center';
+ i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'');});
+ w.append(l,i);box.append(w);return i;});
+d.after(box);
+const old=addDebt;
+addDebt=function(){
+ const [j,m,a]=f.map(i=>i.value);d.value='';
+ if(j||m||a){
+  const y=+(a||new Date().getFullYear()),t=new Date(y,m-1,+j);
+  if(!j||!m||y<2000||t.getDate()!=+j||t.getMonth()!=m-1){alert('تاريخ غير صحيح. مثال: 15/01/2027');return;}
+  d.value=y+'-'+m.padStart(2,'0')+'-'+j.padStart(2,'0');
+ }
+ old();
+ if(!document.getElementById('x_name').value)f.forEach(i=>i.value='');
+};
+})();
+
+/* fleches grises sans cercle + alarme si la date est aujourd'hui */
+(function(){const old=addDebt;addDebt=function(){old();setTimeout(checkDebts,3000);};})();
+</script>
 </body>
 </html>
