@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -306,14 +306,15 @@ details summary::-webkit-details-marker{display:none}
 <label>شهر البداية</label><input id="d_start" type="month">
 <button type="button" class="white" onclick="saveDaret()">احسب</button>
 <div id="x_daret" class="goalres"></div>
-<h2>🏅 الشارات ديالي</h2>
+<h2>🏅 الإنجازات ديالي</h2>
+<p style="background:#fff8e1;border:1px solid #eee3c8;border-radius:14px;padding:12px;margin:0 0 12px;line-height:1.8;color:#26324a">🌟 وفر وسجل مصاريفك باش تربح الإنجازات وتشاركها مع صحابك.</p>
 <div id="x_badges" class="goalres"></div>
 <button type="button" class="green" onclick="shareBadges()">شاركها فواتساب</button>
 <h2>🔥 تحدي 30 يوم</h2>
-<p style="background:#fff8e1;border:1px solid #eee3c8;border-radius:14px;padding:12px;margin:0 0 12px;line-height:1.8;color:#26324a">💡 <b>خبي مبلغ صغير كل نهار لمدة 30 يوم.</b><br>حط الفلوس فبلاصة بوحدها، ومن بعد ضغط على الزر باش تتسجل.</p>
+<p style="background:#fff8e1;border:1px solid #eee3c8;border-radius:14px;padding:12px;margin:0 0 12px;line-height:1.8;color:#26324a">💡 <b>خبي مبلغ صغير كل نهار لمدة 30 يوم.</b><br>حط الفلوس فبلاصة بوحدها، ومن بعد كتب المبلغ وغادي يتسجل بوحدو.</p>
 <label>شحال غادي تخبي كل نهار؟</label>
-<input id="ch_amount" type="number" value="20" onchange="renderChallenge(true)">
-<button type="button" class="green" onclick="markToday()">✅ خبيت ديال اليوم</button>
+<input id="ch_amount" type="number" inputmode="decimal" placeholder="مثلا: 20">
+<button type="button" class="green" onclick="markToday()">✍️ كتب المبلغ وغادي يتسجل بوحدو</button>
 <div id="ch_out" class="goalres"></div>
 <h2>⚖️ واش كتصرف بزاف؟</h2>
 <p style="background:#fff8e1;border:1px solid #eee3c8;border-radius:14px;padding:12px;margin:0 0 12px;line-height:1.8;color:#26324a">💡 <b>عرف فين كتزيد فالمصاريف.</b><br>دخل الصالير والمصاريف فقسم «الحساب»، ومن بعد ضغط على الزر.</p>
@@ -365,20 +366,20 @@ const COUNTRIES=[
 ['MA','🇲🇦 Morocco','MAD','ar','المملكة المغربية','الدرهم المغربي',['#3a0000','#C1272D','#006233']],
 ['DZ','🇩🇿 Algeria','DZD','ar','الجمهورية الجزائرية','الدينار الجزائري',['#002e18','#006233','#d9d9d9']],
 ['TN','🇹🇳 Tunisia','TND','ar','الجمهورية التونسية','الدينار التونسي',['#440000','#E70013','#e6e6e6']],
-['EG','🇪🇬 Egypt','EGP','ar','جمهورية مصر العربية','الجنيه المصري',['#0a0a0a','#CE1126','#C9A227']],
+['EG','🇪🇬 Egypt','EGP','ar','جمهورية مصر العربية','الجنيه المصري',['#0a0a0a','#CE1126','#e6e6e6']],
 ['LY','🇱🇾 Libya','LYD','ar','دولة ليبيا','الدينار الليبي',['#0a0a0a','#239E46','#CE1126']],
-['MR','🇲🇷 Mauritania','MRU','ar','الجمهورية الإسلامية الموريتانية','الأوقية الموريتانية',['#002e18','#00A95C','#FFC400']],
-['SN','🇸🇳 Senegal','XOF','fr','جمهورية السنغال','فرنك غرب أفريقيا',['#00331a','#00853F','#FDEF42']],
+['MR','🇲🇷 Mauritania','MRU','ar','الجمهورية الإسلامية الموريتانية','الأوقية الموريتانية',['#002e18','#c99700','#D01C1F']],
+['SN','🇸🇳 Senegal','XOF','fr','جمهورية السنغال','فرنك غرب أفريقيا',['#00331a','#b89400','#E31B23']],
 ['CI','🇨🇮 Cote d Ivoire','XOF','fr','جمهورية ساحل العاج','فرنك غرب أفريقيا',['#8a2f00','#E67E00','#005c2e']],
 ['ML','🇲🇱 Mali','XOF','fr','جمهورية مالي','فرنك غرب أفريقيا',['#07401a','#FCD116','#CE1126']],
 ['CM','🇨🇲 Cameroon','XAF','fr','جمهورية الكاميرون','فرنك وسط أفريقيا',['#00331a','#CE1126','#FCD116']],
 ['CD','🇨🇩 DR Congo','CDF','fr','جمهورية الكونغو الديمقراطية','الفرنك الكونغولي',['#002a55','#CE1126','#FCD116']],
 ['NG','🇳🇬 Nigeria','NGN','en','جمهورية نيجيريا الاتحادية','النايرا النيجيرية',['#00331f','#008751','#d9d9d9']],
-['GH','🇬🇭 Ghana','GHS','en','جمهورية غانا','السيدي الغاني',['#5c000a','#CE1126','#FCD116']],
-['KE','🇰🇪 Kenya','KES','sw','جمهورية كينيا','الشلن الكيني',['#000000','#922529','#E53935']],
-['TZ','🇹🇿 Tanzania','TZS','sw','جمهورية تنزانيا المتحدة','الشلن التنزاني',['#00331a','#1EB53A','#FCD116']],
+['GH','🇬🇭 Ghana','GHS','en','جمهورية غانا','السيدي الغاني',['#5c000a','#c99700','#006B3F']],
+['KE','🇰🇪 Kenya','KES','sw','جمهورية كينيا','الشلن الكيني',['#000000','#BB0000','#006600']],
+['TZ','🇹🇿 Tanzania','TZS','sw','جمهورية تنزانيا المتحدة','الشلن التنزاني',['#00331a','#1EB53A','#00A3DD']],
 ['UG','🇺🇬 Uganda','UGX','sw','جمهورية أوغندا','الشلن الأوغندي',['#000000','#D21034','#FCD116']],
-['ZA','🇿🇦 South Africa','ZAR','en','جمهورية جنوب أفريقيا','الراند الجنوب أفريقي',['#005c38','#001a5c','#005c38']],
+['ZA','🇿🇦 South Africa','ZAR','en','جمهورية جنوب أفريقيا','الراند الجنوب أفريقي',['#001a5c','#007A4D','#DE3831']],
 ['ET','🇪🇹 Ethiopia','ETB','en','جمهورية إثيوبيا الديمقراطية','البير الإثيوبي',['#00331a','#FCDD09','#CE1126']],
 ['AO','🇦🇴 Angola','AOA','pt','جمهورية أنغولا','الكوانزا الأنغولي',['#000000','#CC092F','#FFCC00']],
 ['MZ','🇲🇿 Mozambique','MZN','pt','جمهورية موزمبيق','المتكال الموزمبيقي',['#00331a','#CE1126','#FCD116']]];
@@ -388,7 +389,7 @@ const DEP=['loyer','factures','nourriture','transport','sante','sport','aide','e
 const IDS=['brut','revenu2','enfants','mutuelle','ecoleStudent','f_prev1','f_prev2','f_unpaid','f_days','f_hours','f_net','f_trans','f_tools'].concat(DEP);
 const HIDE={single_home:['enfants','loyer','factures','ecole','poche'],single_rent:['enfants','ecole','poche'],married_no:['enfants','ecole','poche'],married_kids:[],family:['enfants','ecole','poche'],student_work:['enfants','poche','mutuelle','aide','ecole'],freelancer:['enfants','ecole','poche','mutuelle']};
 const STUDENT={
-ar:['كنقرا وخدام في نفس الوقت','الصالير ديال الخدمة اللي خدام فيها ونتا كتقرا','مصاريف القراية ديالك: التسجيل، الكتوبا، الدروس...'],
+ar:['أدرس وأعمل في الوقت نفسه','الصالير ديال الخدمة اللي خدام فيها ونتا كتقرا','مصاريف القراية ديالك: التسجيل، الكتوبا، الدروس...'],
 fr:['Jetudie et je travaille','Salaire du travail pendant tes etudes','Frais detudes : inscription, livres, cours...'],
 en:['I study and work at the same time','Salary from your job while studying','Study costs: fees, books, courses...'],
 pt:['Estudo e trabalho ao mesmo tempo','Salario do trabalho enquanto estudas','Custos de estudo: inscricao, livros, cursos...'],
@@ -396,7 +397,7 @@ es:['Estudio y trabajo al mismo tiempo','Salario del trabajo mientras estudias',
 sw:['Ninasoma na kufanya kazi','Mshahara wa kazi unaposoma','Gharama za masomo: ada, vitabu, kozi...'],
 zgh:['ⵇⵇⵔⵖ ⴷ ⵅⴷⴷⵎⵖ ⴳ ⵢⴰⵏ ⵓⵡⵏⵣ','ⴰⵎⵓⵔ ⵏ ⵜⵅⴷⵎⵜ ⵎⵍⵍⵉ ⵜⵇⵇⵔⴷ','ⵉⵙⵔⴰⴼⵏ ⵏ ⵜⵖⵓⵔⵉ: ⴰⵙⵊⵊⵍ, ⵉⴷⵍⵉⵙⵏ...']};
 const PROF={
-ar:['شنو هي الحالة ديالك؟','أعزب وساكن مع الوالدين','أعزب وكاري بوحدي','متزوج بلا وليدات','متزوج وعندي وليدات','أنا اللي هاز العائلة','في العام غادي يجمع ليك','خدام حر'],
+ar:['ما هي حالتك؟','أعزب وأسكن مع الوالدين','أعزب وأستأجر بمفردي','متزوج بدون أطفال','متزوج ولدي أطفال','أنا من يعيل الأسرة','في العام غادي يجمع ليك','عمل حر'],
 fr:['Quelle est ta situation ?','Celibataire chez les parents','Celibataire, je loue seul','Marie sans enfants','Marie avec enfants','Je soutiens la famille','En un an, tu auras','Freelancer'],
 en:['What is your situation?','Single, living with parents','Single, renting alone','Married, no children','Married with children','I support my family','In one year, you will have','Freelancer'],
 pt:['Qual e a tua situacao?','Solteiro com os pais','Solteiro, alugo sozinho','Casado sem filhos','Casado com filhos','Sustento a familia','Num ano, teras','Freelancer'],
@@ -453,20 +454,20 @@ sw:['💎 Toleo kamili','','80 MAD','Punguzo -50%','💬 Lipa WhatsApp: 39.99 MA
 zgh:['💎 ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','','80 MAD','-50%','💬 ⵅⵍⵍⵚ ⴳ WhatsApp: 39,99 MAD','Cash Plus, Wafacash ⵏⵖ ⴰⵢⵍⵍⵉ ⵜⵔⵉⴷ: 39,99 MAD + ⵔⵓⵙⵓⵎ','🏦 ⵅⵍⵍⵚ ⵙ ⵍⴱⴰⵏⴽ: 50 MAD','ⴰⵜⵃⵡⵉⵍ ⴰⴱⴰⵏⴽⵉ: 50 MAD, ⴰⵔⴰ ⴰⵖ ⴳ WhatsApp ⵉ RIB','ⵍⵍⴰ ⴷⴰⵔⴽ ⴽⵓⴷ ⵏ ⵓⵙⵙⵉⴷⴷ?','🔓 ⵙⵙⵉⴷⴷ ⵜⴰⵏⵙⵙⵅⵜ ⵜⴰⴽⵎⵍⵜ','ⴰⴽⵓⴷ ⵉⵅⵙⵔ, ⵄⴰⵡⴷ.']};
 const PLANS={
 ar:{title:'💎 النسخة المدفوعة',code:'عندك كود التفعيل؟ دخلو هنا',btn:'🔓 فعل الكود',save:'وفر',pay:'اختار المدة وكمل الأداء فواتساب',
-feat:[["⭐ أهم الحوايج", [["💸", "شحال نقدر نصرف اليوم", "كنقسمو اللي بقى ليك على الأيام اللي باقية"], ["🛍️", "واش نشريها ولا نتسنى", "دخل الثمن ويبان ليك واش تقدر"], ["🔥", "تحدي التوفير 30 يوم", "خبي مبلغ صغير كل نهار وشوف شحال جمعتي"], ["🪙", "حساب دارت", "شحال غادي تشد وفأشمن شهر"], ["🤝", "شكون تسالو وشكون كيسالك", "دفتر السلف مع منبه"]]], ["🗓️ خطط لفلوسك", [["📝", "قيد مصاريفك فثانية", "ضغطة وحدة على قهوة ولا طاكسي ولا ماكلة"], ["🎯", "أهدافك ومناسباتك", "العيد، رمضان ولا طوموبيل: شحال تخبي كل شهر"], ["💳", "فوقاش نسالي الكريدي", "شحال من شهر باقي ليك"], ["🕌", "حساب الزكاة", "واش واجبة عليك وشحال"]]], ["📈 فهم فين كيمشيو", [["📊", "تتبع شهورك", "مقارنة مع الشهر اللي فات"], ["⚖️", "واش كتصرف بزاف", "مصاريفك حدا ميزانية مقترحة"], ["⏱️", "شحال كتربح فالساعة", "دخلك بالنهار وبالساعة"], ["🏅", "شارات ليك", "كل ما توفر تربح شارة وتشاركها"], ["🔐", "فلوسك سرية", "رمز سري، تقرير PDF ونسخة احتياطية"]]]],names:['شهر','3 أشهر','عام ⭐','مدى الحياة']},
+feat:[["⭐ أهم الحوايج", [["💸", "شحال نقدر نصرف اليوم", "كنقسمو اللي بقى ليك على الأيام اللي باقية"], ["🛍️", "واش نشريها ولا نتسنى", "دخل الثمن ويبان ليك واش تقدر"], ["🔥", "تحدي التوفير 30 يوم", "خبي مبلغ صغير كل نهار وشوف شحال جمعتي"], ["🪙", "حساب دارت", "شحال غادي تشد وفأشمن شهر"], ["🤝", "شكون تسالو وشكون كيسالك", "دفتر السلف مع منبه"]]], ["🗓️ خطط لفلوسك", [["📝", "قيد مصاريفك فثانية", "ضغطة وحدة على قهوة ولا طاكسي ولا ماكلة"], ["🎯", "أهدافك ومناسباتك", "العيد، رمضان ولا طوموبيل: شحال تخبي كل شهر"], ["💳", "فوقاش نسالي الكريدي", "شحال من شهر باقي ليك"], ["🕌", "حساب الزكاة", "واش واجبة عليك وشحال"]]], ["📈 فهم فين كيمشيو", [["📊", "تتبع شهورك", "مقارنة مع الشهر اللي فات"], ["⚖️", "واش كتصرف بزاف", "مصاريفك حدا ميزانية مقترحة"], ["⏱️", "شحال كتربح فالساعة", "دخلك بالنهار وبالساعة"], ["🏅", "شارات ليك", "كل ما توفر تربح شارة وتشاركها"], ["🔐", "فلوسك سرية", "رمز سري، تقرير PDF ونسخة احتياطية"]]]],names:['شهر','3 أشهر','عام ⭐','شراء نهائي']},
 fr:{title:'💎 Version payante',code:'Tu as un code d’activation ?',btn:'🔓 Activer',save:'Économie',pay:'Choisis la durée et paie via WhatsApp',
-feat:[["⭐ Les essentiels", [["💸", "Combien dépenser aujourd’hui", "le reste divisé par les jours restants"], ["🛍️", "J’achète ou j’attends", "entre le prix et vois si tu peux"], ["🔥", "Défi épargne 30 jours", "une petite somme chaque jour"], ["🪙", "Calcul Daret", "combien tu reçois et quand"], ["🤝", "Qui me doit, à qui je dois", "carnet de prêts avec alarme"]]], ["🗓️ Planifie ton argent", [["📝", "Noter une dépense vite", "un appui : café, taxi, repas"], ["🎯", "Tes objectifs et tes fêtes", "Aïd, Ramadan ou voiture : combien épargner par mois"], ["💳", "Fin de mon crédit", "combien de mois il reste"], ["🕌", "Calcul de la zakat", "si tu la dois et combien"]]], ["📈 Comprends tes dépenses", [["📊", "Suivi des mois", "comparaison avec le mois dernier"], ["⚖️", "Est-ce que je dépense trop", "tes dépenses face à un budget conseillé"], ["⏱️", "Gain par heure", "revenu par jour et par heure"], ["🏅", "Tes badges", "à gagner et à partager"], ["🔐", "Argent privé", "code secret, PDF et sauvegarde"]]]],names:['1 mois','3 mois','1 an ⭐','À vie']},
+feat:[["⭐ Les essentiels", [["💸", "Combien dépenser aujourd’hui", "le reste divisé par les jours restants"], ["🛍️", "J’achète ou j’attends", "entre le prix et vois si tu peux"], ["🔥", "Défi épargne 30 jours", "une petite somme chaque jour"], ["🪙", "Calcul Daret", "combien tu reçois et quand"], ["🤝", "Qui me doit, à qui je dois", "carnet de prêts avec alarme"]]], ["🗓️ Planifie ton argent", [["📝", "Noter une dépense vite", "un appui : café, taxi, repas"], ["🎯", "Tes objectifs et tes fêtes", "Aïd, Ramadan ou voiture : combien épargner par mois"], ["💳", "Fin de mon crédit", "combien de mois il reste"], ["🕌", "Calcul de la zakat", "si tu la dois et combien"]]], ["📈 Comprends tes dépenses", [["📊", "Suivi des mois", "comparaison avec le mois dernier"], ["⚖️", "Est-ce que je dépense trop", "tes dépenses face à un budget conseillé"], ["⏱️", "Gain par heure", "revenu par jour et par heure"], ["🏅", "Tes badges", "à gagner et à partager"], ["🔐", "Argent privé", "code secret, PDF et sauvegarde"]]]],names:['1 mois','3 mois','1 an ⭐','Achat unique']},
 en:{title:'💎 Paid version',code:'Have an activation code?',btn:'🔓 Activate',save:'Save',pay:'Pick a plan and pay via WhatsApp',
-feat:[["⭐ Highlights", [["💸", "What can I spend today", "what is left, split over the remaining days"], ["🛍️", "Buy it or wait", "enter the price and see"], ["🔥", "30-day savings challenge", "a small amount every day"], ["🪙", "Daret calculator", "how much you get and when"], ["🤝", "Who owes whom", "loan book with alarm"]]], ["🗓️ Plan your money", [["📝", "Log spending fast", "one tap: coffee, taxi, food"], ["🎯", "Your goals and holidays", "Eid, Ramadan or a car: how much to save monthly"], ["💳", "When my debt ends", "months remaining"], ["🕌", "Zakat calculator", "whether it is due and how much"]]], ["📈 Understand your spending", [["📊", "Track your months", "comparison with last month"], ["⚖️", "Am I overspending", "your spending vs a suggested budget"], ["⏱️", "Earnings per hour", "daily and hourly income"], ["🏅", "Your badges", "earn and share them"], ["🔐", "Private money", "PIN, PDF and backup"]]]],names:['1 month','3 months','1 year ⭐','Lifetime']}};
+feat:[["⭐ Highlights", [["💸", "What can I spend today", "what is left, split over the remaining days"], ["🛍️", "Buy it or wait", "enter the price and see"], ["🔥", "30-day savings challenge", "a small amount every day"], ["🪙", "Daret calculator", "how much you get and when"], ["🤝", "Who owes whom", "loan book with alarm"]]], ["🗓️ Plan your money", [["📝", "Log spending fast", "one tap: coffee, taxi, food"], ["🎯", "Your goals and holidays", "Eid, Ramadan or a car: how much to save monthly"], ["💳", "When my debt ends", "months remaining"], ["🕌", "Zakat calculator", "whether it is due and how much"]]], ["📈 Understand your spending", [["📊", "Track your months", "comparison with last month"], ["⚖️", "Am I overspending", "your spending vs a suggested budget"], ["⏱️", "Earnings per hour", "daily and hourly income"], ["🏅", "Your badges", "earn and share them"], ["🔐", "Private money", "PIN, PDF and backup"]]]],names:['1 month','3 months','1 year ⭐','One-time']}};
 function setPremium(){try{let p=PLANS[L]||PLANS.en;
 let set=(id,x)=>{document.getElementById(id).textContent=x;};set('t_protitle',p.title);set('t_codelabel',p.code);set('t_unlock',p.btn);
-let price=[['29.99',''],['79.99','89.97'],['199','359.88'],['500','']];
+let price=[['29.99',''],['79.99','89.97'],['199','359.88'],['499','']];
 let U={ar:['شوف كاع المزايا','أقل من 17 درهم فالشهر','بغيتها'],fr:['Voir tous les avantages','Moins de 17 MAD par mois','Je la veux'],en:['See all features','Less than 17 MAD a month','Get it']}[PLANS[L]?L:'en'];
 let row=f=>'<div class="feat"><i>'+f[0]+'</i><div><b>'+f[1]+'</b><span>'+f[2]+'</span></div></div>';
 let all=p.feat.map((g,n)=>[g[0],n?g[1]:g[1].slice(3)]);
 document.getElementById('plans').innerHTML='<div class="grp">'+p.feat[0][1].slice(0,3).map(row).join('')+'</div><details><summary>'+U[0]+'</summary>'+all.map(g=>'<h3 class="ghead">'+g[0]+'</h3><div class="grp">'+g[1].map(row).join('')+'</div>').join('')+'</details>'
-+'<div class="hero"><div>'+p.names[2]+'</div><strong class="num">199 MAD</strong><small><s class="num">359.88</s> · '+p.save+' 45%</small><small>'+U[1]+'</small><button type="button" onclick="buyPlan(2)">'+U[2]+'</button></div><p class="paynote">'+p.pay+'</p><div class="others">'+[0,1,3].map(k=>'<button type="button" class="price" onclick="buyPlan('+k+')">'+p.names[k]+'<strong class="num">'+price[k][0]+'</strong><small>MAD</small></button>').join('')+'</div>';}catch(e){}}
-function buyPlan(i){let x=[['شهر','29.99'],['3 أشهر','79.99'],['عام','199'],['مدى الحياة','500']][i];window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('سلام، بغيت النسخة المدفوعة: '+x[0]+' بـ'+x[1]+' درهم'),'_blank');}
++'<div class="hero"><div>'+p.names[2]+'</div><strong class="num">199 MAD</strong><small><s class="num">359.88</s> · '+p.save+' 45%</small><small>'+U[1]+'</small><button type="button" onclick="buyPlan(2)">'+U[2]+'</button></div><p class="paynote">'+p.pay+'</p><div class="others">'+[0,1,3].map(k=>'<button type="button" class="price" onclick="buyPlan('+k+')">'+p.names[k]+'<strong class="num">'+price[k][0]+'</strong><small>MAD</small>'+(price[k][1]?'<small><s class="num">'+price[k][1]+'</s></small><small style="color:#c62828;font-weight:700">'+p.save+' '+Math.round((1-price[k][0]/price[k][1])*100)+'%</small>':'')+(k==3?'<small style="color:#0a7d42;font-weight:700;font-size:14px">'+({ar:'✅ تخلص مرة وحدة، وما تعاود تخلص والو',fr:'✅ Tu paies une fois, plus rien après',en:'✅ Pay once, never again'}[PLANS[L]?L:'en'])+'</small>':'')+'</button>').join('')+'</div>';}catch(e){}}
+function buyPlan(i){let x=[['شهر','29.99'],['3 أشهر','79.99'],['عام','199'],['شراء نهائي','499']][i];window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('سلام، بغيت النسخة المدفوعة: '+x[0]+' بـ'+x[1]+' درهم'),'_blank');}
 function proCards(){let a=document.getElementById('proArea');
 [...a.querySelectorAll(':scope>h2')].forEach(h=>{let d=document.createElement('details'),m=document.createElement('summary');d.className='pcard';m.textContent=h.textContent;h.before(d);d.appendChild(m);let n=h.nextElementSibling;h.remove();while(n&&n.tagName!='H2'){let x=n.nextElementSibling;d.appendChild(n);n=x;}});
 let card=id=>document.getElementById(id).closest('details'),out=document.getElementById('proOut'),all=a.querySelector('[onclick="proCalc()"]');all.remove();document.getElementById('p_raise').closest('details').appendChild(out);
@@ -722,7 +723,7 @@ function delDebt(i){let x=getX();x.debts.splice(i,1);setX(x);}
 function checkDebts(){let n=new Date(),today=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'),x=getX(),due=x.debts.filter(d=>d.d&&d.d<=today&&d.rang!=today);if(!isPro()||!due.length)return;due.forEach(d=>d.rang=today);setX(x);playAlarmSound();alert('⏰ تذكير السلف:\n'+due.map(d=>d.n+' : '+d.a+' '+CUR).join('\n'));}
 function saveDaret(){let x=getX();x.daret={a:num('d_amt'),n:num('d_n'),t:num('d_turn'),s:document.getElementById('d_start').value};setX(x);}
 function badges(){let c=getCh().days.length,x=getX(),b=[];if(c>=1)b.push('🌱 البداية');if(c>=7)b.push('🔥 7 أيام ديال التوفير');if(c>=30)b.push('🏆 30 يوم');if(x.spend.length>=10)b.push('📝 10 مصاريف مسجلة');return b;}
-function shareBadges(){let b=badges();if(!b.length)return;window.open('https://wa.me/?text='+encodeURIComponent('الشارات ديالي: '+b.join('، ')+'\nhttps://hisabat-salirek.github.io/hisabat-salirek/'),'_blank');}
+function shareBadges(){let b=badges();if(!b.length)return;window.open('https://wa.me/?text='+encodeURIComponent('الإنجازات ديالي: '+b.join('، ')+'\nhttps://hisabat-salirek.github.io/hisabat-salirek/'),'_blank');}
 function renderExtra(){let x=getX(),el=id=>document.getElementById(id),m=monthSpend(),g={};m.forEach(e=>g[e.k]=(g[e.k]||0)+e.a);
 el('x_spend').innerHTML=m.length?Object.keys(g).map(k=>esc(k)+': '+money(g[k])).join('<br>')+'<br><b>المجموع: '+money(m.reduce((t,e)=>t+e.a,0))+'</b>':'';
 el('x_debts').innerHTML=x.debts.map((d,i)=>'<b>'+esc(d.n)+'</b> · '+(d.t=='in'?'كتسالو':'كيتسالك')+' '+money(d.a)+'<br><button type="button" class="white" style="width:auto;padding:8px 14px" onclick="delDebt('+i+')">✅ تخلص</button> '+(d.d?'<br>⏰ '+esc(d.d):'')).join('<hr>');
@@ -796,7 +797,7 @@ function enableReminder(){let day=num('payday');let time=document.getElementById
 function checkReminder(){let r;try{r=JSON.parse(localStorage.getItem('payReminder'));}catch(e){}if(!r)return;let now=new Date();let lastDay=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();let day=Math.min(r.day,lastDay),parts=(r.time||'09:00').split(':');let target=new Date(now.getFullYear(),now.getMonth(),day,+parts[0],+parts[1]);let key=now.getFullYear()+'-'+now.getMonth()+'-'+day+'-'+r.time,done;try{done=localStorage.getItem('payReminderDone');}catch(e){}if(now>=target&&done!=key){try{localStorage.setItem('payReminderDone',key);}catch(e){}showReminder();}}
 function loadReminder(){try{let r=JSON.parse(localStorage.getItem('payReminder'));if(r){document.getElementById('payday').value=r.day;document.getElementById('paytime').value=r.time;document.getElementById('remindMsg').textContent=REMIND[L][5]+r.day+' - '+r.time;}}catch(e){}setInterval(checkReminder,60000);checkReminder();}
 document.getElementById('plans').addEventListener('click',e=>{let c=e.target.closest('.feat');if(!c)return;let more=c.nextElementSibling,open=more&&more.className=='more';document.querySelectorAll('#plans .more').forEach(m=>m.remove());if(open)return;
-let T2=({ar:['🔒 هادي فالنسخة المدفوعة','شوف الثمن','عندي كود'],fr:['🔒 Dans la version payante','Voir le prix','J’ai un code'],en:['🔒 In the paid version','See price','I have a code']})[PLANS[L]?L:'en'];
+let T2=({ar:['🔒 افتح هذه الميزة مع النسخة المدفوعة 💎','💰 اعرف الأسعار واشترك','🔑 لدي كود التفعيل'],fr:['🔒 Débloque cette fonction avec la version payante 💎','💰 Voir les prix et s’abonner','🔑 J’ai un code d’activation'],en:['🔒 Unlock this feature with the paid version 💎','💰 See prices and subscribe','🔑 I have an activation code']})[PLANS[L]?L:'en'];
 let d=document.createElement('div');d.className='more';d.innerHTML='<b>'+T2[0]+'</b><button type="button">'+T2[1]+'</button><button type="button" class="white">'+T2[2]+'</button>';
 let b=d.querySelectorAll('button');b[0].onclick=()=>document.querySelector('#plans .hero').scrollIntoView({behavior:'smooth'});b[1].onclick=()=>{let i=document.getElementById('procode');i.scrollIntoView({behavior:'smooth'});i.focus();};c.after(d);});
 try{proCards();buildCountries();load();setCountry();let saved=document.getElementById('profile').dataset.saved;if(saved){document.getElementById('profile').value=saved;applyProfile();}loadReminder();renderHistory();showPro();checkPin();checkDebts();setInterval(checkDebts,60000);}catch(e){}
@@ -857,7 +858,10 @@ function tool(id,fn){let c=card(id),b=[...c.querySelectorAll('button')].find(x=>
 tool('p_workdays',()=>{let s=n('h_sal')||n('brut');if(!s)return 'كتب الصالير ديالك.';let d=n('p_workdays')||26,h=n('p_workhours')||8,day=s/d,hour=day/h,ot=n('p_overtime'),r=n('p_overrate');
 return 'فالنهار: <b>'+money(day)+'</b><br>فالساعة: <b>'+money(hour)+'</b>'+(ot?'<br>الساعات الزايدة: <b>'+money(ot*(r||hour*1.25))+'</b>':'');});
 tool('p_buy',()=>{let v=n('p_buy'),i=income();if(!v)return 'كتب الثمن.';if(!i)return need;let left=i.reste-v;
-return left>=i.net*0.1?'✅ آه، شريها. غادي يبقى ليك '+money(left):left>=0?'⚠️ تقدر، ولكن غادي يبقى ليك غير '+money(left):i.reste>0?'❌ تسنى. خبي وشريها من بعد '+Math.ceil(v/i.reste)+' شهر.':'❌ لا، ما كيبقى ليك والو.';});
+let msg=left>=i.net*0.1?'✅ آه، شريها وتهنا. غادي يبقى ليك <b>'+money(left)+'</b>':left>=0?'⚠️ تقدر، ولكن آخر الشهر غادي يكون مزير. غادي يبقى ليك غير <b>'+money(left)+'</b>':i.reste>0?'💛 عارفين بغيتيها، ولكن ماشي دابا. خبي وشريها من بعد <b>'+Math.ceil(v/i.reste)+'</b> شهر.':'💛 هاد الشهر مزير عليك. ماشي مشكل، أجلها حتى يتنفس الصالير.';
+if(i.net>0)msg+='<br>⏳ هاد الحاجة كتساوي تقريبا <b>'+Math.max(1,Math.round(v/(i.net/26)))+'</b> يوم ديال الخدمة.';
+if(left<i.net*0.1)msg+='<br>🤔 سول راسك: واش محتاجها ولا غير عجباتك؟ تسنى 24 ساعة ومن بعد قرر.';
+return msg;});
 tool('p_raise',()=>{let v=n('p_raise'),i=income();if(!v)return 'كتب الزيادة.';if(!i)return need;return 'غادي يبقى ليك <b>'+money(i.reste+v)+'</b> فالشهر، و'+money((i.reste+v)*12)+' فالعام.';});
 tool('p_debt',()=>{let d=n('p_debt'),m=n('p_debtpay'),x=n('p_debtextra');if(!(d>0&&m>0))return 'كتب الكريدي وشحال كتخلص فالشهر.';return 'غادي تساليه فـ <b>'+Math.ceil(d/m)+' شهر</b>'+(x>0?'<br>وإلا زدتي '+money(x)+': فـ <b>'+Math.ceil(d/(m+x))+' شهر</b>':'');});
 tool('p_money',()=>{let m=n('p_money'),g=n('p_gold');if(!(m>0&&g>0))return 'كتب الفلوس وثمن غرام الذهب ديال اليوم.';let q=85*g;return 'النصاب تقريبا '+money(q)+'<br>'+(m>=q?'الزكاة: <b>'+money(m*0.025)+'</b> (إلا داز عليها عام)':'ما وصلتيش النصاب.');});
@@ -906,7 +910,7 @@ renderChallenge=function(save){old(save);
 let c=getCh(),n=c.days.length,total=c.days.reduce((t,d)=>t+d.a,0),a=num('ch_amount')||20,done=c.days.some(x=>x.d==dateText(new Date()));
 let b=document.querySelector('[onclick="markToday()"]');
 if(!b.querySelector('i'))b.innerHTML='<b></b><span style="display:block;height:12px;margin-top:10px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden;pointer-events:none"><i style="display:block;height:100%;width:0;background:#ffe27a;border-radius:99px;transition:width 1s"></i></span><span style="display:block;margin-top:4px;font-size:14px"></span>';
-b.querySelector('b').textContent=done?'👏 خبيتي ديال اليوم، رجع غدا':'✅ خبيت ديال اليوم';b.lastElementChild.textContent=n+' / 30 يوم';
+b.querySelector('b').textContent=done?'👏 خبيتي ديال اليوم، رجع غدا':'✍️ كتب المبلغ وغادي يتسجل بوحدو';b.lastElementChild.textContent=n+' / 30 يوم';
 b.disabled=done;b.style.opacity='1';b.style.color='#fff';b.style.borderRadius='24px';
 let fill=b.querySelector('i');fill.offsetWidth;fill.style.width=Math.min(n/30*100,100)+'%';
 document.getElementById('ch_out').innerHTML='جمعتي <b class="reste" style="color:#0a7d42">'+money(total)+'</b><br>'+(n>=30?'🏆 برافو! كملتي 30 يوم.':'🎯 فالآخر غادي تكون جامع تقريبا <b>'+money(total+a*(30-n))+'</b>');};
@@ -927,6 +931,24 @@ box.innerHTML=h?h+'<span style="font-size:14px;color:#666">«المعقول» غ
 (function(){
 /* [arabic, french, english] */
 const D=[
+['ابدا اليوم! أول خطوة هي اللي كتفرق بين الحلم والحقيقة. نتا قدها!','Commence aujourd’hui ! Le premier pas transforme le rêve en réalité. Tu en es capable !','Start today! The first step turns a dream into reality. You can do it!'],
+['برافو! بديتي، وهادي أصعب خطوة. كل درهم خبيتيه كيقربك من حلمك. ما توقفش!','Bravo ! Tu as commencé, c’est le plus dur. Chaque pièce te rapproche de ton rêve. Continue !','Bravo! You started, that’s the hardest part. Every coin brings you closer to your dream. Keep going!'],
+['واعر! سيمانة وكتر ديال الصبر. وليتي نتا اللي كتحكم ففلوسك، ماشي هي اللي كتحكم فيك!','Génial ! Plus d’une semaine de constance. C’est toi qui commandes ton argent maintenant !','Amazing! Over a week of consistency. You are in charge of your money now!'],
+['أسطورة! 30 يوم كاملة. وريتي لراسك بلي قادر على أي حاجة. ابدا تحدي جديد وزيد لقدام!','Légende ! 30 jours complets. Tu t’es prouvé que tu peux tout faire. Lance un nouveau défi !','Legend! A full 30 days. You proved to yourself you can do anything. Start a new challenge!'],
+['كتب المبلغ وغادي يتسجل بوحدو','Écris le montant, il s’enregistre tout seul','Type the amount, it saves itself'],
+['ومن بعد كتب المبلغ وغادي يتسجل بوحدو.','puis écris le montant, il s’enregistre tout seul.','then type the amount and it saves itself.'],
+['مثلا: 20','Ex. : 20','e.g. 20'],
+['ضغط باش تسجل ديال اليوم','Appuie pour enregistrer aujourd’hui','Tap to record today'],
+['تسجل! برافو عليك','Enregistré ! Bravo','Saved! Well done'],
+['الإنجازات ديالي','Mes réussites','My achievements'],
+['وفر وسجل مصاريفك باش تربح الإنجازات وتشاركها مع صحابك.','Épargne et note tes dépenses pour débloquer des réussites et les partager.','Save and log your spending to earn achievements and share them.'],
+['آه، شريها وتهنا. غادي يبقى ليك','Oui, achète l’esprit tranquille. Il te restera','Yes, buy it with peace of mind. You will have'],
+['تقدر، ولكن آخر الشهر غادي يكون مزير. غادي يبقى ليك غير','Possible, mais la fin du mois sera serrée. Il ne te restera que','You can, but month end will be tight. You will only have'],
+['عارفين بغيتيها، ولكن ماشي دابا. خبي وشريها من بعد','On sait que tu en as envie, mais pas maintenant. Épargne et achète dans','We know you want it, but not yet. Save and buy it in'],
+['هاد الشهر مزير عليك. ماشي مشكل، أجلها حتى يتنفس الصالير.','Ce mois est serré. Pas grave, reporte-le jusqu’à ce que ton salaire respire.','This month is tight. No worries, put it off until your salary can breathe.'],
+['هاد الحاجة كتساوي تقريبا','Cet achat vaut environ','This costs you about'],
+['يوم ديال الخدمة','jours de travail','days of work'],
+['سول راسك: واش محتاجها ولا غير عجباتك؟ تسنى 24 ساعة ومن بعد قرر.','Demande-toi : besoin ou simple envie ? Attends 24 heures avant de décider.','Ask yourself: do you need it or just like it? Wait 24 hours, then decide.'],
 ['النسخة الكاملة مفعلة، مرحبا بيك','Version complète activée, bienvenue','Full version activated, welcome'],
 ['شحال باقي ليا اليوم؟','Combien me reste-t-il aujourd’hui ?','What is left for today?'],
 ['مصاريف اليوم','Dépenses du jour','Today’s spending'],
@@ -939,7 +961,7 @@ const D=[
 ['ثمن الحاجة اللي بغيتي','Prix de l’article','Price of the item'],
 ['تحدي 30 يوم','Défi 30 jours','30-day challenge'],
 ['خبي مبلغ صغير كل نهار لمدة 30 يوم.','Mets une petite somme de côté pendant 30 jours.','Save a small amount daily for 30 days.'],
-['حط الفلوس فبلاصة بوحدها، ومن بعد ضغط على الزر باش تتسجل.','Range l’argent à part, puis appuie sur le bouton.','Put the money aside, then tap the button.'],
+['حط الفلوس فبلاصة بوحدها، ومن بعد كتب المبلغ وغادي يتسجل بوحدو.','Range l’argent à part, puis écris le montant : il s’enregistre tout seul.','Put the money aside, then type the amount and it saves itself.'],
 ['شحال غادي تخبي كل نهار؟','Combien par jour ?','How much per day?'],
 ['خبيتي ديال اليوم، رجع غدا','C’est fait pour aujourd’hui, reviens demain','Done for today, come back tomorrow'],
 ['خبيت ديال اليوم','J’ai mis de côté aujourd’hui','I saved today'],
@@ -1037,6 +1059,63 @@ addDebt=function(){
 
 /* fleches grises sans cercle + alarme si la date est aujourd'hui */
 (function(){const old=addDebt;addDebt=function(){old();setTimeout(checkDebts,3000);};})();
+</script>
+<style>
+#proArea summary{-webkit-tap-highlight-color:transparent}
+#proArea details[open]{border:3px solid var(--c2)!important;box-shadow:0 0 0 4px rgba(255,200,40,.45),0 10px 24px rgba(0,0,0,.25)}
+#proArea details[open]>summary{background:var(--grad);color:#fff!important;border-radius:12px;padding:16px 14px;margin:8px 0 10px}
+#proArea details[open]>summary:after{content:"▴";color:#fff}
+</style>
+<script>
+(function(){
+/* hide the raise simulator */
+const r=document.getElementById('p_raise');if(r&&r.closest('details'))r.closest('details').style.display='none';
+/* stars and flowers when today's saving is recorded */
+function celebrate(){
+ const icons=['⭐','🌟','✨','🌸','🌺','🌼'],h=innerHeight,w=innerWidth;
+ for(let i=0;i<36;i++){const e=document.createElement('span');e.className='fx';e.textContent=icons[i%icons.length];
+  e.style.cssText='position:fixed;left:'+Math.random()*(w-30)+'px;top:'+h+'px;font-size:'+(18+Math.random()*22)+'px;pointer-events:none;z-index:9999';
+  document.body.appendChild(e);
+  const a=e.animate([{transform:'translateY(0) rotate(0)',opacity:1},{opacity:1,offset:.75},{transform:'translateY(-'+(h*(.5+Math.random()*.6))+'px) rotate('+(Math.random()*360-180)+'deg)',opacity:0}],{duration:1600+Math.random()*1200,delay:Math.random()*400,easing:'ease-out',fill:'both'});
+  a.onfinish=()=>e.remove();}
+ const t=document.createElement('div');t.textContent='✅ تسجل! برافو عليك';
+ t.style.cssText='position:fixed;left:50%;top:40%;transform:translateX(-50%);background:#0a7d42;color:#fff;font-weight:700;font-size:22px;padding:16px 26px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);pointer-events:none;z-index:10000;white-space:nowrap';
+ document.body.appendChild(t);setTimeout(()=>t.remove(),2000);
+}
+const old=window.markToday;
+window.markToday=function(){const n=getCh().days.length;old.apply(this,arguments);if(getCh().days.length>n)celebrate();};
+})();
+</script>
+<script>
+(function(){
+/* today's saving is recorded as soon as the amount is typed */
+const i=document.getElementById('ch_amount');let timer;
+const today=()=>getCh().days.find(x=>x.d==dateText(new Date()));
+const prev=renderChallenge;
+renderChallenge=function(save){const typed=i.value,busy=document.activeElement===i;prev(save);
+ const t=today(),b=document.querySelector('[onclick="markToday()"]');
+ i.value=busy?typed:(t?t.a:'');b.style.pointerEvents='none';};
+function record(){clearTimeout(timer);const v=parseFloat(i.value);if(!(v>0))return;
+ const c=getCh(),t=c.days.find(x=>x.d==dateText(new Date()));
+ if(!t){window.markToday();return;}
+ if(t.a!==v){t.a=v;c.amount=v;localStorage.setItem('hisabatChallenge',JSON.stringify(c));renderChallenge();renderExtra();}}
+i.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(record,2000);});
+i.addEventListener('change',record);
+i.addEventListener('keydown',e=>{if(e.key=='Enter')i.blur();});
+renderChallenge();
+})();
+</script>
+<script>
+(function(){
+/* motivating phrase in the achievements card */
+const Q=['🔥 ابدا اليوم! أول خطوة هي اللي كتفرق بين الحلم والحقيقة. نتا قدها!','💪 برافو! بديتي، وهادي أصعب خطوة. كل درهم خبيتيه كيقربك من حلمك. ما توقفش!','🚀 واعر! سيمانة وكتر ديال الصبر. وليتي نتا اللي كتحكم ففلوسك، ماشي هي اللي كتحكم فيك!','🏆 أسطورة! 30 يوم كاملة. وريتي لراسك بلي قادر على أي حاجة. ابدا تحدي جديد وزيد لقدام!'];
+const list=document.getElementById('x_badges'),m=document.createElement('p');m.id='x_motiv';
+m.style.cssText='background:var(--grad);color:#fff;border-radius:16px;padding:18px 14px;margin:0 0 12px;font-size:20px;font-weight:700;line-height:1.8;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.5)';
+list.before(m);
+function show(){const n=getCh().days.length,t=Q[n>=30?3:n>=7?2:n>=1?1:0];if(m.dataset.t!==t){m.dataset.t=t;m.textContent=t;}}
+const prev=renderChallenge;renderChallenge=function(save){prev(save);show();};
+show();
+})();
 </script>
 </body>
 </html>
